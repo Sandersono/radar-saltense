@@ -580,20 +580,31 @@
   "2026-11": {
     "grupos": {
       "vereadores": {
-        "total": 0,
-        "pessoas": 0
+        "total": 112500,
+        "pessoas": 11
       },
       "assessores": {
-        "total": 8683.28,
-        "pessoas": 1
+        "total": 83142.75,
+        "pessoas": 12
       },
       "servidores": {
-        "total": 38666.37,
-        "pessoas": 2
+        "total": 360546.62,
+        "pessoas": 22
       }
     },
-    "porVereador": {},
-    "indenizacoes": 0,
-    "parcial": true
+    "porVereador": {
+      "almir-de-melo-santos": 10000,
+      "antonio-moreira-sobrinho": 10000,
+      "arildo-guadagnini": 10000,
+      "clayton-aparecido-dos-santos": 12500,
+      "edemilson-pereira-dos-santos": 10000,
+      "edival-pereira-rosa": 10000,
+      "graziela-costa-leite": 10000,
+      "henrique-balseiros-chamosa-neto": 10000,
+      "luzia-de-fatima-izidorio-vidal": 10000,
+      "michel-oliveira-rodrigues-da-silva": 10000,
+      "rogerio-dos-santos-filho": 10000
+    },
+    "indenizacoes": 0
   }
 }
