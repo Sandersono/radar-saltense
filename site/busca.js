@@ -200,6 +200,8 @@
   const listaVotacoes = document.getElementById('lista-votacoes');
   if (listaVotacoes) {
     const campo = document.getElementById('filtro-votacoes');
+    const filtros = listaVotacoes.parentElement.querySelector('.filtros-votacoes');
+    if (filtros) filtros.hidden = false;
     const contagemV = document.getElementById('contagem-votacoes');
     const botoesTipo = [...document.querySelectorAll('[data-filtro-tipo]')];
     const cartoesV = [...listaVotacoes.children];
