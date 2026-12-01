@@ -191,7 +191,9 @@ assert.notEqual(t27, t05);
 assert.ok(t27.endsWith(' – nº 27/2026') && t05.endsWith(' – nº 05/2026'), `${t27} / ${t05}`);
 assert.ok(t27.length <= 53 && !t27.includes(':'), t27);
 const { numeroDoRotulo } = await import('../src/site/votacoes.js');
-assert.equal(numeroDoRotulo('Veto Parcial ao Autógrafo n° 71/2025 do Projeto de Lei nº 95/2025'), '71/2025');
+// Vale o último número/ano (o do projeto): separa vetos de projetos diferentes com o mesmo nº de autógrafo
+assert.equal(numeroDoRotulo('Veto Parcial ao Autógrafo n° 71/2025 do Projeto de Lei nº 95/2025'), '95/2025');
+assert.equal(numeroDoRotulo('Emenda nº 01 ao PL 93/2025'), '93/2025');
 assert.equal(numeroDoRotulo('Moção nº 04 de 2026'), '04/2026');
 assert.equal(numeroDoRotulo('Moções de Aplauso'), '');
 // Nota do presidente cita as quatro situações em que ele vota
