@@ -1,0 +1,72 @@
+import assert from 'node:assert/strict';
+import { tipoProjeto, chaveProjeto, slugsDosProjetos, marcasDoDia, presidenteEm, votosDoEvento, TIPOS } from '../src/regras/votos.js';
+
+// Tipo pelo rótulo oficial
+assert.equal(tipoProjeto('Veto Parcial ao Autógrafo nº 12/2025'), 'veto');
+assert.equal(tipoProjeto('Moção de Congratulações nº 3/2026'), 'mocao');
+assert.equal(tipoProjeto('Emenda Modificativa nº 01 ao Projeto de Lei nº 84/2025'), 'emenda');
+assert.equal(tipoProjeto('Projeto de Emenda à Lei Orgânica nº 01/2025'), 'organica');
+assert.equal(tipoProjeto('Projeto de Lei Complementar nº 2/2026'), 'complementar');
+assert.equal(tipoProjeto('Projeto de Lei nº 50/2026'), 'lei');
+assert.equal(tipoProjeto('Projeto de decreto Legislativo nº 11/2025'), 'decreto');
+assert.equal(tipoProjeto('Projeto de Resolução nº 03/2025'), 'resolucao');
+assert.equal(tipoProjeto('Algo novo'), 'outros');
+assert.equal(TIPOS.organica.grupo, 'lei');
+
+// Chave estável (sem acento, minúscula, espaços únicos)
+assert.equal(chaveProjeto('  Moção  nº 11/2026 '), 'mocao nº 11/2026');
+
+// Slug: curto, único e estável pela data da primeira votação
+const s = slugsDosProjetos([
+  { rotulo: 'Projeto de Lei nº 5/2025', eventos: [{ data: '2025-03-01' }] },
+  { rotulo: 'Projeto de Lei n º 5/2025', eventos: [{ data: '2025-02-01' }] },
+  { rotulo: 'X'.repeat(200), eventos: [{ data: '2025-01-01' }] },
+]);
+assert.equal(s.get('Projeto de Lei n º 5/2025'), 'projeto-de-lei-n-5-2025');
+assert.equal(s.get('Projeto de Lei nº 5/2025'), 'projeto-de-lei-n-5-2025-2');
+assert.ok(s.get('X'.repeat(200)).length <= 80);
+
+// Presença do dia
+const presenca = {
+  ana: { sessoes: [{ data: '2026-05-05', marca: 'P' }] },
+  bia: { sessoes: [{ data: '2026-05-05', marca: 'P' }] },
+  caio: { sessoes: [{ data: '2026-05-05', marca: 'A' }] },
+  davi: { sessoes: [{ data: '2026-05-05', marca: 'P' }] },
+  eva: { sessoes: [{ data: '2026-05-05', marca: '' }] },
+};
+assert.deepEqual([...marcasDoDia(presenca, '2026-05-05')], [['ana', 'P'], ['bia', 'P'], ['caio', 'A'], ['davi', 'P']]);
+
+// Presidente: só quando o Regimento restringe o voto
+const mesa = { presidenteVotaSoEmEmpate: true, presidentes: [{ id: 'davi', de: '2025-01-01', ate: '2026-12-31' }] };
+assert.equal(presidenteEm(mesa, '2026-05-05'), 'davi');
+assert.equal(presidenteEm({ ...mesa, presidenteVotaSoEmEmpate: false }, '2026-05-05'), null);
+assert.equal(presidenteEm(mesa, '2027-01-02'), null);
+
+// Situação completa: a favor = presentes − contra − ausentes − presidente
+const ev = { data: '2026-05-05', resultado: 'Projeto aprovado', contra: ['bia'], ausentes: [] };
+const v = votosDoEvento(ev, presenca, mesa);
+assert.equal(v.situacao, 'completa');
+assert.deepEqual(v.aFavor, ['ana']);
+assert.deepEqual(v.contra, ['bia']);
+assert.deepEqual(v.faltaramSessao, ['caio']);
+assert.equal(v.presidiu, 'davi');
+// Presidente que votou contra (empate) não aparece como "presidiu"
+assert.equal(votosDoEvento({ ...ev, contra: ['davi'] }, presenca, mesa).presidiu, null);
+// Unanimidade
+assert.equal(votosDoEvento({ ...ev, contra: [], resultado: 'Aprovado por unanimidade de votos' }, presenca, mesa).unanimidade, true);
+// Comissão: sem dedução
+const c = votosDoEvento({ ...ev, resultado: 'Aprovado na Comissão de Constituição' }, presenca, mesa);
+assert.equal(c.situacao, 'comissao');
+assert.deepEqual(c.aFavor, []);
+// Dia sem presença registrada: sem dedução
+const sp = votosDoEvento({ ...ev, data: '2026-05-06' }, presenca, mesa);
+assert.equal(sp.situacao, 'sem-presenca');
+assert.deepEqual(sp.aFavor, []);
+// Sem arquivo da Mesa: presidente conta como os demais
+assert.deepEqual(votosDoEvento(ev, presenca, null).aFavor, ['ana', 'davi']);
+// Matéria de dois terços (ex.: emenda à Lei Orgânica): o presidente vota
+const doisTercos = votosDoEvento(ev, presenca, mesa, { exigeDoisTercos: true });
+assert.deepEqual(doisTercos.aFavor, ['ana', 'davi']);
+assert.equal(doisTercos.presidiu, null);
+
+console.log('ok: votos');
