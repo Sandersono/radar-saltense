@@ -1,7 +1,7 @@
 {
-  "atualizadoEm": "2026-11-30T18:56:47.598Z",
+  "atualizadoEm": "2026-12-01T04:50:16.673Z",
   "duracaoPncpMs": 360001,
-  "duracaoObrasMs": 75723,
+  "duracaoObrasMs": 57124,
   "totalProposituras": 6296,
   "semLocal": 950,
   "receitasMensais": {
@@ -74,13 +74,13 @@
     "2026-11": 556189.37
   },
   "tceColetadoEm": {
-    "receitas": "2026-11-30T18:56:47.598Z",
-    "despesas": "2026-11-30T18:56:47.598Z"
+    "receitas": "2026-12-01T04:50:16.673Z",
+    "despesas": "2026-12-01T04:50:16.673Z"
   },
   "marcosAnteriores": {
     "receitas": "2026-10",
     "gastos": "2026-10",
-    "folha": "2026-10",
+    "folha": "2026-11",
     "iegm": "2024",
     "obras": {
       "15049409000170|2024|Contratacao de empresa especializada na execucao de servicos de implantacao da i": "Paralisada",
