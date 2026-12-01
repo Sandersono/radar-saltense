@@ -114,7 +114,7 @@ export function paginaVereador(v, d, opcoes = {}) {
   }).join('\n');
   const votos = (campo) =>
     d.votacoes.flatMap((pj) => pj.eventos.filter((e) => e[campo].includes(v.id)).map((e) =>
-      `<li><span class="data">${dataBR(e.data)}</span> ${slugsVotacao.has(pj.rotulo) ? `<a href="../votacao/${esc(slugsVotacao.get(pj.rotulo))}.html">${esc(pj.rotulo)}</a>` : esc(pj.rotulo)}${e.turno ? ` (${esc(e.turno)})` : ''}: ${esc(e.resultado)} ${link(e.url, 'PDF')}</li>`)).join('') || '<li>Nenhum registro.</li>';
+      `<li><span class="data">${dataBR(e.data)}</span> ${slugsVotacao.has(pj) ? `<a href="../votacao/${esc(slugsVotacao.get(pj))}.html">${esc(pj.rotulo)}</a>` : esc(pj.rotulo)}${e.turno ? ` (${esc(e.turno)})` : ''}: ${esc(e.resultado)} ${link(e.url, 'PDF')}</li>`)).join('') || '<li>Nenhum registro.</li>';
   const veja = d.avisos && d.avisos.length ? ' Veja os <a href="../fontes.html#avisos">avisos sobre os dados oficiais</a>.' : '';
 
   const citados = bairrosDoVereador(v, d, opcoes.bairros || []);

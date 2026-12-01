@@ -50,7 +50,7 @@ export function slugsDosProjetos(projetos) {
       n++;
     } while (emUso.has(s));
     emUso.add(s);
-    saida.set(p.rotulo, s);
+    saida.set(p, s);
   }
   return saida;
 }

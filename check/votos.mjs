@@ -22,23 +22,27 @@ assert.equal(TIPOS.organica.grupo, 'lei');
 assert.equal(chaveProjeto('  Moção  nº 11/2026 '), 'mocao nº 11/2026');
 
 // Slug: curto, único e estável pela data da primeira votação
-const s = slugsDosProjetos([
-  { rotulo: 'Projeto de Lei nº 5/2025', eventos: [{ data: '2025-03-01' }] },
-  { rotulo: 'Projeto de Lei n º 5/2025', eventos: [{ data: '2025-02-01' }] },
-  { rotulo: 'X'.repeat(200), eventos: [{ data: '2025-01-01' }] },
-]);
-assert.equal(s.get('Projeto de Lei n º 5/2025'), 'projeto-de-lei-n-5-2025');
-assert.equal(s.get('Projeto de Lei nº 5/2025'), 'projeto-de-lei-n-5-2025-2');
-assert.ok(s.get('X'.repeat(200)).length <= 80);
+const pA = { rotulo: 'Projeto de Lei nº 5/2025', eventos: [{ data: '2025-03-01' }] };
+const pB = { rotulo: 'Projeto de Lei n º 5/2025', eventos: [{ data: '2025-02-01' }] };
+const pX = { rotulo: 'X'.repeat(200), eventos: [{ data: '2025-01-01' }] };
+const s = slugsDosProjetos([pA, pB, pX]);
+assert.equal(s.get(pB), 'projeto-de-lei-n-5-2025');
+assert.equal(s.get(pA), 'projeto-de-lei-n-5-2025-2');
+assert.ok(s.get(pX).length <= 80);
 // Rótulos longos que viram o mesmo slug (só diferem na pontuação final) não colidem
 const l1 = 'W'.repeat(200);
 const l2 = 'W'.repeat(200) + '.';
-const s3 = slugsDosProjetos([
-  { rotulo: l1, eventos: [{ data: '2025-01-01' }] },
-  { rotulo: l2, eventos: [{ data: '2025-01-02' }] },
-]);
-assert.notEqual(s3.get(l1), s3.get(l2));
-assert.ok(s3.get(l1).length <= 80 && s3.get(l2).length <= 80);
+const q1 = { rotulo: l1, eventos: [{ data: '2025-01-01' }] };
+const q2 = { rotulo: l2, eventos: [{ data: '2025-01-02' }] };
+const s3 = slugsDosProjetos([q1, q2]);
+assert.notEqual(s3.get(q1), s3.get(q2));
+assert.ok(s3.get(q1).length <= 80 && s3.get(q2).length <= 80);
+// Mesmo rótulo, ementas diferentes: cada projeto ganha o seu slug
+const r1 = { rotulo: 'Emenda Modificativa nº 01/2026', ementa: 'Acrescenta a redação do Projeto de Lei nº 01/2026', eventos: [{ data: '2026-02-01' }] };
+const r2 = { rotulo: 'Emenda Modificativa nº 01/2026', ementa: 'Altera a Redação do PL nº 102/2025', eventos: [{ data: '2026-03-01' }] };
+const s4 = slugsDosProjetos([r1, r2]);
+assert.notEqual(s4.get(r1), s4.get(r2));
+assert.equal(s4.size, 2);
 
 // Presença do dia
 const presenca = {

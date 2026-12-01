@@ -49,7 +49,7 @@ export function paginaVotacao(pj, d, ctx = {}) {
   const tipo = TIPOS[tipoProjeto(pj.rotulo)];
   const x = explicacaoDe(ctx.explicacoes, pj.rotulo, pj.ementa);
   const slugs = ctx.slugs || new Map();
-  const caminho = `votacao/${slugs.get(pj.rotulo) || 'sem-slug'}.html`;
+  const caminho = `votacao/${slugs.get(pj) || 'sem-slug'}.html`;
   // O layout corta o título no primeiro ":"; por isso o título é o resumo, sem ":" e curto.
   const titulo = x ? cortarPalavra(x.resumo.replace(/\.$/, '').replace(/:/g, ' ').replace(/\s+/g, ' '), 53) : pj.rotulo;
   const descTexto = x ? x.resumo : pj.ementa;
@@ -84,7 +84,7 @@ export function paginaVotacoes(d, ctx = {}) {
     const v = votosDoEvento(e, d.presenca, ctx.mesa, opcoesDe(pj));
     const texto = normalizar(`${pj.rotulo} ${pj.ementa} ${x ? x.resumo : ''} ${TEMAS[x && x.tema] || ''}`);
     return `<article class="cartao votacao" data-tipo="${grupo}" data-texto="${esc(texto)}">
-<h2 class="votacao-titulo">${slugs.get(pj.rotulo) ? `<a href="votacao/${esc(slugs.get(pj.rotulo))}.html">${esc(x ? x.resumo : pj.ementa)}</a>` : esc(x ? x.resumo : pj.ementa)}</h2>
+<h2 class="votacao-titulo">${slugs.get(pj) ? `<a href="votacao/${esc(slugs.get(pj))}.html">${esc(x ? x.resumo : pj.ementa)}</a>` : esc(x ? x.resumo : pj.ementa)}</h2>
 <p class="partido">${esc(pj.rotulo)}${x ? ` · ${esc(TEMAS[x.tema] || 'Outros')}` : ''}</p>
 <p class="resultado"><span class="data">${dataBR(e.data)}</span> ${esc(e.resultado)}${v.unanimidade ? ' <span class="etiqueta etiqueta-unanime">unanimidade</span>' : ''}</p>
 <p>${esc(contagem(v)) || ''}${FRASE_SITUACAO[v.situacao] ? ` <span class="nota">${v.situacao === 'comissao' ? 'Votação na comissão.' : 'Sem registro de presença nesta sessão.'}</span>` : ''}</p>

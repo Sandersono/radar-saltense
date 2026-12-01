@@ -175,7 +175,7 @@ export async function gerarSite(d, destino, semanasSalvas = null, { lastmod: arq
   await pagina('index.html', paginaInicial(d));
   for (const v of d.vereadores) await pagina(`vereador/${v.id}.html`, paginaVereador(v, d, { bairros, cartao: cartoes.has(v.id), slugsVotacao }));
   await pagina('votacoes.html', paginaVotacoes(d, ctxVotacoes));
-  for (const pj of d.votacoes.filter((p) => p.eventos && p.eventos.length)) await tentar(`Votação ${pj.rotulo}`, () => pagina(`votacao/${slugsVotacao.get(pj.rotulo)}.html`, paginaVotacao(pj, d, ctxVotacoes)));
+  for (const pj of d.votacoes.filter((p) => p.eventos && p.eventos.length)) await tentar(`Votação ${pj.rotulo}`, () => pagina(`votacao/${slugsVotacao.get(pj)}.html`, paginaVotacao(pj, d, ctxVotacoes)));
   await pagina('camara.html', paginaCamara(d));
   await pagina('prefeitura.html', paginaPrefeitura(d));
   await pagina('obras.html', paginaObras(d));
