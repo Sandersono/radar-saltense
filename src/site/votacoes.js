@@ -17,7 +17,11 @@ const NOTA_CARTAO = {
 };
 
 // Número do rótulo ("nº 27/2026", "n º 39/2026", "n° 71/2025", "nº 04 de 2026", "nº 01 ao PL..."): "27/2026", "04/2026", "01".
+// Com número/ano no rótulo, vale o ÚLTIMO (o do projeto: "Veto ao autógrafo nº 17/2026 (PL nº 98/2025)" -> "98/2025";
+// "Emenda nº 01 ao PL 93/2025" -> "93/2025"), que separa vetos e emendas de projetos diferentes.
 export function numeroDoRotulo(rotulo) {
+  const comAno = [...String(rotulo || '').matchAll(/\b(\d{1,4})\s*\/\s*(\d{4})\b/g)];
+  if (comAno.length) { const u = comAno[comAno.length - 1]; return `${u[1]}/${u[2]}`; }
   const m = String(rotulo || '').match(/\bn\s*[º°]?\s*\.?\s*(\d+)(?:\s*(?:\/|de)\s*(\d{4}))?/i);
   return m ? (m[2] ? `${m[1]}/${m[2]}` : m[1]) : '';
 }
@@ -28,7 +32,11 @@ function cortarPalavra(texto, max) {
   if (t.length <= max) return t;
   const c = t.slice(0, max + 1);
   const i = c.lastIndexOf(' ');
-  return (c[max] === ' ' ? c.slice(0, max) : i > 0 ? c.slice(0, i) : t.slice(0, max)).replace(/[\s,;]+$/, '');
+  let r = (c[max] === ' ' ? c.slice(0, max) : i > 0 ? c.slice(0, i) : t.slice(0, max)).replace(/[\s,;(]+$/, '');
+  // Não termina em artigo, preposição, conjunção ou "nº" solto ("...doar ao", "...projeto de lei nº").
+  const solta = /\s+(a|ao|aos|as|à|às|o|os|de|do|da|dos|das|e|em|no|na|nos|nas|para|com|por|pelo|pela|que|um|uma|sobre|lei|n[º°o]?\.?|art\.?)$/i;
+  while (solta.test(r)) r = r.replace(solta, '').replace(/[\s,;(]+$/, '');
+  return r;
 }
 // Emenda à Lei Orgânica exige dois terços: o presidente vota.
 const opcoesDe = (pj) => ({ exigeDoisTercos: tipoProjeto(pj.rotulo) === 'organica' });
