@@ -38,4 +38,7 @@ const semFonte = vistoriar([...base.slice(1), { caminho: 'index.html', html: cor
 assert.ok(semFonte.avisos.some((x) => x.includes('fonte oficial')));
 assert.equal(vistoriar([...base.slice(1), { caminho: 'index.html', html: corpo('<a href="https://pncp.gov.br/app/x">x</a>', false) }], arquivos).avisos.length, 0);
 assert.equal(vistoriar([{ caminho: 'vereador/a.html', html: corpo('<a href="../fontes.html">fontes</a>', false) }, ...base], arquivos).avisos.length, 0);
+// Página de votação vazia bloqueia; com conteúdo, passa
+assert.ok(vistoriar([...base, { caminho: 'votacao/x.html', html: '<html><body><p>oi</p></body></html>' }], [...arquivos, 'votacao/x.html']).bloqueios.some((b) => b.startsWith('votacao/x.html')));
+assert.equal(vistoriar([...base, { caminho: 'votacao/y.html', html: corpo() }], [...arquivos, 'votacao/y.html']).bloqueios.length, 0);
 console.log('vistoria (fonte): ok');

@@ -1,0 +1,14 @@
+{
+  "_leia": "Regra do Regimento Interno sobre o voto do presidente e quem presidiu a Câmara em cada período. Usado em src/regras/votos.js (presidenteEm). Conferir a cada nova Mesa (janeiro dos anos ímpares).",
+  "regimento": {
+    "url": "https://www.camarasalto.sp.gov.br/pdf/regimento-interno/regimento_interno_camara_municipal_salto.pdf",
+    "artigo": "art. 11, § 2º (remete ao art. 25, parágrafo único, da Lei Orgânica)",
+    "trecho": "O Presidente da Câmara ou seu substituto só terá voto nas situações previstas no parágrafo único do artigo 25 da Lei Orgânica do Município",
+    "conferidoEm": "2026-12-01"
+  },
+  "presidenteVotaSoEmEmpate": true,
+  "presidenteVotaTambem": "Lei Orgânica, art. 25, parágrafo único: o Presidente só tem voto 1) na eleição da Mesa; 2) quando a matéria exigir a manifestação favorável de dois terços dos membros da Câmara; 3) quando houver empate; 4) nas deliberações secretas. (https://www.camarasalto.sp.gov.br/pdf/lei-organica/lei_organica.pdf)",
+  "presidentes": [
+    { "id": "clayton-aparecido-dos-santos", "de": "2025-01-01", "ate": "2026-12-31", "fonte": "https://www.camarasalto.sp.gov.br/camara/mesa-diretora" }
+  ]
+}

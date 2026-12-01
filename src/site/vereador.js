@@ -94,6 +94,7 @@ export function pessoaJsonLd(v) {
 
 // opcoes.bairros: bairros com página; opcoes.cartao: há prévia própria (marca/og/vereador-<id>.png).
 export function paginaVereador(v, d, opcoes = {}) {
+  const slugsVotacao = opcoes.slugsVotacao || new Map();
   const props = d.proposituras.filter((p) => p.vereadores.includes(v.id));
   const pres = d.presenca[v.id];
   const sessoes = [...pres.sessoes].reverse().map((s) =>
@@ -113,7 +114,7 @@ export function paginaVereador(v, d, opcoes = {}) {
   }).join('\n');
   const votos = (campo) =>
     d.votacoes.flatMap((pj) => pj.eventos.filter((e) => e[campo].includes(v.id)).map((e) =>
-      `<li><span class="data">${dataBR(e.data)}</span> ${esc(pj.rotulo)}${e.turno ? ` (${esc(e.turno)})` : ''}: ${esc(e.resultado)} ${link(e.url, 'PDF')}</li>`)).join('') || '<li>Nenhum registro.</li>';
+      `<li><span class="data">${dataBR(e.data)}</span> ${slugsVotacao.has(pj) ? `<a href="../votacao/${esc(slugsVotacao.get(pj))}.html">${esc(pj.rotulo)}</a>` : esc(pj.rotulo)}${e.turno ? ` (${esc(e.turno)})` : ''}: ${esc(e.resultado)} ${link(e.url, 'PDF')}</li>`)).join('') || '<li>Nenhum registro.</li>';
   const veja = d.avisos && d.avisos.length ? ' Veja os <a href="../fontes.html#avisos">avisos sobre os dados oficiais</a>.' : '';
 
   const citados = bairrosDoVereador(v, d, opcoes.bairros || []);
@@ -150,7 +151,7 @@ ${grupos}
 </section>
 <section class="secao cartao">
 <h2>Votações</h2>
-${aviso(`Leitura do documento oficial de votações. Ele só cita quem votou contra ou faltou, e o site não deduz votos a favor. ${AVISO_NOMES}`)}
+${aviso(`Leitura do documento oficial de votações, que só cita quem votou contra ou faltou. Abra cada votação para ver a explicação e quem votou a favor (deduzido só em plenário com presença registrada). ${AVISO_NOMES}`)}
 <h3>Votou contra</h3><ul class="lista">${votos('contra')}</ul>
 <h3>Ausente na votação</h3><p>Inclui as votações nas comissões da Câmara, que às vezes acontecem em dia sem sessão.</p><ul class="lista">${votos('ausentes')}</ul>
 </section>

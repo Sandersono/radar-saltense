@@ -51,6 +51,10 @@ export function vistoriar(paginas, arquivos, dados = []) {
   }
   // Placeholder do Entenda que escapou do gerador: nunca publica "{{".
   for (const { caminho, html } of paginas) if (html.includes('{{')) bloqueios.push(`${caminho}: placeholder "{{" no HTML publicado.`);
+  // Página de cada votação (spec 2026-12-01): vazia ou sem título bloqueia.
+  for (const { caminho, html } of paginas) {
+    if (caminho.startsWith('votacao/') && (!/<h1[\s>]/.test(html) || textoVisivel(html).length < 300)) bloqueios.push(`${caminho}: página de votação vazia ou sem título.`);
+  }
   for (const { caminho, html } of paginas) {
     const texto = textoVisivel(html);
     const ruim = texto.match(/\b(undefined|NaN)\b|(?:^|[\s:(])null(?=[\s,.)]|$)/);

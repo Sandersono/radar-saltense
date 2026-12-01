@@ -1,0 +1,203 @@
+import assert from 'node:assert/strict';
+import { tipoProjeto, chaveProjeto, slugsDosProjetos, marcasDoDia, presidenteEm, votosDoEvento, TIPOS } from '../src/regras/votos.js';
+
+// Tipo pelo rótulo oficial
+assert.equal(tipoProjeto('Veto Parcial ao Autógrafo nº 12/2025'), 'veto');
+assert.equal(tipoProjeto('Moção de Congratulações nº 3/2026'), 'mocao');
+assert.equal(tipoProjeto('Emenda Modificativa nº 01 ao Projeto de Lei nº 84/2025'), 'emenda');
+assert.equal(tipoProjeto('Projeto de Emenda à Lei Orgânica nº 01/2025'), 'organica');
+assert.equal(tipoProjeto('Projeto de Lei Complementar nº 2/2026'), 'complementar');
+assert.equal(tipoProjeto('Projeto de Lei nº 50/2026'), 'lei');
+assert.equal(tipoProjeto('Projeto de decreto Legislativo nº 11/2025'), 'decreto');
+assert.equal(tipoProjeto('Projeto de Resolução nº 03/2025'), 'resolucao');
+assert.equal(tipoProjeto('Algo novo'), 'outros');
+assert.equal(tipoProjeto('Projeto de Lei 11/2025 Subemenda'), 'emenda');
+assert.equal(tipoProjeto('Projeto de Lei n º 39/2026'), 'lei');
+assert.equal(tipoProjeto('Veto ai Autógrafo'), 'veto');
+assert.equal(tipoProjeto('Emendas de números 04 a 17 ao PL 95/2025'), 'emenda');
+assert.equal(tipoProjeto('Moções de Aplauso'), 'mocao');
+assert.equal(TIPOS.organica.grupo, 'lei');
+
+// Chave estável (sem acento, minúscula, espaços únicos)
+assert.equal(chaveProjeto('  Moção  nº 11/2026 '), 'mocao nº 11/2026');
+
+// Slug: curto, único e estável pela data da primeira votação
+const pA = { rotulo: 'Projeto de Lei nº 5/2025', eventos: [{ data: '2025-03-01' }] };
+const pB = { rotulo: 'Projeto de Lei n º 5/2025', eventos: [{ data: '2025-02-01' }] };
+const pX = { rotulo: 'X'.repeat(200), eventos: [{ data: '2025-01-01' }] };
+const s = slugsDosProjetos([pA, pB, pX]);
+assert.equal(s.get(pB), 'projeto-de-lei-n-5-2025');
+assert.equal(s.get(pA), 'projeto-de-lei-n-5-2025-2');
+assert.ok(s.get(pX).length <= 80);
+// Rótulos longos que viram o mesmo slug (só diferem na pontuação final) não colidem
+const l1 = 'W'.repeat(200);
+const l2 = 'W'.repeat(200) + '.';
+const q1 = { rotulo: l1, eventos: [{ data: '2025-01-01' }] };
+const q2 = { rotulo: l2, eventos: [{ data: '2025-01-02' }] };
+const s3 = slugsDosProjetos([q1, q2]);
+assert.notEqual(s3.get(q1), s3.get(q2));
+assert.ok(s3.get(q1).length <= 80 && s3.get(q2).length <= 80);
+// Mesmo rótulo, ementas diferentes: cada projeto ganha o seu slug
+const r1 = { rotulo: 'Emenda Modificativa nº 01/2026', ementa: 'Acrescenta a redação do Projeto de Lei nº 01/2026', eventos: [{ data: '2026-02-01' }] };
+const r2 = { rotulo: 'Emenda Modificativa nº 01/2026', ementa: 'Altera a Redação do PL nº 102/2025', eventos: [{ data: '2026-03-01' }] };
+const s4 = slugsDosProjetos([r1, r2]);
+assert.notEqual(s4.get(r1), s4.get(r2));
+assert.equal(s4.size, 2);
+
+// Presença do dia
+const presenca = {
+  ana: { sessoes: [{ data: '2026-05-05', marca: 'P' }] },
+  bia: { sessoes: [{ data: '2026-05-05', marca: 'P' }] },
+  caio: { sessoes: [{ data: '2026-05-05', marca: 'A' }] },
+  davi: { sessoes: [{ data: '2026-05-05', marca: 'P' }] },
+  eva: { sessoes: [{ data: '2026-05-05', marca: '' }] },
+};
+assert.deepEqual([...marcasDoDia(presenca, '2026-05-05')], [['ana', 'P'], ['bia', 'P'], ['caio', 'A'], ['davi', 'P']]);
+
+// Presidente: só quando o Regimento restringe o voto
+const mesa = { presidenteVotaSoEmEmpate: true, presidentes: [{ id: 'davi', de: '2025-01-01', ate: '2026-12-31' }] };
+assert.equal(presidenteEm(mesa, '2026-05-05'), 'davi');
+assert.equal(presidenteEm({ ...mesa, presidenteVotaSoEmEmpate: false }, '2026-05-05'), null);
+assert.equal(presidenteEm(mesa, '2027-01-02'), null);
+
+// Situação completa: a favor = presentes − contra − ausentes − presidente
+const ev = { data: '2026-05-05', resultado: 'Projeto aprovado', contra: ['bia'], ausentes: [] };
+const v = votosDoEvento(ev, presenca, mesa);
+assert.equal(v.situacao, 'completa');
+assert.deepEqual(v.aFavor, ['ana']);
+assert.deepEqual(v.contra, ['bia']);
+assert.deepEqual(v.faltaramSessao, ['caio']);
+assert.equal(v.presidiu, 'davi');
+// Presidente que votou contra (empate) não aparece como "presidiu"
+assert.equal(votosDoEvento({ ...ev, contra: ['davi'] }, presenca, mesa).presidiu, null);
+// Unanimidade
+assert.equal(votosDoEvento({ ...ev, contra: [], resultado: 'Aprovado por unanimidade de votos' }, presenca, mesa).unanimidade, true);
+// Unanimidade exige ausência de voto contra
+assert.equal(votosDoEvento({ ...ev, contra: ['bia'], resultado: 'Aprovado por unanimidade' }, presenca, mesa).unanimidade, false);
+// Comissão: sem dedução
+const c = votosDoEvento({ ...ev, resultado: 'Aprovado na Comissão de Constituição' }, presenca, mesa);
+assert.equal(c.situacao, 'comissao');
+assert.deepEqual(c.aFavor, []);
+// Dia sem presença registrada: sem dedução
+const sp = votosDoEvento({ ...ev, data: '2026-05-06' }, presenca, mesa);
+assert.equal(sp.situacao, 'sem-presenca');
+assert.deepEqual(sp.aFavor, []);
+// Sem arquivo da Mesa: presidente conta como os demais
+assert.deepEqual(votosDoEvento(ev, presenca, null).aFavor, ['ana', 'davi']);
+// Matéria de dois terços (ex.: emenda à Lei Orgânica): o presidente vota
+const doisTercos = votosDoEvento(ev, presenca, mesa, { exigeDoisTercos: true });
+assert.deepEqual(doisTercos.aFavor, ['ana', 'davi']);
+assert.equal(doisTercos.presidiu, null);
+
+// Rejeição unânime sem lista de contra: contra = presentes − ausentes − presidente; ninguém a favor
+const ru = votosDoEvento({ data: '2026-05-05', resultado: 'Veto rejeitado por unanimidade de votos', contra: [], ausentes: ['bia'] }, presenca, mesa);
+assert.equal(ru.situacao, 'completa');
+assert.deepEqual(ru.contra, ['ana']);
+assert.deepEqual(ru.aFavor, []);
+assert.equal(ru.unanimidade, true);
+assert.equal(ru.presidiu, 'davi');
+assert.deepEqual(votosDoEvento({ data: '2026-05-05', resultado: 'Art. 1º Rejeitado por unanimidade de votos', contra: [], ausentes: [] }, presenca, mesa, { exigeDoisTercos: true }).contra, ['ana', 'bia', 'davi']);
+// Rejeição sem unanimidade e sem lista de contra: não dá para deduzir
+const sd = votosDoEvento({ data: '2026-05-05', resultado: 'Projeto rejeitado por maioria de votos', contra: [], ausentes: [] }, presenca, mesa);
+assert.equal(sd.situacao, 'sem-detalhe');
+assert.deepEqual(sd.aFavor, []);
+assert.deepEqual(sd.contra, []);
+// Retirada não é votação; ofício de retirada aprovado é
+const rt = votosDoEvento({ data: '2026-05-05', resultado: 'Projeto retirado a pedido do autor por meio do ofício nº 240/2025.', contra: [], ausentes: [] }, presenca, mesa);
+assert.equal(rt.situacao, 'sem-votacao');
+assert.deepEqual(rt.aFavor, []);
+assert.equal(votosDoEvento({ data: '2026-05-05', resultado: 'Ofício de retirada votado e aprovado por unanimidade de votos.', contra: [], ausentes: [] }, presenca, mesa).situacao, 'completa');
+// Desempate: o presidente votou e entra no a favor
+const de = votosDoEvento({ data: '2026-05-05', resultado: 'Veto aprovado por maioria de votos Com voto de desempate a favor do veto do presidente', contra: ['bia'], ausentes: [] }, presenca, mesa);
+assert.equal(de.presidiu, null);
+assert.deepEqual(de.aFavor, ['ana', 'davi']);
+// Dia com duas sessões: marcas diferentes deixam o vereador fora da dedução (sem promover para P)
+const duas = { ...presenca, eva: { sessoes: [{ data: '2026-05-05', marca: 'AJ' }, { data: '2026-05-05', marca: 'P' }] }, fabi: { sessoes: [{ data: '2026-05-05', marca: 'P' }, { data: '2026-05-05', marca: 'P' }] } };
+assert.equal(marcasDoDia(duas, '2026-05-05').has('eva'), false);
+assert.equal(marcasDoDia(duas, '2026-05-05').get('fabi'), 'P');
+const vd = votosDoEvento(ev, duas, mesa);
+assert.deepEqual(vd.aFavor, ['ana', 'fabi']);
+assert.deepEqual(vd.faltaramSessao, ['caio']);
+assert.deepEqual(votosDoEvento({ ...ev, contra: ['eva'] }, duas, mesa).contra, ['eva']);
+
+// Explicações curadas: validação e busca pela chave do projeto
+const { TEMAS, validarExplicacoes, explicacaoDe, semExplicacao } = await import('../src/regras/explicacoes.js');
+const arq = { projetos: { 'mocao nº 11/2026': { resumo: 'A Câmara parabeniza o atleta Leandro Dias pelo desempenho no kickboxing.', tema: 'homenagem', conferidoEm: '2026-12-01' } } };
+assert.deepEqual(validarExplicacoes(arq), []);
+assert.equal(explicacaoDe(arq, 'Moção nº 11/2026').tema, 'homenagem');
+assert.equal(explicacaoDe(arq, 'Moção nº 12/2026'), null);
+// Rótulo repetido: a chave com o começo da ementa vence a chave só pelo rótulo
+const { chaveComEmenta } = await import('../src/regras/explicacoes.js');
+const rep = { projetos: { 'emenda nº 1/2026': { resumo: 'Geral.', tema: 'outros', conferidoEm: '2026-12-01' }, [chaveComEmenta('Emenda nº 1/2026', 'Altera o PL 9')]: { resumo: 'Específica.', tema: 'outros', conferidoEm: '2026-12-01' } } };
+assert.equal(explicacaoDe(rep, 'Emenda nº 1/2026', 'Altera o PL 9').resumo, 'Específica.');
+assert.equal(explicacaoDe(rep, 'Emenda nº 1/2026', 'Outra ementa').resumo, 'Geral.');
+assert.deepEqual(semExplicacao(arq, [{ rotulo: 'Moção nº 11/2026' }, { rotulo: 'Moção nº 12/2026' }]), ['Moção nº 12/2026']);
+assert.ok(TEMAS.saude);
+const ruim = { projetos: { a: { resumo: 'Projeto importante.', tema: 'xyz', conferidoEm: 'ontem' }, b: { resumo: '', tema: 'saude', conferidoEm: '2026-12-01' } } };
+assert.equal(validarExplicacoes(ruim).length, 4); // adjetivo, tema, data, resumo vazio
+assert.deepEqual(validarExplicacoes(null), []);
+
+const { paginaVotacoes, paginaVotacao } = await import('../src/site/votacoes.js');
+const dPag = {
+  meta: { atualizadoEm: '2026-12-01T06:00:00Z' },
+  vereadores: [{ id: 'ana', nome: 'Ana' }, { id: 'bia', nome: 'Bia' }],
+  presenca: { ana: { sessoes: [{ data: '2026-05-05', marca: 'P' }] }, bia: { sessoes: [{ data: '2026-05-05', marca: 'P' }] } },
+  votacoes: [
+    { rotulo: 'Moção nº 11/2026', ementa: 'Moção de Congratulações ao atleta', autor: 'Ana', url: 'https://x', eventos: [{ data: '2026-05-05', turno: '', resultado: 'Aprovado', contra: ['bia'], ausentes: [], url: 'https://pdf' }] },
+    { rotulo: 'Veto Total nº 2/2026', ementa: 'Veto ao PL 9', autor: 'Prefeito', url: '', eventos: [{ data: '2026-05-06', turno: '', resultado: 'Veto mantido', contra: [], ausentes: [], url: 'https://pdf' }] },
+  ],
+};
+const ctxPag = { explicacoes: arq, mesa: null, slugs: slugsDosProjetos(dPag.votacoes) };
+const lista = paginaVotacoes(dPag, ctxPag);
+assert.ok(lista.includes('A Câmara parabeniza o atleta'), 'resumo na lista');
+assert.ok(lista.includes('1 a favor · 1 contra'), 'contagem completa');
+assert.ok(lista.includes('Sem registro de presença nesta sessão.'), 'situação sem presença');
+assert.ok(lista.includes('href="votacao/mocao-n-11-2026.html"'));
+const pagMocao = paginaVotacao(dPag.votacoes[0], dPag, ctxPag);
+const tit = pagMocao.match(/<title>([^<]*)<\/title>/)[1];
+assert.ok(tit.includes('A Câmara parabeniza o atleta') && tit.endsWith(' | Radar Saltense'), tit);
+const pag = paginaVotacao(dPag.votacoes[1], dPag, ctxPag);
+assert.ok(pag.includes('Explicação em preparação'), 'sem explicação: texto oficial');
+assert.ok(pag.includes('Não houve registro de presença publicado para esta sessão'));
+assert.ok(pag.includes('Veto: o que é'));
+
+// Veto: rótulos "a favor do veto (manter)" e "contra o veto (derrubar)"; situações novas na página e no cartão
+const dVeto = {
+  meta: { atualizadoEm: '2026-12-01T06:00:00Z' },
+  vereadores: [{ id: 'ana', nome: 'Ana' }, { id: 'bia', nome: 'Bia' }],
+  presenca: dPag.presenca,
+  votacoes: [
+    { rotulo: 'Veto Total ao Autógrafo nº 27/2026', ementa: 'Veto ao PL 13', autor: 'Prefeito', url: '', eventos: [{ data: '2026-05-05', turno: '', resultado: 'Veto mantido por maioria', contra: ['bia'], ausentes: [], url: 'https://pdf' }] },
+    { rotulo: 'Projeto de Lei nº 45/2025', ementa: 'Cria algo', autor: 'Ana', url: '', eventos: [{ data: '2026-05-05', turno: '', resultado: 'Projeto retirado a pedido do autor', contra: [], ausentes: [], url: 'https://pdf' }] },
+    { rotulo: 'Veto Total ao Autógrafo n º 05/2026', ementa: 'Veto ao PL 102', autor: 'Prefeito', url: '', eventos: [{ data: '2026-05-05', turno: '', resultado: 'Veto rejeitado por maioria de votos', contra: [], ausentes: [], url: 'https://pdf' }] },
+  ],
+};
+const mesmo = 'O prefeito vetou o projeto inteiro que cria uma regra para a cidade. A Câmara decide se mantém ou derruba o veto.';
+const arqVeto = { projetos: { 'veto total ao autografo nº 27/2026': { resumo: mesmo, tema: 'outros', conferidoEm: '2026-12-01' }, 'veto total ao autografo n º 05/2026': { resumo: mesmo, tema: 'outros', conferidoEm: '2026-12-01' } } };
+const ctxVeto = { explicacoes: arqVeto, mesa: null, slugs: slugsDosProjetos(dVeto.votacoes) };
+const pagVeto = paginaVotacao(dVeto.votacoes[0], dVeto, ctxVeto);
+assert.ok(pagVeto.includes('A favor do veto (manter)') && pagVeto.includes('Contra o veto (derrubar)'));
+assert.ok(!pagVeto.includes('>A favor<') && !pagVeto.includes('>Contra<'));
+const listaVeto = paginaVotacoes(dVeto, ctxVeto);
+assert.ok(listaVeto.includes('1 pelo veto · 1 contra o veto'), 'contagem do veto');
+assert.ok(listaVeto.includes('Retirado, sem votação.') && listaVeto.includes('Sem lista de votos contra.'));
+assert.ok(paginaVotacao(dVeto.votacoes[1], dVeto, ctxVeto).includes('Projeto retirado: não houve votação, então ninguém votou a favor ou contra.'));
+assert.ok(paginaVotacao(dVeto.votacoes[2], dVeto, ctxVeto).includes('O documento oficial não lista quem votou contra nesta votação'));
+// Títulos: mesmo resumo e números diferentes dão títulos diferentes, sem ":" e com até 53 caracteres antes do nome do site
+const titulo = (pj) => paginaVotacao(pj, dVeto, ctxVeto).match(/<title>([^<]*)<\/title>/)[1].replace(/ \| Radar Saltense$/, '');
+const t27 = titulo(dVeto.votacoes[0]);
+const t05 = titulo(dVeto.votacoes[2]);
+assert.notEqual(t27, t05);
+assert.ok(t27.endsWith(' – nº 27/2026') && t05.endsWith(' – nº 05/2026'), `${t27} / ${t05}`);
+assert.ok(t27.length <= 53 && !t27.includes(':'), t27);
+const { numeroDoRotulo } = await import('../src/site/votacoes.js');
+// Vale o último número/ano (o do projeto): separa vetos de projetos diferentes com o mesmo nº de autógrafo
+assert.equal(numeroDoRotulo('Veto Parcial ao Autógrafo n° 71/2025 do Projeto de Lei nº 95/2025'), '95/2025');
+assert.equal(numeroDoRotulo('Emenda nº 01 ao PL 93/2025'), '93/2025');
+assert.equal(numeroDoRotulo('Moção nº 04 de 2026'), '04/2026');
+assert.equal(numeroDoRotulo('Moções de Aplauso'), '');
+// Nota do presidente cita as quatro situações em que ele vota
+const pagPres = paginaVotacao(dPag.votacoes[0], { ...dPag, vereadores: [...dPag.vereadores, { id: 'davi', nome: 'Davi' }], presenca: { ...dPag.presenca, davi: { sessoes: [{ data: '2026-05-05', marca: 'P' }] } } }, { ...ctxPag, mesa });
+assert.ok(pagPres.includes('na eleição da Mesa e em votação secreta'));
+
+console.log('ok: votos');
