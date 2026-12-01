@@ -19,9 +19,11 @@ export const TIPOS = {
 export function tipoProjeto(rotulo) {
   const r = normalizar(rotulo);
   if (/^veto/.test(r)) return 'veto';
-  if (/^mocao/.test(r)) return 'mocao';
+  if (/^moco?es|^mocao/.test(r)) return 'mocao';
   if (/^(projeto de )?emenda a lei organica/.test(r)) return 'organica';
   if (/^(sub)?emenda/.test(r)) return 'emenda';
+  // Subemenda ou emenda citada no fim do rótulo ("Projeto de Lei 11/2025 Subemenda") não é projeto de lei
+  if (/\bsubemenda\b|\bemendas?\s*$/.test(r)) return 'emenda';
   if (/^projeto de lei complementar/.test(r)) return 'complementar';
   if (/^projeto de lei\b/.test(r)) return 'lei';
   if (/^projeto de decreto legislativo/.test(r)) return 'decreto';
@@ -31,17 +33,24 @@ export function tipoProjeto(rotulo) {
 
 export const chaveProjeto = (rotulo) => normalizar(rotulo);
 
-// Slug de até 80 caracteres; repetido ganha -2, -3... na ordem da primeira votação (estável com o tempo).
+// Slug de até 80 caracteres, sufixo incluído; repetido ganha -2, -3... na ordem da primeira votação e nunca colide com outro slug já usado.
 export function slugsDosProjetos(projetos) {
   const primeira = (p) => (p.eventos || []).map((e) => e.data).filter(Boolean).sort()[0] || '9999';
   const ordem = [...projetos].sort((a, b) => primeira(a).localeCompare(primeira(b)) || a.rotulo.localeCompare(b.rotulo));
-  const usados = new Map();
+  const emUso = new Set();
   const saida = new Map();
   for (const p of ordem) {
-    const base = slug(p.rotulo).slice(0, 80).replace(/-+$/, '') || 'votacao';
-    const n = (usados.get(base) || 0) + 1;
-    usados.set(base, n);
-    saida.set(p.rotulo, n === 1 ? base : `${base}-${n}`);
+    const base = slug(p.rotulo) || 'votacao';
+    let n = 1;
+    let s;
+    do {
+      const sufixo = n === 1 ? '' : `-${n}`;
+      s = base.slice(0, 80 - sufixo.length).replace(/-+$/, '') || 'votacao';
+      s += sufixo;
+      n++;
+    } while (emUso.has(s));
+    emUso.add(s);
+    saida.set(p.rotulo, s);
   }
   return saida;
 }
@@ -65,7 +74,7 @@ export function presidenteEm(mesa, data) {
 export function votosDoEvento(e, presenca, mesa, opcoes = {}) {
   const contra = e.contra || [];
   const ausentes = e.ausentes || [];
-  const unanimidade = /unanim/i.test(e.resultado || '');
+  const unanimidade = /unanim/i.test(e.resultado || '') && !contra.length;
   const base = { aFavor: [], contra, ausentes, faltaramSessao: [], presidiu: null, unanimidade };
   if (/comiss/i.test(e.resultado || '')) return { situacao: 'comissao', ...base };
   const marcas = marcasDoDia(presenca, e.data);

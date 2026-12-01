@@ -11,6 +11,11 @@ assert.equal(tipoProjeto('Projeto de Lei nº 50/2026'), 'lei');
 assert.equal(tipoProjeto('Projeto de decreto Legislativo nº 11/2025'), 'decreto');
 assert.equal(tipoProjeto('Projeto de Resolução nº 03/2025'), 'resolucao');
 assert.equal(tipoProjeto('Algo novo'), 'outros');
+assert.equal(tipoProjeto('Projeto de Lei 11/2025 Subemenda'), 'emenda');
+assert.equal(tipoProjeto('Projeto de Lei n º 39/2026'), 'lei');
+assert.equal(tipoProjeto('Veto ai Autógrafo'), 'veto');
+assert.equal(tipoProjeto('Emendas de números 04 a 17 ao PL 95/2025'), 'emenda');
+assert.equal(tipoProjeto('Moções de Aplauso'), 'mocao');
 assert.equal(TIPOS.organica.grupo, 'lei');
 
 // Chave estável (sem acento, minúscula, espaços únicos)
@@ -25,6 +30,15 @@ const s = slugsDosProjetos([
 assert.equal(s.get('Projeto de Lei n º 5/2025'), 'projeto-de-lei-n-5-2025');
 assert.equal(s.get('Projeto de Lei nº 5/2025'), 'projeto-de-lei-n-5-2025-2');
 assert.ok(s.get('X'.repeat(200)).length <= 80);
+// Rótulos longos que viram o mesmo slug (só diferem na pontuação final) não colidem
+const l1 = 'W'.repeat(200);
+const l2 = 'W'.repeat(200) + '.';
+const s3 = slugsDosProjetos([
+  { rotulo: l1, eventos: [{ data: '2025-01-01' }] },
+  { rotulo: l2, eventos: [{ data: '2025-01-02' }] },
+]);
+assert.notEqual(s3.get(l1), s3.get(l2));
+assert.ok(s3.get(l1).length <= 80 && s3.get(l2).length <= 80);
 
 // Presença do dia
 const presenca = {
@@ -54,6 +68,8 @@ assert.equal(v.presidiu, 'davi');
 assert.equal(votosDoEvento({ ...ev, contra: ['davi'] }, presenca, mesa).presidiu, null);
 // Unanimidade
 assert.equal(votosDoEvento({ ...ev, contra: [], resultado: 'Aprovado por unanimidade de votos' }, presenca, mesa).unanimidade, true);
+// Unanimidade exige ausência de voto contra
+assert.equal(votosDoEvento({ ...ev, contra: ['bia'], resultado: 'Aprovado por unanimidade' }, presenca, mesa).unanimidade, false);
 // Comissão: sem dedução
 const c = votosDoEvento({ ...ev, resultado: 'Aprovado na Comissão de Constituição' }, presenca, mesa);
 assert.equal(c.situacao, 'comissao');
