@@ -97,4 +97,25 @@ const ruim = { projetos: { a: { resumo: 'Projeto importante.', tema: 'xyz', conf
 assert.equal(validarExplicacoes(ruim).length, 4); // adjetivo, tema, data, resumo vazio
 assert.deepEqual(validarExplicacoes(null), []);
 
+const { paginaVotacoes, paginaVotacao } = await import('../src/site/votacoes.js');
+const dPag = {
+  meta: { atualizadoEm: '2026-12-01T06:00:00Z' },
+  vereadores: [{ id: 'ana', nome: 'Ana' }, { id: 'bia', nome: 'Bia' }],
+  presenca: { ana: { sessoes: [{ data: '2026-05-05', marca: 'P' }] }, bia: { sessoes: [{ data: '2026-05-05', marca: 'P' }] } },
+  votacoes: [
+    { rotulo: 'Moção nº 11/2026', ementa: 'Moção de Congratulações ao atleta', autor: 'Ana', url: 'https://x', eventos: [{ data: '2026-05-05', turno: '', resultado: 'Aprovado', contra: ['bia'], ausentes: [], url: 'https://pdf' }] },
+    { rotulo: 'Veto Total nº 2/2026', ementa: 'Veto ao PL 9', autor: 'Prefeito', url: '', eventos: [{ data: '2026-05-06', turno: '', resultado: 'Veto mantido', contra: [], ausentes: [], url: 'https://pdf' }] },
+  ],
+};
+const ctxPag = { explicacoes: arq, mesa: null, slugs: slugsDosProjetos(dPag.votacoes) };
+const lista = paginaVotacoes(dPag, ctxPag);
+assert.ok(lista.includes('A Câmara parabeniza o atleta'), 'resumo na lista');
+assert.ok(lista.includes('1 a favor · 1 contra'), 'contagem completa');
+assert.ok(lista.includes('Sem registro de presença nesta sessão.'), 'situação sem presença');
+assert.ok(lista.includes('href="votacao/mocao-n-11-2026.html"'));
+const pag = paginaVotacao(dPag.votacoes[1], dPag, ctxPag);
+assert.ok(pag.includes('Explicação em preparação'), 'sem explicação: texto oficial');
+assert.ok(pag.includes('Não houve registro de presença publicado para esta sessão'));
+assert.ok(pag.includes('Veto: o que é'));
+
 console.log('ok: votos');

@@ -1,24 +1,87 @@
-import { esc } from '../util/texto.js';
-import { layout, dataBR, seloFonte, aviso, numero } from './base.js';
+import { esc, normalizar } from '../util/texto.js';
+import { layout, dataBR, seloFonte, aviso, numero, ENDERECO, ORGANIZACAO } from './base.js';
+import { TIPOS, GRUPOS_VOTACAO, tipoProjeto, votosDoEvento } from '../regras/votos.js';
+import { explicacaoDe, TEMAS } from '../regras/explicacoes.js';
 
-export function paginaVotacoes(d) {
+export const FRASE_SITUACAO = {
+  comissao: 'Votação na comissão: só os membros da comissão votam. O documento oficial lista apenas quem votou contra e quem faltou.',
+  'sem-presenca': 'Não houve registro de presença publicado para esta sessão; por isso não dá para acompanhar o voto de todos os envolvidos.',
+};
+
+const ultimo = (pj) => pj.eventos[pj.eventos.length - 1];
+// Emenda à Lei Orgânica exige dois terços: o presidente vota.
+const opcoesDe = (pj) => ({ exigeDoisTercos: tipoProjeto(pj.rotulo) === 'organica' });
+const contagem = (v) => [
+  v.situacao === 'completa' ? `${v.aFavor.length} a favor` : '',
+  v.contra.length ? `${v.contra.length} contra` : '',
+  v.ausentes.length ? `${v.ausentes.length} ${v.ausentes.length === 1 ? 'ausente' : 'ausentes'}` : '',
+].filter(Boolean).join(' · ');
+
+function nomesDe(d, prefixo) {
   const nome = Object.fromEntries(d.vereadores.map((v) => [v.id, v.nome]));
-  const nomes = (ids) => ids.map((id) => esc(nome[id])).join(', ');
-  const totalEventos = d.votacoes.reduce((s, p) => s + p.eventos.length, 0);
-  const artigos = d.votacoes.map((pj) => `<article class="cartao votacao">
-<h2 class="votacao-titulo">${esc(pj.rotulo)}</h2>
-<p>${esc(pj.ementa)}</p>
-<p class="partido">Autor: ${esc(pj.autor)}</p>
-<ul class="eventos">${pj.eventos.map((e) => `<li>
-<p class="resultado"><span class="data">${dataBR(e.data)}</span> ${e.turno ? `${esc(e.turno)}: ` : ''}${esc(e.resultado)}</p>
-${e.contra.length ? `<p><span class="etiqueta etiqueta-contra">Contra</span> ${nomes(e.contra)}</p>` : ''}
-${e.ausentes.length ? `<p><span class="etiqueta etiqueta-ausentes">Ausentes</span> ${nomes(e.ausentes)}</p>` : ''}
+  const ordem = new Map(d.vereadores.map((v, i) => [v.id, i]));
+  return (ids) => [...ids].sort((a, b) => (ordem.get(a) ?? 99) - (ordem.get(b) ?? 99))
+    .map((id) => `<a href="${prefixo}vereador/${esc(id)}.html">${esc(nome[id] || id)}</a>`).join(', ');
+}
+
+function blocoEvento(e, pj, d, ctx, prefixo) {
+  const v = votosDoEvento(e, d.presenca, ctx.mesa, opcoesDe(pj));
+  const nomes = nomesDe(d, prefixo);
+  const linha = (classe, rotulo, ids) => (ids.length ? `<p><span class="etiqueta etiqueta-${classe}">${rotulo}</span> ${nomes(ids)}</p>` : '');
+  return `<li>
+<p class="resultado"><span class="data">${dataBR(e.data)}</span> ${e.turno ? `${esc(e.turno)}: ` : ''}${esc(e.resultado)}${v.unanimidade ? ' <span class="etiqueta etiqueta-unanime">unanimidade</span>' : ''}</p>
+${linha('favor', 'A favor', v.aFavor)}${linha('contra', 'Contra', v.contra)}${linha('ausentes', 'Ausentes na votação', v.ausentes)}${linha('ausentes', 'Faltaram à sessão', v.faltaramSessao)}
+${v.presidiu ? `<p><span class="etiqueta etiqueta-presidiu">Presidiu a sessão</span> ${nomes([v.presidiu])} (pelo Regimento, o presidente só vota em empate, em matéria que exige dois terços e na eleição da Mesa)</p>` : ''}
+${FRASE_SITUACAO[v.situacao] ? `<p class="nota">${esc(FRASE_SITUACAO[v.situacao])}</p>` : ''}
 <p>${seloFonte(e.url, 'PDF oficial')}</p>
-</li>`).join('')}</ul>
-</article>`).join('\n');
+</li>`;
+}
+
+export function paginaVotacao(pj, d, ctx = {}) {
+  const tipo = TIPOS[tipoProjeto(pj.rotulo)];
+  const x = explicacaoDe(ctx.explicacoes, pj.rotulo);
+  const caminho = `votacao/${ctx.slugs.get(pj.rotulo)}.html`;
+  const titulo = x ? x.resumo.replace(/\.$/, '') : pj.rotulo;
+  const corpo = `<h1>${esc(pj.rotulo)}</h1>
+${x ? `<p class="explicacao">${esc(x.resumo)}</p><p class="partido">Tema: ${esc(TEMAS[x.tema] || 'Outros')}</p>` : aviso('Explicação em preparação. Abaixo, o texto oficial da Câmara.')}
+<section class="secao cartao"><h2>${esc(tipo.nome)}: o que é</h2><p>${esc(tipo.oQueE)}</p></section>
+<section class="secao cartao"><h2>Como foi a votação</h2><ul class="eventos">${pj.eventos.map((e) => blocoEvento(e, pj, d, ctx, '../')).join('')}</ul></section>
+<section class="secao cartao"><h2>Texto oficial</h2><p>${esc(pj.ementa)}</p><p class="partido">Autor: ${esc(pj.autor)}</p>${pj.url ? `<p>${seloFonte(pj.url, 'ficha na Câmara')}</p>` : ''}</section>
+<p><a href="../votacoes.html">← Todas as votações</a> · <a href="../fontes.html#votacoes">Como contamos os votos</a></p>`;
+  return layout({
+    titulo: `${pj.rotulo}: ${titulo}`,
+    descricao: `${x ? x.resumo : pj.ementa}`.slice(0, 155),
+    caminho,
+    prefixo: '../',
+    trilha: [{ nome: 'Câmara', caminho: 'camara.html' }, { nome: 'Votações', caminho: 'votacoes.html' }, { nome: pj.rotulo, caminho }],
+    jsonld: { '@context': 'https://schema.org', '@type': 'Article', headline: pj.rotulo, description: x ? x.resumo : pj.ementa, url: `${ENDERECO}${caminho}`, inLanguage: 'pt-BR', dateModified: ultimo(pj).data, about: { '@type': 'Legislation', name: pj.rotulo, legislationJurisdiction: 'Salto/SP' }, publisher: ORGANIZACAO },
+    corpo,
+    atualizadoEm: d.meta.atualizadoEm,
+  });
+}
+
+export function paginaVotacoes(d, ctx = {}) {
+  const ordenados = [...d.votacoes].sort((a, b) => ultimo(b).data.localeCompare(ultimo(a).data));
+  const totalEventos = d.votacoes.reduce((s, p) => s + p.eventos.length, 0);
+  const cartoes = ordenados.map((pj) => {
+    const grupo = TIPOS[tipoProjeto(pj.rotulo)].grupo;
+    const x = explicacaoDe(ctx.explicacoes, pj.rotulo);
+    const e = ultimo(pj);
+    const v = votosDoEvento(e, d.presenca, ctx.mesa, opcoesDe(pj));
+    const texto = normalizar(`${pj.rotulo} ${pj.ementa} ${x ? x.resumo : ''}`);
+    return `<article class="cartao votacao" data-tipo="${grupo}" data-texto="${esc(texto)}">
+<h2 class="votacao-titulo"><a href="votacao/${esc(ctx.slugs.get(pj.rotulo))}.html">${esc(x ? x.resumo : pj.ementa)}</a></h2>
+<p class="partido">${esc(pj.rotulo)}${x ? ` · ${esc(TEMAS[x.tema] || 'Outros')}` : ''}</p>
+<p class="resultado"><span class="data">${dataBR(e.data)}</span> ${esc(e.resultado)}${v.unanimidade ? ' <span class="etiqueta etiqueta-unanime">unanimidade</span>' : ''}</p>
+<p>${esc(contagem(v)) || ''}${FRASE_SITUACAO[v.situacao] ? ` <span class="nota">${v.situacao === 'comissao' ? 'Votação na comissão.' : 'Sem registro de presença nesta sessão.'}</span>` : ''}</p>
+</article>`;
+  }).join('\n');
+  const chips = [['todos', 'Todas'], ...Object.entries(GRUPOS_VOTACAO)].map(([k, nome]) => `<button type="button" class="chip" data-filtro-tipo="${k}" aria-pressed="${k === 'todos'}">${esc(nome)}</button>`).join('');
   const corpo = `<h1>Votações</h1>
-<p>${numero(d.votacoes.length)} projetos e ${numero(totalEventos)} votações registradas no documento oficial da Câmara.</p>
-${aviso('Leitura do documento oficial "Resultado das votações", publicado pela Câmara. Ele só cita quem votou contra ou faltou, às vezes só pelo primeiro nome. Nome que não deu para identificar com certeza fica de fora.')}
-${artigos}`;
-  return layout({ titulo: 'Votações da Câmara de Salto/SP', trilha: [{ nome: 'Câmara', caminho: 'camara.html' }, { nome: 'Votações', caminho: 'votacoes.html' }], mostrarAtualizado: true, descricao: 'Os projetos votados na Câmara de Salto/SP: o resultado de cada votação e quem votou contra ou faltou, com o PDF oficial da Câmara.', caminho: 'votacoes.html', corpo, atualizadoEm: d.meta.atualizadoEm });
+<p>${numero(d.votacoes.length)} projetos e ${numero(totalEventos)} votações registradas no documento oficial da Câmara, cada uma explicada em português simples. Abra uma votação para ver quem votou a favor, contra ou faltou.</p>
+${aviso('A Câmara publica só quem votou contra e quem faltou. "A favor" é deduzido apenas em votação de plenário com presença registrada no dia: são os presentes que não votaram contra nem faltaram à votação. <a href="fontes.html#votacoes">Veja a regra</a>.')}
+<div class="filtros-votacoes"><div class="chips" role="group" aria-label="Tipo de votação">${chips}</div>
+<label for="filtro-votacoes" class="sr-only">Buscar votação</label><input id="filtro-votacoes" type="search" placeholder="Buscar por assunto, número ou nome"><p id="contagem-votacoes" aria-live="polite"></p></div>
+<div id="lista-votacoes">${cartoes}</div>`;
+  return layout({ titulo: 'Votações da Câmara de Salto/SP explicadas', trilha: [{ nome: 'Câmara', caminho: 'camara.html' }, { nome: 'Votações', caminho: 'votacoes.html' }], mostrarAtualizado: true, descricao: 'Cada projeto votado na Câmara de Salto/SP explicado em português simples: o resultado e quem votou a favor, contra ou faltou, com o PDF oficial.', caminho: 'votacoes.html', corpo, atualizadoEm: d.meta.atualizadoEm });
 }

@@ -160,6 +160,14 @@ a.cartao-numero:hover { border-color: var(--rio); }
 .etiqueta { display: inline-block; font-size: .78rem; font-weight: 600; border-radius: 999px; padding: .12rem .6rem; margin-right: .3rem; }
 .etiqueta-contra { background: #FBE4E2; color: #8A1C15; }
 .etiqueta-ausentes { background: #FDEBCB; color: var(--ambar-escuro); }
+.etiqueta-favor { background: #DFF3E4; color: #1D5E2E; }
+.etiqueta-unanime { background: #E3ECF7; color: var(--rio-escuro); }
+.etiqueta-presidiu { background: #EEE; color: #333; }
+.explicacao { font-size: 1.1rem; }
+.votacao-titulo a { color: inherit; }
+.filtros-votacoes { margin: 1rem 0; }
+.filtros-votacoes .chips { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: .6rem; }
+.filtros-votacoes input { width: 100%; min-height: 44px; padding: .5rem .8rem; border: 1px solid var(--linha); border-radius: 8px; font: inherit; }
 
 .contador-impostos { background: var(--branco); border: 3px solid var(--ambar); border-radius: var(--raio-contador); box-shadow: var(--sombra); padding: 1.1rem; margin: 1rem 0; text-align: center; }
 .contador-impostos .rotulo { margin: 0; color: var(--suave); font-weight: 600; }

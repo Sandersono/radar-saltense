@@ -196,6 +196,32 @@
     });
   }
 
+  // Votações: filtro por tipo e busca por texto (sem JS a lista toda aparece).
+  const listaVotacoes = document.getElementById('lista-votacoes');
+  if (listaVotacoes) {
+    const campo = document.getElementById('filtro-votacoes');
+    const contagemV = document.getElementById('contagem-votacoes');
+    const botoesTipo = [...document.querySelectorAll('[data-filtro-tipo]')];
+    const cartoesV = [...listaVotacoes.children];
+    let tipoAtual = 'todos';
+    const aplicar = () => {
+      const q = norm(campo.value);
+      let n = 0;
+      for (const c of cartoesV) {
+        const ok = (tipoAtual === 'todos' || c.dataset.tipo === tipoAtual) && (!q || c.dataset.texto.includes(q));
+        c.hidden = !ok;
+        if (ok) n++;
+      }
+      contagemV.textContent = q || tipoAtual !== 'todos' ? (n ? `${n} ${n === 1 ? 'votação' : 'votações'}` : 'Nenhuma votação encontrada.') : '';
+    };
+    for (const b of botoesTipo) b.addEventListener('click', () => {
+      tipoAtual = b.dataset.filtroTipo;
+      for (const x of botoesTipo) x.setAttribute('aria-pressed', String(x === b));
+      aplicar();
+    });
+    campo.addEventListener('input', aplicar);
+  }
+
   // Raio-X: seletor de ano (sem JS todos os anos aparecem)
   const botoesAno = [...document.querySelectorAll('[data-ano-botao]')];
   if (botoesAno.length) {
