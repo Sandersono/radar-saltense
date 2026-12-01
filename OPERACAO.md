@@ -145,6 +145,8 @@ Os alertas são issues com o rótulo `sentinela` no repositório e chegam por e-
 | Origem do dinheiro: código sem nome | Baixar a planilha de fontes do ano no Tesouro (link em `data/referencia/fontes-recursos.json`) e acrescentar o código que faltou. |
 | Bairro novo passou de 10 pedidos | Colocar o nome fixo em `data/referencia/bairros-apelidos.json` (`nomes`). Depois, procurar o nome em `data/referencia/bairros-oficiais.json` e registrar em `oficial` (chave → nome oficial; `[]` se não consta) ou em `oficial_ligados` (quando o cadastro divide a área em vários nomes). Só registrar correspondência conferida. Em dúvida, seção 8. |
 | Bairros oficiais: arquivo não lido ou com erro | As páginas saem sem a linha do nome oficial. Corrigir o JSON de `data/referencia/bairros-oficiais.json` (ver seção 7). |
+| Votações sem explicação (N) | Normal por alguns dias depois de uma votação: a rotina semanal de terça escreve e abre PR. Se passar de duas semanas, conferir a rotina (claude.ai/code/routines). |
+| Votações explicadas ou Mesa da Câmara: arquivo não lido | As páginas de votação saem só com o texto oficial (ou com o presidente contado como os demais). Corrigir o JSON em `data/referencia/`. |
 | Issue `manutencao-*` | Ver a seção 11: cada verificação diz no próprio issue o que fazer e em qual arquivo. |
 | "Manutenção, …: a verificação falhou" | A própria verificação quebrou (ex.: IBGE ou Registro.br fora do ar). Abrir o log pelo link do issue; se foi a rede, rodar de novo pelo botão "Run workflow" do workflow e fechar o issue. O site não é afetado. |
 
@@ -164,6 +166,7 @@ Os alertas são issues com o rótulo `sentinela` no repositório e chegam por e-
 |---|---|---|---|
 | Revisão semanal do site (`trig_018Fb3LRdAqgF4c4v81d5WeG`) | Segundas, 10:00 | Só lê o site no ar: números que não batem entre páginas, saltos estranhos, datas paradas, seções vazias, links oficiais quebrados, texto que soe como acusação, gênero de pessoa, CPF. Não muda nada. | Relatório na sessão; issue `revisao-semanal` se o GitHub CLI estiver disponível (fecha quando tudo certo). |
 | Revisão anual dos textos Entenda (`trig_01YZZNbcnarGgsUicTnugwuV`) | 10 de fevereiro, 09:00 | Confere na fonte oficial cada lei citada em `data/referencia/entenda.json` (reforma tributária, CF 29-A, 166, 212, Fundeb, LAI, Lei Orgânica e Regimento de Salto). | Se algo mudou: PR no ramo `entenda/<ano>` para aprovação; se nada mudou: "Nada mudou nas leis citadas". Nunca publica sozinha. |
+| Explicações de votações novas (`trig_01VbtK8cvW7HfZa6nnDXFfyb`) | Terças, 09:00 | Lista os projetos votados sem explicação em `data/referencia/votacoes-explicadas.json` e escreve as explicações seguindo `docs/votacoes-explicadas-redacao.md`; roda `node check/votos.mjs`. | Se havia algo novo: PR no ramo `explicacoes/<data>` para você aprovar (nunca publica sozinha). Se nada: "Nenhuma votação nova sem explicação". |
 
 Gerenciar (pausar, rodar agora, mudar horário): claude.ai/code/routines.
 
@@ -187,6 +190,8 @@ Gerenciar (pausar, rodar agora, mudar horário): claude.ai/code/routines.
 - `data/referencia/emendas.json`: gerado pela ferramenta de emendas.
 - `data/referencia/entenda.json`: textos do Entenda e perguntas frequentes. Os números de Salto só por placeholder (lista em `src/site/entenda.js`, `PLACEHOLDERS`); `npm run checar` confere o contrato (`check/entenda.mjs`).
 - `data/referencia/fontes-recursos.json`: tabela oficial de fontes de recursos e códigos de acompanhamento (CO) do Tesouro (Portaria STN 710/2021). Trocar quando sair a tabela de um ano novo (a de 2027 vem da Portaria STN/MF 1.986/2026).
+- `data/referencia/votacoes-explicadas.json`: explicação em português simples de cada projeto votado (resumo, tema, data da conferência). Regras de redação: `docs/votacoes-explicadas-redacao.md`; validação: `src/regras/explicacoes.js`. Os novos entram pela rotina semanal (PR para aprovar).
+- `data/referencia/camara-mesa.json`: regra do Regimento (art. 11, § 2º) e da Lei Orgânica (art. 25, parágrafo único) sobre o voto do presidente e quem presidiu a Câmara em cada período. Conferir em janeiro dos anos ímpares (nova Mesa) e se o Regimento mudar.
 - `src/config.js`: vereadores esperados, medição de audiência (Cloudflare e GA4), grafias de nomes nas votações e a população (`POPULACAO`, divisor do "por morador" do impostômetro; o campo `ano` é opcional e serve à verificação mensal da população).
 
 ## 8. Bairros: conferência
