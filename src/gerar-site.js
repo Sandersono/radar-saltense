@@ -169,7 +169,7 @@ export async function gerarSite(d, destino, semanasSalvas = null, { lastmod: arq
   catch (e) { avisar(`Mesa da Câmara: arquivo não lido (${e.message}); o presidente conta como os demais vereadores.`); }
   const slugsVotacao = slugsDosProjetos(d.votacoes);
   const ctxVotacoes = { explicacoes, mesa, slugs: slugsVotacao };
-  const faltamExplicar = semExplicacao(explicacoes, d.votacoes);
+  const faltamExplicar = semExplicacao(explicacoes, d.votacoes.filter((p) => p.eventos && p.eventos.length));
   if (faltamExplicar.length) avisar(`Votações sem explicação (${faltamExplicar.length}): ${faltamExplicar.slice(0, 15).join('; ')}${faltamExplicar.length > 15 ? '…' : ''}. Escrever em data/referencia/votacoes-explicadas.json (OPERACAO.md).`);
 
   await pagina('index.html', paginaInicial(d));
