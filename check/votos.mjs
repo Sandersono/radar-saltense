@@ -85,4 +85,16 @@ const doisTercos = votosDoEvento(ev, presenca, mesa, { exigeDoisTercos: true });
 assert.deepEqual(doisTercos.aFavor, ['ana', 'davi']);
 assert.equal(doisTercos.presidiu, null);
 
+// Explicações curadas: validação e busca pela chave do projeto
+const { TEMAS, validarExplicacoes, explicacaoDe, semExplicacao } = await import('../src/regras/explicacoes.js');
+const arq = { projetos: { 'mocao nº 11/2026': { resumo: 'A Câmara parabeniza o atleta Leandro Dias pelo desempenho no kickboxing.', tema: 'homenagem', conferidoEm: '2026-12-01' } } };
+assert.deepEqual(validarExplicacoes(arq), []);
+assert.equal(explicacaoDe(arq, 'Moção nº 11/2026').tema, 'homenagem');
+assert.equal(explicacaoDe(arq, 'Moção nº 12/2026'), null);
+assert.deepEqual(semExplicacao(arq, [{ rotulo: 'Moção nº 11/2026' }, { rotulo: 'Moção nº 12/2026' }]), ['Moção nº 12/2026']);
+assert.ok(TEMAS.saude);
+const ruim = { projetos: { a: { resumo: 'Projeto importante.', tema: 'xyz', conferidoEm: 'ontem' }, b: { resumo: '', tema: 'saude', conferidoEm: '2026-12-01' } } };
+assert.equal(validarExplicacoes(ruim).length, 4); // adjetivo, tema, data, resumo vazio
+assert.deepEqual(validarExplicacoes(null), []);
+
 console.log('ok: votos');
