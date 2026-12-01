@@ -61,6 +61,10 @@ import { classificar } from '../src/regras/classificar.js';
   assert.equal(classificar('Resolução', 'Institui a Semana do Legislativo Jovem'), 'homenagem');
   assert.equal(classificar('Ato da Presidência', 'Dispõe sobre normas administrativas'), 'administrativo');
   assert.equal(classificar('Categoria Nova', 'qualquer coisa'), 'outros');
+  assert.equal(classificar('Decreto Legislativo', 'Concede o Título de Cidadã Saltense à Sra. Fulana'), 'homenagem');
+  assert.equal(classificar('Decreto Legislativo', 'Concede os títulos de Cidadãos Eméritos a Fulano e Beltrano'), 'homenagem');
+  assert.equal(classificar('Decreto Legislativo', 'Concede à Sra. Fulana o título de cidadã honorária'), 'homenagem');
+  assert.equal(classificar('Decreto Legislativo', 'Institui o Programa Cidadania Ativa e a segurança cidadã'), 'lei');
   console.log('ok: classificar');
 }
 
@@ -244,6 +248,31 @@ import { lerVotacoes } from '../src/regras/votacao-pdf.js';
     ],
   ]);
   assert.deepEqual(r5.map((b) => [b.rotulo, b.eventos.length]), [['Projeto de Lei nº 72/2025', 1], ['Projeto de Lei nº 73/2025', 1]]);
+  // Texto centralizado na célula: a votação começa acima do rótulo (na 1ª página e no meio dela).
+  const r6 = lerVotacoes([[
+    { str: 'Nº da', x: 34, y: 503 }, { str: 'Propositura', x: 34, y: 492 }, { str: 'Data da Votação', x: 631, y: 503 }, { str: 'Solução Final', x: 631, y: 492 },
+    { str: 'Projeto de Lei', x: 34, y: 400 }, { str: 'nº 10/2026', x: 34, y: 389 },
+    { str: 'Dispõe sobre a', x: 105, y: 411 }, { str: 'coisa um', x: 105, y: 400 }, { str: 'e dá outras', x: 105, y: 389 }, { str: 'providências.', x: 105, y: 378 },
+    { str: '10.03.2026', x: 578, y: 427 }, { str: 'Art. 1º rejeitado por unanimidade de votos', x: 578, y: 416 },
+    { str: 'Art. 2º aprovado por maioria de votos', x: 578, y: 394 }, { str: 'Contra: Michel e Graziela', x: 578, y: 383 },
+    { str: 'Art. 3º rejeitado por unanimidade de votos', x: 578, y: 362 },
+    { str: 'Projeto de Lei nº 11/2026', x: 34, y: 330 }, { str: 'Institui o dia', x: 105, y: 330 },
+    { str: '17.03.2026', x: 578, y: 330 }, { str: 'Projeto aprovado por unanimidade de', x: 578, y: 319 }, { str: 'votos. Ausente Graziela', x: 578, y: 308 },
+    { str: 'Projeto de Resolução', x: 34, y: 250 }, { str: 'nº 03/2026', x: 34, y: 239 },
+    { str: 'Altera o', x: 105, y: 255 }, { str: 'Regimento', x: 105, y: 244 }, { str: 'Interno.', x: 105, y: 233 },
+    { str: '20.08.2026', x: 578, y: 266 }, { str: 'Projeto de Resolução rejeitado por maioria de votos.', x: 578, y: 255 },
+    { str: 'Contra: Almir e Henrique', x: 578, y: 244 }, { str: 'Ausente: Luzia', x: 578, y: 222 },
+  ]]);
+  assert.deepEqual(r6.map((b) => b.rotulo), ['Projeto de Lei nº 10/2026', 'Projeto de Lei nº 11/2026', 'Projeto de Resolução nº 03/2026']);
+  assert.equal(r6[0].ementa, 'Dispõe sobre a coisa um e dá outras providências.');
+  assert.deepEqual(r6[0].eventos.map((e) => [e.resultado, e.contra]), [
+    ['Art. 1º rejeitado por unanimidade de votos', []],
+    ['Art. 2º aprovado por maioria de votos', ['Michel', 'Graziela']],
+    ['Art. 3º rejeitado por unanimidade de votos', []],
+  ]);
+  assert.deepEqual(r6[1].eventos.map((e) => [e.resultado, e.ausentes]), [['Projeto aprovado por unanimidade de votos.', ['Graziela']]]);
+  assert.deepEqual(r6[2].eventos.map((e) => [e.data, e.contra, e.ausentes]), [['2026-08-20', ['Almir', 'Henrique'], ['Luzia']]]);
+  assert.equal(r6[2].ementa, 'Altera o Regimento Interno.');
   const dez = [
     { str: 'PRESENÇA DOS VEREADORES - DEZEMBRO 2025', x: 76, y: 774 },
     { str: '15/12', x: 289, y: 756 }, { str: '15/12', x: 349, y: 756 },
@@ -365,16 +394,19 @@ import { valorBR, grupoReceita, tipoImposto, resumirReceitas, montarImpostometro
   assert.equal(imp.fimOficial, '2026-09-30');
   assert.equal(imp.oficialAno, 9000);
   assert.equal(imp.inicioEstimativa, '2026-10-01');
-  assert.ok(Math.abs(imp.ritmoDiario - 12000 / 365) < 1e-9);
+  // ritmo sazonal: out a dez/2025 (3 meses, 92 dias) para estimar out a dez/2026
+  assert.ok(Math.abs(imp.ritmoDiario - 3000 / 92) < 1e-9);
+  assert.equal(imp.ritmoSazonal, true);
+  assert.deepEqual(imp.mesesBaseRitmo, ['2025-10', '2025-11', '2025-12']);
   assert.deepEqual(imp.anoAnterior, { ano: 2025, mesesPublicados: 3, total: 3000, fechado: false });
   assert.equal(imp.serie[2026][8], 1000);
   assert.equal(imp.serie[2026][9], null);
   assert.deepEqual(imp.tiposAno, { iptu: 9000 });
   const dia = (s) => Date.parse(`${s}T00:00:00-03:00`);
-  assert.ok(Math.abs(valorContador(imp, dia('2026-10-11')) - (9000 + 10 * 12000 / 365)) < 1e-6);
+  assert.ok(Math.abs(valorContador(imp, dia('2026-10-11')) - (9000 + 10 * 3000 / 92)) < 1e-6);
   assert.equal(valorContador(imp, dia('2026-09-15')), 9000);
   // virada do ano: o contador de 2026 para em 31/12 (92 dias de out a dez)
-  assert.ok(Math.abs(valorContador(imp, dia('2027-01-05')) - (9000 + 92 * 12000 / 365)) < 1e-6);
+  assert.ok(Math.abs(valorContador(imp, dia('2027-01-05')) - (9000 + 92 * 3000 / 92)) < 1e-6);
   // janeiro de 2027 sem mês publicado: a parte oficial é 0 e a estimativa começa em 1º/01
   const jan = montarImpostometro(resumirReceitas(porMes), 2027);
   assert.equal(jan.oficialAno, 0);
@@ -384,15 +416,17 @@ import { valorBR, grupoReceita, tipoImposto, resumirReceitas, montarImpostometro
   assert.equal(jan.temOficialAno, false);
   assert.equal(jan.anoPainel, 2026);
   assert.deepEqual(jan.tiposPainel, { iptu: 9000 });
-  assert.equal(jan.mesesRitmo, 12);
+  assert.equal(jan.mesesRitmo, 12, 'jan/2027 sem os 12 meses de 2026: volta aos últimos 12 publicados');
+  assert.equal(jan.ritmoSazonal, false);
   assert.equal(imp.temOficialAno, true);
   assert.equal(imp.anoPainel, 2026);
   // 14 meses publicados: o ritmo usa só os 12 últimos
   const p14 = {};
   for (const m of ['2025-08', '2025-09', '2025-10', '2025-11', '2025-12', '2026-01', '2026-02', '2026-03', '2026-04', '2026-05', '2026-06', '2026-07', '2026-08', '2026-09']) p14[m] = [L(IPTU, '1.000,00')];
   const i14 = montarImpostometro(resumirReceitas(p14), 2026);
-  assert.equal(i14.mesesRitmo, 12);
-  assert.ok(Math.abs(i14.ritmoDiario - 12000 / 365) < 1e-9);
+  // com out a dez do ano anterior publicados, vale o ritmo sazonal (3 meses)
+  assert.equal(i14.mesesRitmo, 3);
+  assert.ok(Math.abs(i14.ritmoDiario - 3000 / 92) < 1e-9);
   // último mês publicado = dezembro: a estimativa começa em 1º/01 e o contador não passa do oficial
   const pdez = {};
   for (let m = 1; m <= 12; m++) pdez[`2026-${String(m).padStart(2, '0')}`] = [L(IPTU, '1.000,00')];

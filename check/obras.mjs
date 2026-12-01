@@ -149,6 +149,21 @@ assert.deepEqual(clinica.promessas, ['6.1']);
 assert.equal(r.resumo.total, 2);
 assert.equal(r.resumo.valorContratado, 4550000);
 
+// Composição do total "em contratos": mesmo filtro do resumo; fontes e a maior obra calculadas dos dados.
+{
+  const { composicaoValor } = await import('../src/site/obras.js');
+  const c = composicaoValor([
+    { tipoValor: 'contrato', grupo: 'execucao', valor: 600, contrato: { id: 'k1' }, titulo: 'Barragem', orgao: 'Consórcio', anoContrato: 2023 },
+    { tipoValor: 'contrato', grupo: 'paralisada', valor: 300, contrato: null, titulo: 'Escola' },
+    { tipoValor: 'contrato', grupo: 'execucao', valor: 100, contrato: { id: 'k2' }, titulo: 'Praça' },
+    { tipoValor: 'contrato', grupo: 'encerrada', valor: 5000, contrato: { id: 'k3' }, titulo: 'Fora' },
+    { tipoValor: 'estimado', grupo: 'licitacao', valor: 9000, titulo: 'Fora' },
+  ]);
+  assert.deepEqual([c.total, c.pncp, c.outras, c.maior.titulo, c.pct], [1000, 2, 1, 'Barragem', 60]);
+  assert.equal(composicaoValor([]), null);
+  assert.equal(composicaoValor(r.lista).total, r.resumo.valorContratado);
+}
+
 // Paralisada da Prefeitura só casa com valor igual E pelo menos 2 palavras em comum; sem isso, entra sozinha.
 const ctCentro = enxugarContrato({ numeroControlePNCP: '46634507000106-2-000010/2026', orgaoEntidade: { cnpj: '46634507000106' }, niFornecedor: '11111111000111', nomeRazaoSocialFornecedor: 'REVIDE LTDA', objetoContrato: 'Construção de um centro comunitário no bairro Jd. União', categoriaProcesso: { id: 7 }, tipoContrato: { nome: 'Contrato' }, valorGlobal: 186500, dataAssinatura: '2026-01-20', dataVigenciaFim: '2027-01-20' });
 const ctOutro = { ...ctCentro, id: '46634507000106-2-000011/2026', objeto: 'Reforma da cozinha da escola municipal' };

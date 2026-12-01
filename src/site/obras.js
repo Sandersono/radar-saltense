@@ -109,13 +109,35 @@ function secaoFontes(f) {
   return `<section id="fontes-obras" class="secao cartao">
 <h2>De onde vêm estes dados</h2>
 <ul>
-<li><strong>PNCP:</strong> licitações por concorrência e contratos de obra da Prefeitura, do SAAE e do Consórcio do Ribeirão Piraí publicados desde 2025. Conta como obra o que é concorrência, categoria "obras" ou "serviços de engenharia", ou contratação de emergência, e tem palavras de obra no objeto (construção, reforma, pavimentação, rede, ETA…).${f.pncp ? ` Dados de ${esc(diaBR(f.pncp))}.` : ''} ${seloFonte(URL_PNCP_API, 'API do PNCP')}</li>
+<li><strong>PNCP:</strong> licitações por concorrência e contratos de obra da Prefeitura, do SAAE e do Consórcio do Ribeirão Piraí publicados desde 2025. Conta como obra o que é concorrência, categoria "obras" ou "serviços de engenharia", ou contratação de emergência, e tem palavras de obra no objeto (construção, reforma, pavimentação, rede, ETA…). Algumas entram fora desse critério por estarem ligadas, à mão, a uma promessa do plano de governo (por exemplo, o tapa-buracos e os painéis com inversores das elevatórias de água).${f.pncp ? ` Dados de ${esc(diaBR(f.pncp))}.` : ''} ${seloFonte(URL_PNCP_API, 'API do PNCP')}</li>
 <li><strong>Obrasgov.br:</strong> obras de Salto com dinheiro federal executadas pela Prefeitura ou pelo SAAE, com a porcentagem já feita informada ao Governo Federal.${f.obrasgov ? ` Dados de ${esc(diaBR(f.obrasgov))}.` : ''} ${seloFonte(URL_OBRASGOV_API, 'API do Obrasgov.br')}</li>
 <li><strong>Painel de Obras do TCE-SP:</strong> a situação (no prazo, atrasada, paralisada) das obras que a Prefeitura declarou ao Tribunal. O painel é atualizado duas vezes por ano e não traz obras abaixo de R$ 96.050.${f.tceDataBase ? ` Data-base: ${esc(f.tceDataBase)}.` : ''} ${seloFonte(URL_TCE, 'Painel de Obras (TCE-SP)')}</li>
 <li><strong>Consulta de Obras Paralisadas:</strong> página da Prefeitura com as obras que ela mesma declara paralisadas.${f.paralisadasModificado ? ` Página atualizada em ${esc(diaBR(f.paralisadasModificado))}.` : ''} ${seloFonte(f.paralisadasLink || URL_PARALISADAS, 'página da Prefeitura')}</li>
 </ul>
 <p class="nota">"Paralisada", "atrasada" e "no prazo" são palavras das fontes, sempre com o nome de quem disse. A ligação entre uma obra e uma promessa do plano de governo é conferida à mão. Empresas aparecem pelo nome; contratado pessoa física aparece só como "pessoa física".</p>
 </section>`;
+}
+
+// De onde vem o total "em contratos" (mesmo filtro de resumo.valorContratado): quantos valores vêm do PNCP,
+// quantos de outra fonte (painel do TCE-SP ou página da Prefeitura) e quanto do total é a maior obra.
+export function composicaoValor(lista) {
+  const itens = (lista || []).filter((o) => o.tipoValor === 'contrato' && (o.grupo === 'paralisada' || o.grupo === 'execucao') && o.valor > 0);
+  const total = itens.reduce((s, o) => s + o.valor, 0);
+  if (!itens.length || !(total > 0)) return null;
+  const maior = itens.reduce((m, o) => (o.valor > m.valor ? o : m));
+  const pncp = itens.filter((o) => o.contrato).length;
+  return { total, pncp, outras: itens.length - pncp, maior, pct: Math.round((maior.valor / total) * 100) };
+}
+
+function fraseComposicao(lista) {
+  const c = composicaoValor(lista);
+  if (!c) return '';
+  const fontes = c.outras
+    ? `O total soma valores de contrato de fontes diferentes: ${numero(c.pncp)} ${c.pncp === 1 ? 'valor global' : 'valores globais'} do PNCP e ${numero(c.outras)} ${c.outras === 1 ? 'valor' : 'valores'} do painel do TCE-SP ou da página da Prefeitura, para obras sem contrato achado no PNCP.`
+    : 'O total soma o valor global de cada contrato no PNCP.';
+  const m = c.maior;
+  const quem = [m.orgao, m.anoContrato].filter(Boolean).join(', ');
+  return `${fontes} A maior obra, ${esc(tituloCurto(m))}${quem ? ` (${esc(quem)})` : ''}, é ${c.pct}% do total (${reais(m.valor)}).`;
 }
 
 // Cartão-resumo na página da Prefeitura.
@@ -132,6 +154,7 @@ export function cartaoObras(d) {
   return `<section id="obras" class="secao cartao">
 <h2>Obras em Salto</h2>
 <p>${numero(o.resumo.total)} ${o.resumo.total === 1 ? 'obra na lista' : 'obras na lista'}${partes.length ? `: ${partes.join(', ')}` : ''}. Os contratos em execução ou paralisados somam <strong>${reais(o.resumo.valorContratado)}</strong>.</p>
+${fraseComposicao(o.lista) ? `<p class="nota">${fraseComposicao(o.lista)}</p>` : ''}
 <p class="nota">A lista junta o PNCP, o Obrasgov.br, o Painel de Obras do TCE-SP e a página de obras paralisadas da Prefeitura.</p>
 <p><a class="botao" href="obras.html">Ver as obras</a></p>
 </section>`;
@@ -174,6 +197,7 @@ ${cartaoNumero({ valor: numero(r.total), rotulo: 'obras na lista, fora as encerr
 ${cartaoNumero({ valor: reais(r.valorContratado), rotulo: 'em contratos de obras em execução ou paralisadas' })}
 ${cartaoNumero({ valor: numero(r.paralisadas), rotulo: `${r.paralisadas === 1 ? 'obra paralisada' : 'obras paralisadas'}, segundo a Prefeitura, o TCE-SP ou o Obrasgov.br`, href: r.paralisadas ? '#paralisadas' : undefined })}
 </div>
+${fraseComposicao(o.lista) ? `<p class="nota">${fraseComposicao(o.lista)}</p>` : ''}
 </section>
 ${sumario(tudo, [...GRUPOS.map(([, titulo, ancora]) => [ancora, titulo.replace(/,.*$/, '')]), ['fontes-obras', 'Fontes']])}
 ${tudo}`;

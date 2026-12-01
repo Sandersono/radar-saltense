@@ -215,7 +215,7 @@ export function processar({ vereadores, cardsPorAno, presencas, votacoes, receit
       ...v,
       fotoLocal: (fotos && fotos[v.id]) || null,
       porGrupo,
-      totalPropostas: props.length,
+      totalPropostas: props.filter((p) => p.grupo !== 'administrativo').length,
       presenca: { P: pr.P, A: pr.A, AJ: pr.AJ, total: pr.sessoes.length },
       votosContra: todosEventos.filter((e) => e.contra.includes(v.id)).length,
       ausenciasVotacao: todosEventos.filter((e) => e.ausentes.includes(v.id)).length,

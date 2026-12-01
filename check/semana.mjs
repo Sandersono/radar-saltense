@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { janelaSemana, hojeSP, resumoSemana, marcos, textoWhatsApp, acumularNovidades, resumoSemanaCalendario, atualizarSemanas, serializarSemanas, INICIO_ARQUIVO } from '../src/regras/semana.js';
+import { janelaSemana, hojeSP, resumoSemana, marcos, textoWhatsApp, acumularNovidades, resumoSemanaCalendario, atualizarSemanas, serializarSemanas, INICIO_ARQUIVO, SEMANAS_RECONTADAS, bairrosDaSemana } from '../src/regras/semana.js';
 import { layout } from '../src/site/base.js';
 
 // Novidades guardadas 7 dias, sem repetir o mesmo texto.
@@ -82,19 +82,35 @@ assert.equal(resumoSemanaCalendario(dr, '2026-11-16', '2026-11-22').completa, fa
 assert.equal(resumoSemanaCalendario(dr, '2026-11-16', '2026-11-23').completa, true);
 assert.equal(resumoSemanaCalendario(dr, '2026-11-16', '2026-11-23').proposituras.total, 2);
 
-// Histórico: começa em 2024-12-30; semana completa salva não é reescrita; semana incompleta é refeita sem perder novidades.
+// Histórico: começa em 2024-12-30; semana completa recente é recontada; semana incompleta é refeita sem perder novidades.
 const hist = atualizarSemanas({}, dr, '2025-01-15');
 assert.deepEqual(Object.keys(hist), [INICIO_ARQUIVO, '2025-01-06', '2025-01-13']);
 assert.equal(INICIO_ARQUIVO, '2024-12-30');
 assert.deepEqual(Object.values(hist).map((x) => x.completa), [true, true, false]);
 const salva = { completa: true, marcador: 'antiga' };
 const hist2 = atualizarSemanas({ '2024-12-30': salva, '2025-01-13': { completa: false, novidades: ['velha'] } }, dr, '2025-01-20', [{ data: '2025-01-20', texto: 'nova' }]);
-assert.equal(hist2['2024-12-30'], salva);
+assert.equal(hist2['2024-12-30'].marcador, undefined); // fechada há menos de SEMANAS_RECONTADAS semanas: recontada
 assert.deepEqual(hist2['2025-01-13'].novidades, ['velha']);
 assert.equal(hist2['2025-01-13'].completa, true);
 assert.deepEqual(hist2['2025-01-20'].novidades, ['nova']);
 assert.deepEqual(Object.keys(hist2), ['2024-12-30', '2025-01-06', '2025-01-13', '2025-01-20']);
 assert.deepEqual(JSON.parse(serializarSemanas(hist2)), hist2);
+
+// Proposta publicada com atraso entra na semana fechada recente; semana antiga fica como foi salva;
+// recontagem com menos propostas que o salvo (coleta incompleta) não apaga nada.
+assert.equal(SEMANAS_RECONTADAS, 4);
+const dAtraso = { ...d, proposituras: [{ data: '2026-11-10', vereadores: ['a'], locais: [] }, { data: '2026-11-11', vereadores: ['a'], locais: [] }, { data: '2026-10-01', vereadores: ['a'], locais: [] }] };
+const velhaAntiga = { completa: true, proposituras: { total: 1, bairros: [] }, marcador: 'antiga' };
+const h3 = atualizarSemanas({ '2026-09-28': velhaAntiga, '2026-11-09': { completa: true, proposituras: { total: 1, bairros: [] }, novidades: ['x'] } }, dAtraso, '2026-11-20');
+assert.equal(h3['2026-11-09'].proposituras.total, 2);
+assert.deepEqual(h3['2026-11-09'].novidades, ['x']);
+assert.equal(h3['2026-09-28'], velhaAntiga);
+assert.equal(atualizarSemanas({ '2026-11-09': { completa: true, proposituras: { total: 5, bairros: [] } } }, dAtraso, '2026-11-20')['2026-11-09'].proposituras.total, 5);
+
+// Bairros mais citados: mesma regra das páginas de bairro (grafias e apelidos juntos, nome da página).
+const refB = { apelidos: { 'bela vista': 'Parque Bela Vista', nacoes: 'Jardim das Nações' }, nomes: {} };
+assert.deepEqual(bairrosDaSemana([{ locais: [loc('Bela Vista')] }, { locais: [loc('Parque Bela Vista')] }, { locais: [loc('Nações'), loc('Jardim das Nações')] }], refB),
+  [{ nome: 'Parque Bela Vista', total: 2 }, { nome: 'Jardim das Nações', total: 1 }]);
 
 // layout: canonical da raiz e de uma página interna; JSON-LD com "</" escapado.
 const lay = (caminho, jsonld) => layout({ titulo: 't', corpo: '', atualizadoEm: '2026-11-16T12:00:00Z', caminho, jsonld });

@@ -1,17 +1,17 @@
 {
  "bairro/barnabe.html": {
-  "hash": "992fc341b0dcc8ce",
-  "quando": "2026-11-18T07:44:24-03:00",
+  "hash": "a6840d3f439219ba",
+  "quando": "2026-12-01T07:34:46-03:00",
   "criado": "2026-11-17T21:43:00-03:00"
  },
  "bairro/buru.html": {
-  "hash": "1d24e479155b7946",
-  "quando": "2026-11-18T07:44:24-03:00",
+  "hash": "fc94fccda59ccbf7",
+  "quando": "2026-12-01T07:34:46-03:00",
   "criado": "2026-11-17T21:43:00-03:00"
  },
  "bairro/cecap.html": {
-  "hash": "a8bc10809552de36",
-  "quando": "2026-11-18T07:44:24-03:00",
+  "hash": "59cea17a556ba484",
+  "quando": "2026-12-01T07:34:46-03:00",
   "criado": "2026-11-17T21:43:00-03:00"
  },
  "bairro/centro.html": {
@@ -20,23 +20,23 @@
   "criado": "2026-11-17T21:43:00-03:00"
  },
  "bairro/chacaras-maracajas.html": {
-  "hash": "9dd5c03cb7597dd6",
-  "quando": "2026-11-18T07:44:24-03:00",
+  "hash": "eb6068d2f0656758",
+  "quando": "2026-12-01T07:34:46-03:00",
   "criado": "2026-11-17T21:43:00-03:00"
  },
  "bairro/estacao.html": {
-  "hash": "b162a6f2014773cf",
-  "quando": "2026-11-18T07:44:24-03:00",
+  "hash": "5f334e2d5176effe",
+  "quando": "2026-12-01T07:34:46-03:00",
   "criado": "2026-11-17T21:43:00-03:00"
  },
  "bairro/guarau.html": {
-  "hash": "b7c03d53b8340c68",
-  "quando": "2026-11-18T07:44:24-03:00",
+  "hash": "1963c0c9c565e449",
+  "quando": "2026-12-01T07:34:46-03:00",
   "criado": "2026-11-17T21:43:00-03:00"
  },
  "bairro/jardim-alvorada.html": {
-  "hash": "8ce54f61b0cb22d7",
-  "quando": "2026-11-18T07:44:24-03:00",
+  "hash": "5ba343e4612ffee0",
+  "quando": "2026-12-01T07:34:46-03:00",
   "criado": "2026-11-17T21:43:00-03:00"
  },
  "bairro/jardim-america.html": {
@@ -45,13 +45,18 @@
   "criado": "2026-11-17T21:43:00-03:00"
  },
  "bairro/jardim-arco-iris.html": {
-  "hash": "0232bf97044151f6",
-  "quando": "2026-11-18T07:44:24-03:00",
+  "hash": "6d44492bdbcc31cd",
+  "quando": "2026-12-01T07:34:46-03:00",
   "criado": "2026-11-17T21:43:00-03:00"
  },
+ "bairro/jardim-arquidiocesano.html": {
+  "hash": "397ab509ca1938c6",
+  "quando": "2026-12-01T07:34:46-03:00",
+  "criado": "2026-12-01T07:34:46-03:00"
+ },
  "bairro/jardim-bandeirantes.html": {
-  "hash": "d0751cd76197dab0",
-  "quando": "2026-11-18T07:44:24-03:00",
+  "hash": "1f794c235b18274f",
+  "quando": "2026-12-01T07:34:46-03:00",
   "criado": "2026-11-17T21:43:00-03:00"
  },
  "bairro/jardim-bom-retiro.html": {
@@ -85,18 +90,18 @@
   "criado": "2026-11-17T21:43:00-03:00"
  },
  "bairro/jardim-das-nacoes-ii.html": {
-  "hash": "cd686e812e0d1854",
-  "quando": "2026-11-18T07:44:24-03:00",
+  "hash": "166b2a71c560e2c2",
+  "quando": "2026-12-01T07:34:46-03:00",
   "criado": "2026-11-17T21:43:00-03:00"
  },
  "bairro/jardim-das-nacoes.html": {
-  "hash": "3919930bd08ef481",
-  "quando": "2026-11-25T03:23:17-03:00",
+  "hash": "a443b2760c849655",
+  "quando": "2026-12-01T07:34:46-03:00",
   "criado": "2026-11-17T21:43:00-03:00"
  },
  "bairro/jardim-donalisio.html": {
-  "hash": "17f1a8d3d0f8649a",
-  "quando": "2026-11-25T03:23:17-03:00",
+  "hash": "cd9343e1b50b8285",
+  "quando": "2026-12-01T07:34:46-03:00",
   "criado": "2026-11-17T21:43:00-03:00"
  },
  "bairro/jardim-dos-ipes.html": {
@@ -115,23 +120,23 @@
   "criado": "2026-11-17T21:43:00-03:00"
  },
  "bairro/jardim-icarai.html": {
-  "hash": "450b564125ecc350",
-  "quando": "2026-11-18T07:44:24-03:00",
+  "hash": "de5f61bd873e756a",
+  "quando": "2026-12-01T07:34:46-03:00",
   "criado": "2026-11-17T21:43:00-03:00"
  },
  "bairro/jardim-imperador.html": {
-  "hash": "f7ec6b7452faedd2",
-  "quando": "2026-11-25T03:23:17-03:00",
+  "hash": "98d3fedb81f3130e",
+  "quando": "2026-12-01T07:34:46-03:00",
   "criado": "2026-11-17T21:43:00-03:00"
  },
  "bairro/jardim-imperial.html": {
-  "hash": "a144f8ed1f0cd764",
-  "quando": "2026-11-19T03:14:31-03:00",
+  "hash": "1366b6d3c3c68c86",
+  "quando": "2026-12-01T07:34:46-03:00",
   "criado": "2026-11-17T21:43:00-03:00"
  },
  "bairro/jardim-independencia.html": {
-  "hash": "4822855b363c1271",
-  "quando": "2026-11-25T03:23:17-03:00",
+  "hash": "5b94b6f00fafa135",
+  "quando": "2026-12-01T07:34:46-03:00",
   "criado": "2026-11-17T21:43:00-03:00"
  },
  "bairro/jardim-iracema.html": {
@@ -140,18 +145,18 @@
   "criado": "2026-11-17T21:43:00-03:00"
  },
  "bairro/jardim-itaguacu.html": {
-  "hash": "1a04c39a88e21b76",
-  "quando": "2026-11-18T07:44:24-03:00",
+  "hash": "c162c42269029fc2",
+  "quando": "2026-12-01T07:34:46-03:00",
   "criado": "2026-11-17T21:43:00-03:00"
  },
  "bairro/jardim-maria-jose.html": {
-  "hash": "f724db5ec57a52db",
-  "quando": "2026-11-18T07:44:24-03:00",
+  "hash": "452ccc5900d42de7",
+  "quando": "2026-12-01T07:34:46-03:00",
   "criado": "2026-11-17T21:43:00-03:00"
  },
  "bairro/jardim-marilia.html": {
-  "hash": "0400f7bdc4936131",
-  "quando": "2026-11-18T07:44:24-03:00",
+  "hash": "765fc26f6ecc60d5",
+  "quando": "2026-12-01T07:34:46-03:00",
   "criado": "2026-11-17T21:43:00-03:00"
  },
  "bairro/jardim-monte-pascoal.html": {
@@ -160,18 +165,18 @@
   "criado": "2026-11-17T21:43:00-03:00"
  },
  "bairro/jardim-nair-maria.html": {
-  "hash": "e12e80e8c0587f38",
-  "quando": "2026-11-18T07:44:24-03:00",
+  "hash": "830d4bfde4975e77",
+  "quando": "2026-12-01T07:34:46-03:00",
   "criado": "2026-11-17T21:43:00-03:00"
  },
  "bairro/jardim-nova-era.html": {
-  "hash": "95d68b80a535ee3d",
-  "quando": "2026-11-18T07:44:24-03:00",
+  "hash": "1b15f59b9741046c",
+  "quando": "2026-12-01T07:34:46-03:00",
   "criado": "2026-11-17T21:43:00-03:00"
  },
  "bairro/jardim-panorama.html": {
-  "hash": "a76bb31f0ad3cbe3",
-  "quando": "2026-11-18T07:44:24-03:00",
+  "hash": "23cc54c59e2b7644",
+  "quando": "2026-12-01T07:34:46-03:00",
   "criado": "2026-11-17T21:43:00-03:00"
  },
  "bairro/jardim-paraiso.html": {
@@ -180,8 +185,8 @@
   "criado": "2026-11-17T21:43:00-03:00"
  },
  "bairro/jardim-planalto.html": {
-  "hash": "6f309cfe2dafd776",
-  "quando": "2026-11-25T03:23:17-03:00",
+  "hash": "6178a0cc5c1efe31",
+  "quando": "2026-12-01T07:34:46-03:00",
   "criado": "2026-11-17T21:43:00-03:00"
  },
  "bairro/jardim-saltense.html": {
@@ -190,18 +195,18 @@
   "criado": "2026-11-17T21:43:00-03:00"
  },
  "bairro/jardim-santa-cruz.html": {
-  "hash": "c859231bf274eb77",
-  "quando": "2026-11-18T07:44:24-03:00",
+  "hash": "6f2fbdb0338f6d32",
+  "quando": "2026-12-01T07:34:46-03:00",
   "criado": "2026-11-17T21:43:00-03:00"
  },
  "bairro/jardim-santa-efigenia.html": {
-  "hash": "4c778fafd37d7965",
-  "quando": "2026-11-25T14:12:59-03:00",
+  "hash": "63cc9fceab633a3e",
+  "quando": "2026-12-01T07:34:46-03:00",
   "criado": "2026-11-17T21:43:00-03:00"
  },
  "bairro/jardim-santa-lucia.html": {
-  "hash": "ee11dc622bf33d13",
-  "quando": "2026-11-25T03:23:17-03:00",
+  "hash": "e101b077a238a8e5",
+  "quando": "2026-12-01T07:34:46-03:00",
   "criado": "2026-11-17T21:43:00-03:00"
  },
  "bairro/jardim-santa-marta-iii.html": {
@@ -210,38 +215,38 @@
   "criado": "2026-11-17T21:43:00-03:00"
  },
  "bairro/jardim-santa-marta.html": {
-  "hash": "998c60755acd9593",
-  "quando": "2026-11-25T03:23:17-03:00",
+  "hash": "a557f77ed3eebee9",
+  "quando": "2026-12-01T07:34:46-03:00",
   "criado": "2026-11-17T21:43:00-03:00"
  },
  "bairro/jardim-santo-antonio.html": {
-  "hash": "0eecb3ef078b40a7",
-  "quando": "2026-11-18T07:44:24-03:00",
+  "hash": "4f8cb9825cb2818e",
+  "quando": "2026-12-01T07:34:46-03:00",
   "criado": "2026-11-17T21:43:00-03:00"
  },
  "bairro/jardim-santo-inacio.html": {
-  "hash": "a8d30e690faf78a8",
-  "quando": "2026-11-25T03:23:17-03:00",
+  "hash": "a16edde654569b5f",
+  "quando": "2026-12-01T07:34:46-03:00",
   "criado": "2026-11-17T21:43:00-03:00"
  },
  "bairro/jardim-sao-gabriel.html": {
-  "hash": "37aa8e22d42488bb",
-  "quando": "2026-11-18T07:44:24-03:00",
+  "hash": "566a0bc0f4229191",
+  "quando": "2026-12-01T07:34:46-03:00",
   "criado": "2026-11-17T21:43:00-03:00"
  },
  "bairro/jardim-sao-joao.html": {
-  "hash": "195299de581b655d",
-  "quando": "2026-11-25T03:23:17-03:00",
+  "hash": "716ff3b3e79c0274",
+  "quando": "2026-12-01T07:34:46-03:00",
   "criado": "2026-11-17T21:43:00-03:00"
  },
  "bairro/jardim-sao-pedro-e-sao-paulo.html": {
-  "hash": "264207518c356227",
-  "quando": "2026-11-25T03:23:17-03:00",
+  "hash": "62efdf387acc8d15",
+  "quando": "2026-12-01T07:34:46-03:00",
   "criado": "2026-11-17T21:43:00-03:00"
  },
  "bairro/jardim-soberano.html": {
-  "hash": "1c2aa31a803276c9",
-  "quando": "2026-11-18T07:44:24-03:00",
+  "hash": "913b0830c477047b",
+  "quando": "2026-12-01T07:34:46-03:00",
   "criado": "2026-11-17T21:43:00-03:00"
  },
  "bairro/jardim-sontag.html": {
@@ -265,28 +270,28 @@
   "criado": "2026-11-17T21:43:00-03:00"
  },
  "bairro/joao-jabour.html": {
-  "hash": "7bac0b97804085ae",
-  "quando": "2026-11-18T07:44:24-03:00",
+  "hash": "04926b37f52dfa41",
+  "quando": "2026-12-01T07:34:46-03:00",
   "criado": "2026-11-17T21:43:00-03:00"
  },
  "bairro/madre-paulina.html": {
-  "hash": "2c5adaeb49c08c00",
-  "quando": "2026-11-25T03:23:17-03:00",
+  "hash": "4653742300bedfd3",
+  "quando": "2026-12-01T07:34:46-03:00",
   "criado": "2026-11-17T21:43:00-03:00"
  },
  "bairro/morro-da-mata.html": {
-  "hash": "5e126f0d257941af",
-  "quando": "2026-11-25T03:23:17-03:00",
+  "hash": "eaf8002519623e17",
+  "quando": "2026-12-01T07:34:46-03:00",
   "criado": "2026-11-17T21:43:00-03:00"
  },
  "bairro/novo-sao-pedro.html": {
-  "hash": "3e213be5859929f3",
-  "quando": "2026-11-25T03:23:17-03:00",
+  "hash": "2dc26eaeb3717012",
+  "quando": "2026-12-01T07:34:46-03:00",
   "criado": "2026-11-17T21:43:00-03:00"
  },
  "bairro/parque-bela-vista.html": {
-  "hash": "904d94397d5939ab",
-  "quando": "2026-11-18T07:44:24-03:00",
+  "hash": "bff97c6725700c78",
+  "quando": "2026-12-01T07:34:46-03:00",
   "criado": "2026-11-17T21:43:00-03:00"
  },
  "bairro/parque-do-lago.html": {
@@ -300,18 +305,18 @@
   "criado": "2026-11-17T21:43:00-03:00"
  },
  "bairro/parque-laguna.html": {
-  "hash": "35b54a6aa1d8c2b3",
-  "quando": "2026-11-18T07:44:24-03:00",
+  "hash": "49608a0f16ad64ce",
+  "quando": "2026-12-01T07:34:46-03:00",
   "criado": "2026-11-17T21:43:00-03:00"
  },
  "bairro/parque-residencial-rondon.html": {
-  "hash": "57c7e162b9ba0a1e",
-  "quando": "2026-11-25T03:23:17-03:00",
+  "hash": "cb01770c07e69d98",
+  "quando": "2026-12-01T07:34:46-03:00",
   "criado": "2026-11-17T21:43:00-03:00"
  },
  "bairro/porto-seguro.html": {
-  "hash": "e67473114075ada6",
-  "quando": "2026-11-18T07:44:24-03:00",
+  "hash": "a4d6622362bb9550",
+  "quando": "2026-12-01T07:34:46-03:00",
   "criado": "2026-11-17T21:43:00-03:00"
  },
  "bairro/residencial-barnabe.html": {
@@ -320,18 +325,18 @@
   "criado": "2026-11-17T21:43:00-03:00"
  },
  "bairro/residencial-fabbri.html": {
-  "hash": "c995ddb9f24bb50a",
-  "quando": "2026-11-18T07:44:24-03:00",
+  "hash": "4a62485f90e7890c",
+  "quando": "2026-12-01T07:34:46-03:00",
   "criado": "2026-11-17T21:43:00-03:00"
  },
  "bairro/salto-de-sao-jose.html": {
-  "hash": "6e40144dc5ace7b3",
-  "quando": "2026-11-18T07:44:24-03:00",
+  "hash": "3f0d2d1284ef4894",
+  "quando": "2026-12-01T07:34:46-03:00",
   "criado": "2026-11-17T21:43:00-03:00"
  },
  "bairro/salto-ville.html": {
-  "hash": "f979b9af1edc032d",
-  "quando": "2026-11-18T07:44:24-03:00",
+  "hash": "ac7592572713d900",
+  "quando": "2026-12-01T07:34:46-03:00",
   "criado": "2026-11-17T21:43:00-03:00"
  },
  "bairro/santa-edwiges.html": {
@@ -340,18 +345,18 @@
   "criado": "2026-11-17T21:43:00-03:00"
  },
  "bairro/sao-judas-tadeu.html": {
-  "hash": "f055c4ec151bf542",
-  "quando": "2026-11-18T07:44:24-03:00",
+  "hash": "7377cda76a0cd878",
+  "quando": "2026-12-01T07:34:46-03:00",
   "criado": "2026-11-17T21:43:00-03:00"
  },
  "bairro/smart-city.html": {
-  "hash": "e90e5a4ee124c349",
-  "quando": "2026-11-18T07:44:24-03:00",
+  "hash": "a73b9dd060c5d380",
+  "quando": "2026-12-01T07:34:46-03:00",
   "criado": "2026-11-17T21:43:00-03:00"
  },
  "bairro/terras-de-sao-pedro-e-sao-paulo.html": {
-  "hash": "158b8ebb72506c1f",
-  "quando": "2026-11-18T07:44:24-03:00",
+  "hash": "59456e5c5a02427b",
+  "quando": "2026-12-01T07:34:46-03:00",
   "criado": "2026-11-17T21:43:00-03:00"
  },
  "bairro/vila-dos-eucaliptos.html": {
@@ -360,8 +365,8 @@
   "criado": "2026-11-17T21:43:00-03:00"
  },
  "bairro/vila-flora.html": {
-  "hash": "d3611e766e6cd4ab",
-  "quando": "2026-11-25T03:23:17-03:00",
+  "hash": "cbc6d61aff8c65fe",
+  "quando": "2026-12-01T07:34:46-03:00",
   "criado": "2026-11-17T21:43:00-03:00"
  },
  "bairro/vila-henrique.html": {
@@ -380,8 +385,8 @@
   "criado": "2026-11-17T21:43:00-03:00"
  },
  "bairro/vila-martins.html": {
-  "hash": "3afe8420be398da2",
-  "quando": "2026-11-18T07:44:24-03:00",
+  "hash": "83ea56584a25642e",
+  "quando": "2026-12-01T07:34:46-03:00",
   "criado": "2026-11-17T21:43:00-03:00"
  },
  "bairro/vila-norma.html": {
@@ -410,13 +415,13 @@
   "criado": "2026-11-17T21:43:00-03:00"
  },
  "bairros.html": {
-  "hash": "6476515a825ba934",
-  "quando": "2026-11-25T14:12:59-03:00",
+  "hash": "74557e391ec3b5fb",
+  "quando": "2026-12-01T07:34:46-03:00",
   "criado": "2026-11-17T21:43:00-03:00"
  },
  "camara.html": {
-  "hash": "560a87229d03f823",
-  "quando": "2026-12-01T01:50:16-03:00",
+  "hash": "5f8e3ef8e4dfc1b5",
+  "quando": "2026-12-01T07:34:46-03:00",
   "criado": "2026-11-17T21:43:00-03:00"
  },
  "dados.html": {
@@ -480,33 +485,33 @@
   "criado": "2026-11-17T21:43:00-03:00"
  },
  "fontes.html": {
-  "hash": "f4b3361d01471d33",
-  "quando": "2026-11-30T15:56:47-03:00",
+  "hash": "b141ed927dcc450b",
+  "quando": "2026-12-01T07:34:46-03:00",
   "criado": "2026-11-17T21:43:00-03:00"
  },
  "gastos.html": {
-  "hash": "1fe462d837d5bdf7",
-  "quando": "2026-11-28T03:19:10-03:00",
+  "hash": "6ace59eb9ae53347",
+  "quando": "2026-12-01T07:34:46-03:00",
   "criado": "2026-11-17T21:43:00-03:00"
  },
  "impostometro.html": {
-  "hash": "2318a829ee2dda05",
-  "quando": "2026-11-27T03:19:07-03:00",
+  "hash": "99950dbb2380b698",
+  "quando": "2026-12-01T07:44:34-03:00",
   "criado": "2026-11-17T21:43:00-03:00"
  },
  "index.html": {
-  "hash": "348540238577705b",
-  "quando": "2026-11-27T03:19:07-03:00",
+  "hash": "354ae3a04da9db8a",
+  "quando": "2026-12-01T07:44:34-03:00",
   "criado": "2026-11-17T21:43:00-03:00"
  },
  "obras.html": {
-  "hash": "b211477cfbc6b373",
-  "quando": "2026-11-28T03:19:10-03:00",
+  "hash": "4d30ab22d9f90f12",
+  "quando": "2026-12-01T07:34:46-03:00",
   "criado": "2026-11-17T21:43:00-03:00"
  },
  "origem.html": {
-  "hash": "0076ce8258309431",
-  "quando": "2026-11-27T03:19:07-03:00",
+  "hash": "5f8db909040e5d48",
+  "quando": "2026-12-01T07:34:46-03:00",
   "criado": "2026-11-17T21:43:00-03:00"
  },
  "perguntas-frequentes.html": {
@@ -515,8 +520,8 @@
   "criado": "2026-11-17T21:43:00-03:00"
  },
  "prefeitura.html": {
-  "hash": "18365b442c4a3ae2",
-  "quando": "2026-11-28T03:19:10-03:00",
+  "hash": "66629ba1f26b54f8",
+  "quando": "2026-12-01T07:44:34-03:00",
   "criado": "2026-11-17T21:43:00-03:00"
  },
  "promessas.html": {
@@ -525,8 +530,8 @@
   "criado": "2026-11-17T21:43:00-03:00"
  },
  "semana.html": {
-  "hash": "56c78c1bd6523b30",
-  "quando": "2026-12-01T01:50:16-03:00",
+  "hash": "e06b8dd10e8e698e",
+  "quando": "2026-12-01T07:34:46-03:00",
   "criado": "2026-11-17T21:43:00-03:00"
  },
  "semana/2024-12-30.html": {
@@ -550,12 +555,12 @@
   "criado": "2025-02-02T23:59:59-03:00"
  },
  "semana/2025-02-03.html": {
-  "hash": "79b4e997e6d9de91",
+  "hash": "1b61b0375d2e6725",
   "quando": "2025-02-09T23:59:59-03:00",
   "criado": "2025-02-09T23:59:59-03:00"
  },
  "semana/2025-02-10.html": {
-  "hash": "4e045a9b252cdac6",
+  "hash": "8533ff66b25439d9",
   "quando": "2025-02-16T23:59:59-03:00",
   "criado": "2025-02-16T23:59:59-03:00"
  },
@@ -565,7 +570,7 @@
   "criado": "2025-02-23T23:59:59-03:00"
  },
  "semana/2025-02-24.html": {
-  "hash": "666dfc502852d815",
+  "hash": "d3f2bd301dc0aee4",
   "quando": "2025-03-02T23:59:59-03:00",
   "criado": "2025-03-02T23:59:59-03:00"
  },
@@ -575,52 +580,52 @@
   "criado": "2025-03-09T23:59:59-03:00"
  },
  "semana/2025-03-10.html": {
-  "hash": "9845cf5d147c2f1d",
+  "hash": "50f0c31886f8ae1b",
   "quando": "2025-03-16T23:59:59-03:00",
   "criado": "2025-03-16T23:59:59-03:00"
  },
  "semana/2025-03-17.html": {
-  "hash": "0b9aa456115320b9",
+  "hash": "0873323d1a599639",
   "quando": "2025-03-23T23:59:59-03:00",
   "criado": "2025-03-23T23:59:59-03:00"
  },
  "semana/2025-03-24.html": {
-  "hash": "ada3627eccb632c0",
+  "hash": "cc9a4499cbbe1838",
   "quando": "2025-03-30T23:59:59-03:00",
   "criado": "2025-03-30T23:59:59-03:00"
  },
  "semana/2025-03-31.html": {
-  "hash": "b73146e2e8bb7a6e",
+  "hash": "a079110ad6919e64",
   "quando": "2025-04-06T23:59:59-03:00",
   "criado": "2025-04-06T23:59:59-03:00"
  },
  "semana/2025-04-07.html": {
-  "hash": "856324058fec963f",
+  "hash": "75f8ca1f1fcda6c7",
   "quando": "2025-04-13T23:59:59-03:00",
   "criado": "2025-04-13T23:59:59-03:00"
  },
  "semana/2025-04-14.html": {
-  "hash": "795213083976a918",
+  "hash": "c9cf1a007dfe65a8",
   "quando": "2025-04-20T23:59:59-03:00",
   "criado": "2025-04-20T23:59:59-03:00"
  },
  "semana/2025-04-21.html": {
-  "hash": "968eab79a14ab5ed",
+  "hash": "0dc1f1f10a758780",
   "quando": "2025-04-27T23:59:59-03:00",
   "criado": "2025-04-27T23:59:59-03:00"
  },
  "semana/2025-04-28.html": {
-  "hash": "63545d3cca0a73d5",
+  "hash": "463a96e4a424a62b",
   "quando": "2025-05-04T23:59:59-03:00",
   "criado": "2025-05-04T23:59:59-03:00"
  },
  "semana/2025-05-05.html": {
-  "hash": "67894fc24038bef0",
+  "hash": "d12c81ed19a59465",
   "quando": "2025-05-11T23:59:59-03:00",
   "criado": "2025-05-11T23:59:59-03:00"
  },
  "semana/2025-05-12.html": {
-  "hash": "40f330527281f4c9",
+  "hash": "98798db39fd80984",
   "quando": "2025-05-18T23:59:59-03:00",
   "criado": "2025-05-18T23:59:59-03:00"
  },
@@ -630,7 +635,7 @@
   "criado": "2025-05-25T23:59:59-03:00"
  },
  "semana/2025-05-26.html": {
-  "hash": "70db96f7dd980044",
+  "hash": "88ecb6ade13817c6",
   "quando": "2025-06-01T23:59:59-03:00",
   "criado": "2025-06-01T23:59:59-03:00"
  },
@@ -645,17 +650,17 @@
   "criado": "2025-06-15T23:59:59-03:00"
  },
  "semana/2025-06-16.html": {
-  "hash": "94570094eae15f39",
+  "hash": "d4a797bb6964b7a5",
   "quando": "2025-06-22T23:59:59-03:00",
   "criado": "2025-06-22T23:59:59-03:00"
  },
  "semana/2025-06-23.html": {
-  "hash": "9df8c20a7f02d87a",
+  "hash": "6dffdfaca7e9d0b2",
   "quando": "2025-06-29T23:59:59-03:00",
   "criado": "2025-06-29T23:59:59-03:00"
  },
  "semana/2025-06-30.html": {
-  "hash": "3a1413233c5cf0a0",
+  "hash": "c57f43e666b7fbea",
   "quando": "2025-07-06T23:59:59-03:00",
   "criado": "2025-07-06T23:59:59-03:00"
  },
@@ -665,7 +670,7 @@
   "criado": "2025-07-13T23:59:59-03:00"
  },
  "semana/2025-07-14.html": {
-  "hash": "528c0ab5d9ef431e",
+  "hash": "a67940685ebc1fca",
   "quando": "2025-07-20T23:59:59-03:00",
   "criado": "2025-07-20T23:59:59-03:00"
  },
@@ -675,12 +680,12 @@
   "criado": "2025-07-27T23:59:59-03:00"
  },
  "semana/2025-07-28.html": {
-  "hash": "7940ce2168e3609d",
+  "hash": "67007c7967b72136",
   "quando": "2025-08-03T23:59:59-03:00",
   "criado": "2025-08-03T23:59:59-03:00"
  },
  "semana/2025-08-04.html": {
-  "hash": "2543aacf749a3d59",
+  "hash": "5659c1bf69324a65",
   "quando": "2025-08-10T23:59:59-03:00",
   "criado": "2025-08-10T23:59:59-03:00"
  },
@@ -695,47 +700,47 @@
   "criado": "2025-08-24T23:59:59-03:00"
  },
  "semana/2025-08-25.html": {
-  "hash": "1de93c200bbba198",
+  "hash": "842fdb4e17f0e22b",
   "quando": "2025-08-31T23:59:59-03:00",
   "criado": "2025-08-31T23:59:59-03:00"
  },
  "semana/2025-09-01.html": {
-  "hash": "133778e0882a332b",
+  "hash": "44331b64c54fff6a",
   "quando": "2025-09-07T23:59:59-03:00",
   "criado": "2025-09-07T23:59:59-03:00"
  },
  "semana/2025-09-08.html": {
-  "hash": "cce446a1b9551f5b",
+  "hash": "9708a53d82b8681d",
   "quando": "2025-09-14T23:59:59-03:00",
   "criado": "2025-09-14T23:59:59-03:00"
  },
  "semana/2025-09-15.html": {
-  "hash": "f23c63b20f4183f0",
+  "hash": "d8290b0711a6c759",
   "quando": "2025-09-21T23:59:59-03:00",
   "criado": "2025-09-21T23:59:59-03:00"
  },
  "semana/2025-09-22.html": {
-  "hash": "578d87107505fece",
+  "hash": "2905453e978610ba",
   "quando": "2025-09-28T23:59:59-03:00",
   "criado": "2025-09-28T23:59:59-03:00"
  },
  "semana/2025-09-29.html": {
-  "hash": "74e600b5370e51f8",
+  "hash": "c14e939fdfa04d4f",
   "quando": "2025-10-05T23:59:59-03:00",
   "criado": "2025-10-05T23:59:59-03:00"
  },
  "semana/2025-10-06.html": {
-  "hash": "17cccbd31fb219db",
+  "hash": "e81fd896acb2eccb",
   "quando": "2025-10-12T23:59:59-03:00",
   "criado": "2025-10-12T23:59:59-03:00"
  },
  "semana/2025-10-13.html": {
-  "hash": "50a452b03216e42a",
+  "hash": "24ca4d657ae9c86e",
   "quando": "2025-10-19T23:59:59-03:00",
   "criado": "2025-10-19T23:59:59-03:00"
  },
  "semana/2025-10-20.html": {
-  "hash": "3c47087fc29b7502",
+  "hash": "5ae86e19678ae92e",
   "quando": "2025-10-26T23:59:59-03:00",
   "criado": "2025-10-26T23:59:59-03:00"
  },
@@ -745,7 +750,7 @@
   "criado": "2025-11-02T23:59:59-03:00"
  },
  "semana/2025-11-03.html": {
-  "hash": "3f56182996d8db65",
+  "hash": "9414da0fc0040d3b",
   "quando": "2025-11-09T23:59:59-03:00",
   "criado": "2025-11-09T23:59:59-03:00"
  },
@@ -755,22 +760,22 @@
   "criado": "2025-11-16T23:59:59-03:00"
  },
  "semana/2025-11-17.html": {
-  "hash": "42941221e55b514b",
+  "hash": "e99ceb1eda0e60b1",
   "quando": "2025-11-23T23:59:59-03:00",
   "criado": "2025-11-23T23:59:59-03:00"
  },
  "semana/2025-11-24.html": {
-  "hash": "c3704c3567133935",
+  "hash": "460c562c705f8e61",
   "quando": "2025-11-30T23:59:59-03:00",
   "criado": "2025-11-30T23:59:59-03:00"
  },
  "semana/2025-12-01.html": {
-  "hash": "59a2c04f68703d0d",
+  "hash": "38c0ef173a059e63",
   "quando": "2025-12-07T23:59:59-03:00",
   "criado": "2025-12-07T23:59:59-03:00"
  },
  "semana/2025-12-08.html": {
-  "hash": "d030838b59923309",
+  "hash": "e6bcd35023a9fd3c",
   "quando": "2025-12-14T23:59:59-03:00",
   "criado": "2025-12-14T23:59:59-03:00"
  },
@@ -795,12 +800,12 @@
   "criado": "2026-01-25T23:59:59-03:00"
  },
  "semana/2026-02-02.html": {
-  "hash": "ae0642c68466da5c",
+  "hash": "4317c138b41c525b",
   "quando": "2026-02-08T23:59:59-03:00",
   "criado": "2026-02-08T23:59:59-03:00"
  },
  "semana/2026-02-09.html": {
-  "hash": "8e209d5da30af78c",
+  "hash": "ce2da2f7bbb48d32",
   "quando": "2026-02-15T23:59:59-03:00",
   "criado": "2026-02-15T23:59:59-03:00"
  },
@@ -815,12 +820,12 @@
   "criado": "2026-03-01T23:59:59-03:00"
  },
  "semana/2026-03-02.html": {
-  "hash": "8b07ea99c79ad120",
+  "hash": "a2b9a94df3fbc370",
   "quando": "2026-03-08T23:59:59-03:00",
   "criado": "2026-03-08T23:59:59-03:00"
  },
  "semana/2026-03-09.html": {
-  "hash": "a541d3472262f1e9",
+  "hash": "8b92ad5cb1421125",
   "quando": "2026-03-15T23:59:59-03:00",
   "criado": "2026-03-15T23:59:59-03:00"
  },
@@ -830,7 +835,7 @@
   "criado": "2026-03-22T23:59:59-03:00"
  },
  "semana/2026-03-23.html": {
-  "hash": "9b34b91efa185948",
+  "hash": "b15521f92ae177fc",
   "quando": "2026-03-29T23:59:59-03:00",
   "criado": "2026-03-29T23:59:59-03:00"
  },
@@ -840,17 +845,17 @@
   "criado": "2026-04-05T23:59:59-03:00"
  },
  "semana/2026-04-06.html": {
-  "hash": "b12a5e8755236490",
+  "hash": "ff89d906ac57dea0",
   "quando": "2026-04-12T23:59:59-03:00",
   "criado": "2026-04-12T23:59:59-03:00"
  },
  "semana/2026-04-13.html": {
-  "hash": "0d4a0a6421d96fd9",
+  "hash": "4974cc84bf86f255",
   "quando": "2026-04-19T23:59:59-03:00",
   "criado": "2026-04-19T23:59:59-03:00"
  },
  "semana/2026-04-20.html": {
-  "hash": "69de8f28fd2d1f51",
+  "hash": "b442fa097c021244",
   "quando": "2026-04-26T23:59:59-03:00",
   "criado": "2026-04-26T23:59:59-03:00"
  },
@@ -870,52 +875,52 @@
   "criado": "2026-05-17T23:59:59-03:00"
  },
  "semana/2026-05-18.html": {
-  "hash": "461495bb595cd25d",
+  "hash": "3fdbb42f8c0e4e9d",
   "quando": "2026-05-24T23:59:59-03:00",
   "criado": "2026-05-24T23:59:59-03:00"
  },
  "semana/2026-05-25.html": {
-  "hash": "2ba89411223cc350",
+  "hash": "10e42f7e1b0453c6",
   "quando": "2026-05-31T23:59:59-03:00",
   "criado": "2026-05-31T23:59:59-03:00"
  },
  "semana/2026-06-01.html": {
-  "hash": "97a5bece643c6513",
+  "hash": "9b6756b24023f9b3",
   "quando": "2026-06-07T23:59:59-03:00",
   "criado": "2026-06-07T23:59:59-03:00"
  },
  "semana/2026-06-08.html": {
-  "hash": "71ad65bc82464dfb",
+  "hash": "32ae08b71ea95ea7",
   "quando": "2026-06-14T23:59:59-03:00",
   "criado": "2026-06-14T23:59:59-03:00"
  },
  "semana/2026-06-15.html": {
-  "hash": "140120b31c13e023",
+  "hash": "9be05fa104eca210",
   "quando": "2026-06-21T23:59:59-03:00",
   "criado": "2026-06-21T23:59:59-03:00"
  },
  "semana/2026-06-22.html": {
-  "hash": "8646e3722ecfda67",
+  "hash": "e93e8c9ad8dbcbc3",
   "quando": "2026-06-28T23:59:59-03:00",
   "criado": "2026-06-28T23:59:59-03:00"
  },
  "semana/2026-06-29.html": {
-  "hash": "ec8c677211818359",
+  "hash": "fb23d482f0de1bc2",
   "quando": "2026-07-05T23:59:59-03:00",
   "criado": "2026-07-05T23:59:59-03:00"
  },
  "semana/2026-07-06.html": {
-  "hash": "57532595c599e520",
+  "hash": "0f28b997f2cd63df",
   "quando": "2026-07-12T23:59:59-03:00",
   "criado": "2026-07-12T23:59:59-03:00"
  },
  "semana/2026-07-13.html": {
-  "hash": "3cc0772a0409470a",
+  "hash": "72dbd5ee7dce4968",
   "quando": "2026-07-19T23:59:59-03:00",
   "criado": "2026-07-19T23:59:59-03:00"
  },
  "semana/2026-07-20.html": {
-  "hash": "0e34c37a2134bd8b",
+  "hash": "f11fc82bf8cc6574",
   "quando": "2026-07-26T23:59:59-03:00",
   "criado": "2026-07-26T23:59:59-03:00"
  },
@@ -925,7 +930,7 @@
   "criado": "2026-08-02T23:59:59-03:00"
  },
  "semana/2026-08-03.html": {
-  "hash": "68476706615c9481",
+  "hash": "36b91574d1ae7350",
   "quando": "2026-08-09T23:59:59-03:00",
   "criado": "2026-08-09T23:59:59-03:00"
  },
@@ -940,17 +945,17 @@
   "criado": "2026-08-23T23:59:59-03:00"
  },
  "semana/2026-08-24.html": {
-  "hash": "cdf545ab32c4ddf3",
+  "hash": "04cfc8c9ea6da8cc",
   "quando": "2026-08-30T23:59:59-03:00",
   "criado": "2026-08-30T23:59:59-03:00"
  },
  "semana/2026-08-31.html": {
-  "hash": "73c7aac39ee00031",
+  "hash": "03472283e99e7db0",
   "quando": "2026-09-06T23:59:59-03:00",
   "criado": "2026-09-06T23:59:59-03:00"
  },
  "semana/2026-09-07.html": {
-  "hash": "7bebdaf5ef099ff0",
+  "hash": "342e78b3269941a9",
   "quando": "2026-09-13T23:59:59-03:00",
   "criado": "2026-09-13T23:59:59-03:00"
  },
@@ -960,17 +965,17 @@
   "criado": "2026-09-20T23:59:59-03:00"
  },
  "semana/2026-09-21.html": {
-  "hash": "f464cd39cd7bfc01",
+  "hash": "8c668ca59e5362b0",
   "quando": "2026-09-27T23:59:59-03:00",
   "criado": "2026-09-27T23:59:59-03:00"
  },
  "semana/2026-09-28.html": {
-  "hash": "5f04a6a4ed44e9aa",
+  "hash": "73baa96a0df787d0",
   "quando": "2026-10-04T23:59:59-03:00",
   "criado": "2026-10-04T23:59:59-03:00"
  },
  "semana/2026-10-05.html": {
-  "hash": "e4f41d5d2f74c2ac",
+  "hash": "8636b8a5dc6c245a",
   "quando": "2026-10-11T23:59:59-03:00",
   "criado": "2026-10-11T23:59:59-03:00"
  },
@@ -990,17 +995,17 @@
   "criado": "2026-11-01T23:59:59-03:00"
  },
  "semana/2026-11-02.html": {
-  "hash": "6c98b0b4bbfa94a3",
+  "hash": "44a6b9378e009a32",
   "quando": "2026-11-08T23:59:59-03:00",
   "criado": "2026-11-08T23:59:59-03:00"
  },
  "semana/2026-11-09.html": {
-  "hash": "7fdfb0b3fc610355",
+  "hash": "9be6bb27c53f8a6c",
   "quando": "2026-11-15T23:59:59-03:00",
   "criado": "2026-11-15T23:59:59-03:00"
  },
  "semana/2026-11-16.html": {
-  "hash": "d8fdc3544e4327fd",
+  "hash": "4a56660c36796024",
   "quando": "2026-11-22T23:59:59-03:00",
   "criado": "2026-11-17T21:43:00-03:00"
  },
@@ -1020,63 +1025,63 @@
   "criado": "2026-11-17T21:43:00-03:00"
  },
  "vereador/almir-de-melo-santos.html": {
-  "hash": "b685d780025bfa5d",
-  "quando": "2026-11-30T15:56:47-03:00",
+  "hash": "28347f9a85993a96",
+  "quando": "2026-12-01T07:44:34-03:00",
   "criado": "2026-11-17T21:43:00-03:00"
  },
  "vereador/antonio-moreira-sobrinho.html": {
-  "hash": "a55341c35ec9c08a",
-  "quando": "2026-11-30T15:56:47-03:00",
+  "hash": "419e8ae626594d18",
+  "quando": "2026-12-01T07:44:34-03:00",
   "criado": "2026-11-17T21:43:00-03:00"
  },
  "vereador/arildo-guadagnini.html": {
-  "hash": "5eac0e55d634b61c",
-  "quando": "2026-11-30T15:56:47-03:00",
+  "hash": "e65117f8ee6f3b32",
+  "quando": "2026-12-01T07:44:34-03:00",
   "criado": "2026-11-17T21:43:00-03:00"
  },
  "vereador/clayton-aparecido-dos-santos.html": {
-  "hash": "2b0b361febb2fc59",
-  "quando": "2026-11-30T15:56:47-03:00",
+  "hash": "b0a77e353ef6d0d1",
+  "quando": "2026-12-01T07:44:34-03:00",
   "criado": "2026-11-17T21:43:00-03:00"
  },
  "vereador/edemilson-pereira-dos-santos.html": {
-  "hash": "4436115e835b9497",
-  "quando": "2026-11-30T15:56:47-03:00",
+  "hash": "c0968d1149a84b24",
+  "quando": "2026-12-01T07:44:34-03:00",
   "criado": "2026-11-17T21:43:00-03:00"
  },
  "vereador/edival-pereira-rosa.html": {
-  "hash": "fa2276f2c57a6177",
-  "quando": "2026-11-30T15:56:47-03:00",
+  "hash": "1cfd3c8640e3099f",
+  "quando": "2026-12-01T07:44:34-03:00",
   "criado": "2026-11-17T21:43:00-03:00"
  },
  "vereador/graziela-costa-leite.html": {
-  "hash": "34d0d449b565eca4",
-  "quando": "2026-11-30T15:56:47-03:00",
+  "hash": "b2640665e5c6c8b4",
+  "quando": "2026-12-01T07:44:34-03:00",
   "criado": "2026-11-17T21:43:00-03:00"
  },
  "vereador/henrique-balseiros-chamosa-neto.html": {
-  "hash": "af51e7b2fc59260f",
-  "quando": "2026-11-30T15:56:47-03:00",
+  "hash": "4cd1b8b4e07b499e",
+  "quando": "2026-12-01T07:44:34-03:00",
   "criado": "2026-11-17T21:43:00-03:00"
  },
  "vereador/luzia-de-fatima-izidorio-vidal.html": {
-  "hash": "dd116f988e5e08ed",
-  "quando": "2026-11-30T15:56:47-03:00",
+  "hash": "efb5af8df2a7ac51",
+  "quando": "2026-12-01T07:44:34-03:00",
   "criado": "2026-11-17T21:43:00-03:00"
  },
  "vereador/michel-oliveira-rodrigues-da-silva.html": {
-  "hash": "3e4d5ac7870a9a48",
-  "quando": "2026-11-30T15:56:47-03:00",
+  "hash": "bad9e57c7ad86b6c",
+  "quando": "2026-12-01T07:44:34-03:00",
   "criado": "2026-11-17T21:43:00-03:00"
  },
  "vereador/rogerio-dos-santos-filho.html": {
-  "hash": "b75157f7e83518a8",
-  "quando": "2026-11-30T15:56:47-03:00",
+  "hash": "264ab540bf9816c8",
+  "quando": "2026-12-01T07:44:34-03:00",
   "criado": "2026-11-17T21:43:00-03:00"
  },
  "votacoes.html": {
-  "hash": "d160c7aa104cd57f",
-  "quando": "2026-11-25T14:12:59-03:00",
+  "hash": "6f9c5d8e9df4ad79",
+  "quando": "2026-12-01T07:34:46-03:00",
   "criado": "2026-11-17T21:43:00-03:00"
  }
 }

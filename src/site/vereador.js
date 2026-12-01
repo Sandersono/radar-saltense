@@ -105,6 +105,8 @@ export function paginaVereador(v, d, opcoes = {}) {
   }).join('');
   const registradas = pres.P + pres.A + pres.AJ;
   const contagem = Object.fromEntries(GRUPOS_PUBLICOS.map((g) => [g, props.filter((p) => p.grupo === g).length]));
+  // Portarias e atos da Mesa/presidência não contam por vereador: o total é a soma das barras.
+  const totalPropostas = Object.values(contagem).reduce((s, n) => s + n, 0);
   const grupos = GRUPOS_PUBLICOS.map((g) => {
     const lista = props.filter((p) => p.grupo === g);
     return `<details><summary>${esc(GRUPOS[g])} <span class="num">${lista.length}</span></summary><ul class="lista">${lista.map(itemProposta).join('')}</ul></details>`;
@@ -128,7 +130,7 @@ ${v.fotoLocal ? '<p class="credito">Foto: Câmara Municipal de Salto</p>' : ''}
 <section class="secao">
 <div class="grade-numeros">
 ${cartaoNumero({ valor: `${percentual(pres.P, registradas)}%`, rotulo: `de presença (${pres.P} de ${registradas} sessões com registro)` })}
-${cartaoNumero({ valor: String(props.length), rotulo: `propostas desde ${ANO_INICIO}` })}
+${cartaoNumero({ valor: String(totalPropostas), rotulo: `propostas desde ${ANO_INICIO}` })}
 ${cartaoNumero({ valor: String(v.votosContra), rotulo: 'vezes votou contra' })}
 </div>
 </section>
@@ -142,7 +144,7 @@ ${aviso(`As sessões extraordinárias aparecem junto com as ordinárias. Célula
 </section>
 <section class="secao cartao">
 <h2>Propostas</h2>
-<p>${props.length} propostas desde ${ANO_INICIO}. Proposta com mais de um autor conta para cada um.</p>
+<p>${totalPropostas} propostas desde ${ANO_INICIO}. Proposta com mais de um autor conta para cada um. Portarias e atos da Mesa ou da presidência são atos administrativos e não entram nesta conta.</p>
 ${barraProporcao(GRUPOS_PUBLICOS.map((g) => ({ rotulo: GRUPOS[g], valor: contagem[g], classe: `g-${g}` })))}
 ${grupos}
 </section>
@@ -150,7 +152,7 @@ ${grupos}
 <h2>Votações</h2>
 ${aviso(`Leitura do documento oficial de votações. Ele só cita quem votou contra ou faltou, e o site não deduz votos a favor. ${AVISO_NOMES}`)}
 <h3>Votou contra</h3><ul class="lista">${votos('contra')}</ul>
-<h3>Ausente na votação</h3><ul class="lista">${votos('ausentes')}</ul>
+<h3>Ausente na votação</h3><p>Inclui as votações nas comissões da Câmara, que às vezes acontecem em dia sem sessão.</p><ul class="lista">${votos('ausentes')}</ul>
 </section>
 ${cartaoSalario(v, d)}
 ${cartaoRespostas(v, d)}

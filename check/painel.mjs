@@ -14,4 +14,8 @@ assert.ok(!blocoOrigens(r, { anos: { 2026: { total: 550, ultimoMes: '2026-08' } 
 assert.equal(blocoOrigens({ ...r, temOficialAno: false }, gastos, '', false), '');
 // Resumido (página do impostômetro): sem barras
 assert.ok(!blocoOrigens(r, gastos, '', true).includes('class="barras"'));
+// Números do painel do TCE-SP: total com intraorçamentárias e empenhado do mesmo mês
+const comTce = blocoOrigens({ ...r, foraPainel: 12 }, gastos, '', false, { anos: { 2026: { mes: 9, despesa: { empenhada: 700 } } } });
+assert.ok(/R\$\s612/.test(comTce) && /R\$\s700/.test(comTce), 'total com intra e empenhado');
+assert.ok(!blocoOrigens(r, gastos, '', false, { anos: { 2026: { mes: 8, despesa: { empenhada: 700 } } } }).includes('empenhado'), 'empenhado de outro mês não entra');
 console.log('painel: ok');

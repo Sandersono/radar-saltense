@@ -1,3 +1,6 @@
+import { montarBairros } from './bairros.js';
+import { referenciaBairros } from './local.js';
+
 const DIA = 86400000;
 const iso = (ms) => new Date(ms).toISOString().slice(0, 10);
 
@@ -52,6 +55,12 @@ function novidades(atual, anterior) {
   return t;
 }
 
+// Os 3 bairros mais citados, com a mesma regra das páginas de bairro (montarBairros: junta grafias e apelidos,
+// conta cada proposta uma vez por bairro, mostra o nome da página). ref: { apelidos, nomes } de bairros-apelidos.json.
+export function bairrosDaSemana(props, ref = referenciaBairros()) {
+  return montarBairros(props, ref.apelidos, ref.nomes).slice(0, 3).map((b) => ({ nome: b.nome, total: b.total }));
+}
+
 // Propostas, votações e respondidos dentro da janela j ({ inicio, fim }); respostas: [{ data, vereadores }].
 function contarJanela(d, j, respostas) {
   const nome = Object.fromEntries((d.vereadores ?? []).map((v) => [v.id, v.nome]));
@@ -69,8 +78,7 @@ function contarJanela(d, j, respostas) {
     proposituras: {
       total: props.length,
       porVereador: porVer(props.map((p) => p.vereadores ?? [])),
-      bairros: contar(props.flatMap((p) => [...new Set((p.locais ?? []).filter((l) => l.tipo === 'bairro').map((l) => l.nome))]))
-        .slice(0, 3).map(([n, total]) => ({ nome: n, total })),
+      bairros: bairrosDaSemana(props),
     },
     votacoes,
     respondidos: { total: resp.length, porVereador: porVer(resp.map((r) => r.vereadores ?? [])) },
@@ -108,15 +116,38 @@ export function resumoSemanaCalendario(d, segundaISO, ateISO, novidadesDaSemana 
   };
 }
 
-// Recalcula a semana corrente e preenche as que faltam (desde INICIO_ARQUIVO); semana completa já salva não muda.
-// Semana salva ainda incompleta (era a corrente na última execução) é refeita, sem perder as novidades que já tinha.
+// A Câmara publica propostas com atraso: as últimas semanas fechadas são recontadas a cada execução.
+export const SEMANAS_RECONTADAS = 4;
+
+// Semana fechada antiga: só os "bairros mais citados" seguem a regra atual de bairros (o resto fica como foi salvo).
+function comBairrosAtuais(velha, d, s) {
+  if (!velha.proposituras) return velha;
+  const j = { inicio: s, fim: domingoDe(s) };
+  const props = (d.proposituras ?? []).filter((p) => dentro(p.data, j));
+  if (props.length < velha.proposituras.total) return velha; // dados incompletos: fica o que foi salvo
+  const bairros = bairrosDaSemana(props);
+  if (JSON.stringify(bairros) === JSON.stringify(velha.proposituras.bairros)) return velha;
+  return { ...velha, proposituras: { ...velha.proposituras, bairros } };
+}
+
+// Recalcula a semana corrente e as SEMANAS_RECONTADAS anteriores, e preenche as que faltam (desde INICIO_ARQUIVO).
+// Semana fechada mais antiga já salva fica como está (só os bairros mais citados são refeitos).
+// Recontagem com menos propostas do que o salvo (coleta incompleta) não apaga a semana salva.
+// Semana refeita não perde as novidades que já tinha.
 export function atualizarSemanas(salvas, d, hojeISO, novidadesRecentes = []) {
   const antes = salvas ?? {};
   const novas = {};
+  const recontarDesde = somarDias(segundaDaSemana(hojeISO), -7 * SEMANAS_RECONTADAS);
   for (let s = INICIO_ARQUIVO; s <= segundaDaSemana(hojeISO); s = somarDias(s, 7)) {
     const velha = antes[s];
-    if (velha && velha.completa) continue;
+    const fechada = velha && velha.completa;
+    if (fechada && s < recontarDesde) {
+      const fixa = comBairrosAtuais(velha, d, s);
+      if (fixa !== velha) novas[s] = fixa;
+      continue;
+    }
     const r = resumoSemanaCalendario(d, s, hojeISO, novidadesRecentes);
+    if (fechada && r.proposituras.total < (velha.proposituras?.total ?? 0)) continue;
     novas[s] = { ...r, novidades: [...new Set([...(velha?.novidades ?? []), ...r.novidades])] };
   }
   const todas = { ...antes, ...novas };

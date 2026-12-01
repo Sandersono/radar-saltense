@@ -88,9 +88,17 @@ const somarObjetos = (lista) => {
 export function montarImpostometro(resumo, anoAtual) {
   const publicados = Object.keys(resumo.meses).sort();
   const ultimo = publicados.length ? publicados[publicados.length - 1] : null;
+  // Ritmo da estimativa: o que entrou nos MESMOS meses do ano anterior (a arrecadação tem picos, como o IPTU de
+  // janeiro e fevereiro); sem esses meses publicados, a média dos últimos 12 meses publicados.
   const ultimos12 = publicados.slice(-12);
-  const dias = ultimos12.reduce((s, m) => s + diasNoMes(m), 0);
-  const ritmoDiario = dias ? ultimos12.reduce((s, m) => s + resumo.meses[m].impostos, 0) / dias : 0;
+  const [aUlt, mUlt] = ultimo ? ultimo.split('-').map(Number) : [anoAtual - 1, 12];
+  const primeiroRestante = aUlt === anoAtual ? mUlt + 1 : 1;
+  const mesmos = [];
+  for (let m = primeiroRestante; m <= 12; m++) mesmos.push(`${anoAtual - 1}-${doisDigitos(m)}`);
+  const sazonal = mesmos.length > 0 && mesmos.every((m) => resumo.meses[m]);
+  const baseRitmo = sazonal ? mesmos : ultimos12;
+  const dias = baseRitmo.reduce((s, m) => s + diasNoMes(m), 0);
+  const ritmoDiario = dias ? baseRitmo.reduce((s, m) => s + resumo.meses[m].impostos, 0) / dias : 0;
   const doAno = (ano) => publicados.filter((m) => m.startsWith(`${ano}-`));
   const atuais = doAno(anoAtual);
   const anteriores = doAno(anoAtual - 1);
@@ -116,7 +124,9 @@ export function montarImpostometro(resumo, anoAtual) {
     fimOficial,
     oficialAno: atuais.reduce((s, m) => s + resumo.meses[m].impostos, 0),
     ritmoDiario,
-    mesesRitmo: ultimos12.length,
+    mesesRitmo: baseRitmo.length,
+    ritmoSazonal: sazonal,
+    mesesBaseRitmo: baseRitmo,
     temOficialAno,
     anoPainel,
     tiposPainel: somarObjetos(doPainel.map((m) => resumo.meses[m].tipos)),

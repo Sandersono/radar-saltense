@@ -7,6 +7,21 @@ import {
 import { tituloVereador, descricaoVereador, pessoaJsonLd } from '../src/site/vereador.js';
 import { descricaoBairro, lugarJsonLd, htmlOficial, marcaOficial } from '../src/site/bairros.js';
 import { indiceOficial, situacoesOficiais, avisosOficiais, chaveOficial, juntarNomes, TEXTO_SEM_OFICIAL, ROTULO_PGV } from '../src/regras/bairros-oficiais.js';
+import { extrairLocais, conhecidosBairros } from '../src/regras/local.js';
+
+// Lista sem prefixo ("Bairros A, B e C"): cada nome conhecido vira bairro; nome desconhecido ou ambíguo, não.
+const conh = conhecidosBairros({ apelidos: { planalto: 'Jardim Planalto' }, nomes: { 'jardim nair maria': 'Jardim Nair Maria', 'vila alfa': 'Vila Alfa' } },
+  ['Jardim Iracema', 'Chácaras Iracema', 'Bairro Gama']);
+const bairrosDe = (t) => extrairLocais(t, conh).filter((l) => l.tipo === 'bairro').map((l) => l.nome);
+assert.deepEqual(bairrosDe('entre os Bairros Jardim Beta, Planalto e Nair Maria.'), ['Jardim Beta', 'Planalto', 'Jardim Nair Maria']);
+assert.deepEqual(bairrosDe('nos Bairros Iracema, Gama, Desconhecido e na Prefeitura, Planalto.'), ['Gama']);
+assert.deepEqual(bairrosDe('um Parque Ecológico entre os Bairros Jardim Beta e Planalto'), ['Jardim Beta', 'Planalto']);
+assert.deepEqual(bairrosDe('no Bairro Delta - Vila Alfa.'), ['Delta', 'Vila Alfa']);
+assert.deepEqual(bairrosDe('no Bairro Delta – Alfa, na Rua X'), ['Delta', 'Vila Alfa']);
+assert.deepEqual(bairrosDe('Bairros Jardim Planalto e Planalto'), ['Jardim Planalto']);
+assert.deepEqual(bairrosDe('nos bairros mais afetados'), []);
+assert.equal(montarBairros([{ locais: extrairLocais('Bairros Jardim Beta e Planalto', conh) }, { locais: extrairLocais('no Jardim Planalto', conh) }], { planalto: 'Jardim Planalto' })
+  .find((b) => b.chave === 'jardim planalto').total, 2);
 
 // Sobras na rua lida do texto.
 assert.equal(limparRua('Rua Japão e o'), 'Rua Japão');

@@ -38,7 +38,8 @@ export function decidirAnoContratos(antes, novo) {
 
 // Decide quais anos de contratos coletar hoje: o corrente a cada 7 dias; o anterior se faltar ou
 // se foi coletado antes de 15 de janeiro do ano corrente (fechamento do ano, horário de São Paulo, UTC-3).
-export function anosParaColetar(salvo, anoAtual, agora = Date.now()) {
+// `registros` (coleta incremental): ano com janela pela metade continua no dia seguinte, sem esperar 7 dias.
+export function anosParaColetar(salvo, anoAtual, agora = Date.now(), registros = {}) {
   const s = salvo || {};
   const anos = [];
   // O ano corrente vem primeiro: se o prazo de 6 minutos acabar, ele não fica sem vez.
@@ -47,5 +48,6 @@ export function anosParaColetar(salvo, anoAtual, agora = Date.now()) {
   const ant = s[anoAtual - 1];
   const corte = Date.parse(`${anoAtual}-01-15T03:00:00Z`);
   if (!ant || !(Date.parse(ant.coletadoEm) >= corte)) anos.push(anoAtual - 1);
-  return anos;
+  const pela = Object.keys(registros || {}).map(Number).filter((a) => registros[a] && registros[a].janela && !anos.includes(a)).sort((a, b) => b - a);
+  return [...anos, ...pela].sort((a, b) => b - a);
 }

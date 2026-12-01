@@ -90,7 +90,7 @@ export function paginaInicial(d) {
 <p class="atualizado">Atualizado em ${esc(quandoBR(d.meta.atualizadoEm))}</p>`;
 
   const corpo = `${salario}
-${d.receitas ? blocoContador(d.receitas, '', false, d.gastos) : ''}
+${d.receitas ? blocoContador(d.receitas, '', false, d.gastos, d.origem) : ''}
 ${gradeTopicos(d)}
 ${d.gastos ? chamadaGastos(d.gastos) : ''}
 <section id="bairro" class="secao">
@@ -105,7 +105,7 @@ ${sugestoes.length ? `<div class="sugestoes" role="group" aria-label="Bairros co
 <section class="secao" aria-labelledby="t-numeros">
 <h2 id="t-numeros">A Câmara em números</h2>
 <div class="grade-numeros">
-${cartaoNumero({ valor: numero(d.proposituras.length), rotulo: `propostas desde ${ANO_INICIO}`, href: '#trabalho' })}
+${cartaoNumero({ valor: numero(d.proposituras.filter((p) => p.grupo !== 'administrativo').length), rotulo: `propostas desde ${ANO_INICIO}`, href: '#trabalho' })}
 ${cartaoNumero({ valor: numero(new Set(d.repetidos.map((r) => r.rua)).size), rotulo: 'ruas com pedido repetido', href: '#repetidos' })}
 ${cartaoNumero({ valor: numero(sessoes), rotulo: 'sessões com presença registrada', href: '#vereadores' })}
 ${cartaoNumero({ valor: numero(totalVotacoes), rotulo: 'votações registradas', href: 'votacoes.html' })}
@@ -132,7 +132,7 @@ ${extras ? `<p><button type="button" class="botao-secundario" id="ver-mais-repet
 </section>
 <section id="trabalho" class="secao">
 <h2>Homenagem ou trabalho?</h2>
-<p>Todas as propostas desde ${ANO_INICIO}, separadas pela mesma regra para todos os vereadores. <a href="fontes.html#regras">Veja a regra</a>.</p>
+<p>Todas as propostas desde ${ANO_INICIO}, menos portarias e atos da Mesa (que são administrativos), separadas pela mesma regra para todos os vereadores. <a href="fontes.html#regras">Veja a regra</a>.</p>
 ${proporcao}
 ${grupos}
 </section>

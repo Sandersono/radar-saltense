@@ -54,7 +54,7 @@ export function relatorio(d, problemas, aumentos = []) {
       });
     }
     l.push(`- Meses sem dados antes do último mês oficial: ${lacunas.length ? lacunas.join(', ') : 'nenhum'}`);
-    l.push(`- Ritmo diário (últimos ${r.mesesRitmo} meses publicados): ${reais(r.ritmoDiario)} por dia`);
+    l.push(`- Ritmo diário (${r.ritmoSazonal ? `mesmos meses do ano anterior: ${(r.mesesBaseRitmo || []).join(', ')}` : `últimos ${r.mesesRitmo} meses publicados`}): ${reais(r.ritmoDiario)} por dia`);
     l.push(`- ${r.anoAnterior.ano}: ${r.anoAnterior.mesesPublicados} meses publicados, ${reais(r.anoAnterior.total)}`);
     l.push('', 'Por tipo de imposto (ano atual):', ...Object.entries(r.tiposAno).map(([k, v]) => `- ${TIPOS_IMPOSTO[k] || k}: ${reais(v)}`));
     l.push('', 'Por grupo (ano atual):', ...Object.entries(r.gruposAno).map(([k, v]) => `- ${GRUPOS_RECEITA[k] || k}: ${reais(v)}`));
@@ -109,7 +109,7 @@ export function relatorio(d, problemas, aumentos = []) {
     l.push(`- Obras no painel do TCE: ${pf.obras ? `${pf.obras.obras.length} (data-base ${pf.obras.dataBase}), ${pf.obras.obras.filter((o) => o.paralisada).length} paralisadas` : 'sem dado'}`);
     for (const [ano, x] of Object.entries(pf.contratos)) {
       const cd = x.contratacoes;
-      l.push(`- Contratações ${ano}: ${cd.total.quantidade}; ${cd.semDisputa.pctQuantidade}% sem licitação (dispensa ou inexigibilidade, ${cd.semDisputa.quantidade}); sem valor homologado no PNCP: ${cd.semHomologado.quantidade}; contratos assinados: ${x.contratos.quantidade} (${reais(x.contratos.valor)}), empenhos à parte: ${x.contratos.empenhos.quantidade}; coletado em ${x.coletadoEm}`);
+      l.push(`- Contratações ${ano}: ${cd.total.quantidade}; ${cd.semDisputa.pctQuantidade}% sem licitação (dispensa ou inexigibilidade, ${cd.semDisputa.quantidade}); sem valor homologado no PNCP: ${cd.semHomologado.quantidade}; contratos publicados no PNCP: ${x.contratos.quantidade} (${reais(x.contratos.valor)}), empenhos à parte: ${x.contratos.empenhos.quantidade}; coletado em ${x.coletadoEm}`);
     }
     if (!Object.keys(pf.contratos).length) l.push('- Contratações: sem dado');
     if (d.meta.duracaoPncpMs != null) l.push(`- Coleta do PNCP: levou ${Math.round(d.meta.duracaoPncpMs / 1000)} s nesta atualização (prazo de 360 s).`);

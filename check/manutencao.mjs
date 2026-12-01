@@ -4,6 +4,7 @@ import { serieIbge, maisRecente, avaliarPopulacao, linhaNova } from '../src/manu
 import { vencimento, avaliarDominio } from '../src/manutencao/dominio.js';
 import { codigosSemNomeOrigem, bairrosPendentes, idadeListaOficial, avaliarReferencias } from '../src/manutencao/referencias.js';
 import { avaliarVirada, semanaDaVirada, linhasVirada } from '../src/manutencao/virada-do-ano.js';
+import { avaliarRreo, impostosAnexo3 } from '../src/manutencao/rreo.js';
 
 // Comum: a data (1ª linha) e a menção ao dono não contam como mudança.
 const agora = '2026-11-18T12:00:00Z';
@@ -104,5 +105,14 @@ assert.match(texto(v2), /OK Emendas impositivas de 2027 já/);
 assert.match(texto(v2), /OLHAR Tabela de fontes do Tesouro de 2027/);
 assert.match(texto(v2), /OLHAR Resumo da semana da virada/);
 assert.equal(avaliarVirada({ ano: 2027 }).itens.filter((i) => !i.ok).length > 0, true); // sem arquivos: não quebra
+
+// RREO: Anexo 3 soma só os meses do ano; compara só no mesmo período; impostos ao centavo, totais até 1%.
+const a3 = [{ cod_conta: 'IPTULiquidoExcetoTransferenciasEFUNDEB', coluna: '<MR>', valor: 10 }, { cod_conta: 'IPTULiquidoExcetoTransferenciasEFUNDEB', coluna: '<MR-1>', valor: 5 }, { cod_conta: 'IPTULiquidoExcetoTransferenciasEFUNDEB', coluna: '<MR-11>', valor: 99 }];
+assert.equal(impostosAnexo3(a3, 2026, 2).iptu, 15);
+const a1 = [{ cod_conta: 'TotalReceitas', coluna: 'Até o Bimestre (c)', valor: 1000 }, { cod_conta: 'TotalDespesas', coluna: 'DESPESAS PAGAS ATÉ O BIMESTRE (j)', valor: 800 }];
+const dRreo = { receitas: { ultimoMesOficial: '2026-02', tiposAno: { iptu: 15, iss: 0, itbi: 0, ir: 0 }, gruposAno: { impostos: 995 }, foraAno: 0 }, origem: { anos: { 2026: { mes: 2, despesa: { paga: 800 } } } } };
+assert.equal(avaliarRreo(dRreo, { ano: 2026, bimestre: 1, anexo1: a1, anexo3: a3 }).precisa, false, 'receita 0,5% abaixo: tolerado');
+assert.equal(avaliarRreo({ ...dRreo, receitas: { ...dRreo.receitas, tiposAno: { iptu: 40, iss: 0, itbi: 0, ir: 0 } } }, { ano: 2026, bimestre: 1, anexo1: a1, anexo3: a3 }).precisa, true, 'IPTU diferente: alerta');
+assert.equal(avaliarRreo({ receitas: { ultimoMesOficial: '2026-03' } }, { ano: 2026, bimestre: 1, anexo1: a1, anexo3: a3 }).comparou, false, 'período diferente: não compara nem fecha o issue');
 
 console.log('manutencao: ok');

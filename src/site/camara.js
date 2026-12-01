@@ -118,7 +118,7 @@ ${sumario(secoes, [['custo', 'Custo'], ['respostas', 'Respostas'], ['emendas', '
 <section class="secao">
 <div class="grade-numeros">
 ${cartaoNumero({ valor: String(d.vereadores.length), rotulo: 'Os vereadores', href: './#vereadores' })}
-${cartaoNumero({ valor: numero(d.votacoes.length), rotulo: 'Votações', href: 'votacoes.html' })}
+${cartaoNumero({ valor: numero(d.votacoes.reduce((s, p) => s + p.eventos.length, 0)), rotulo: 'Votações (plenário e comissões)', href: 'votacoes.html' })}
 ${total2026(d) ? cartaoNumero({ valor: reaisCentavos(total2026(d)), rotulo: 'em emendas dos vereadores para 2026 (planejado)', href: '#emendas' }) : ''}
 </div>
 </section>

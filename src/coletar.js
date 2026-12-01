@@ -16,7 +16,8 @@ import { coletarFolha } from './coleta/folha-camara.js';
 import { coletarRespostas } from './coleta/respostas.js';
 import { coletarIegm, listarAnosIegm } from './coleta/iegm.js';
 import { coletarObras } from './coleta/obras.js';
-import { coletarContratos } from './coleta/contratos.js';
+import { atualizarContratos } from './coleta/contratos.js';
+import { serializarRegistros } from './regras/contratos.js';
 import { coletarObrasPncp, coletarObrasgov, coletarParalisadas } from './coleta/obras-cidade.js';
 import { mesclarIegm, mesclarContratos, escolherObras, dataBaseMaisVelha, anosParaColetar, decidirAnoContratos } from './regras/prefeitura.js';
 import { lerCard } from './regras/apex.js';
@@ -135,18 +136,19 @@ async function obrasDoTce(salvo, avisos) {
   }
 }
 
-// Compras no PNCP: o ano corrente a cada 7 dias (leva minutos); o anterior só se ainda não estiver salvo.
+// Compras no PNCP: o ano corrente a cada 7 dias; o anterior só se ainda não estiver salvo. Coleta incremental:
+// os registros ficam em ARQ_REGISTROS_PNCP e cada coleta lê só o publicado ou alterado desde o último dia coletado;
+// se o prazo acabar, o que já foi lido fica guardado e a coleta continua no dia seguinte.
+const ARQ_REGISTROS_PNCP = 'data/processado/contratos-registros.json';
 async function contratosDoPncp(salvo, hoje, avisos) {
-  const anos = anosParaColetar(salvo, hoje.ano);
+  const registros = await lerJson(ARQ_REGISTROS_PNCP, {}, avisos);
+  const anos = anosParaColetar(salvo, hoje.ano, Date.now(), registros);
   if (!anos.length) return { contratos: salvo || {}, duracaoMs: null };
   const inicio = Date.now();
-  let novos = {};
-  try {
-    novos = await coletarContratos(anos, { prazoMs: PRAZO_CONTRATOS_MS });
-  } catch (e) {
-    novos = e.anosCompletos || {};
-    avisos.push(`Compras da Prefeitura (PNCP): ${primeiraLinha(e.message)}; mantido o último dado salvo${Object.keys(novos).length ? ` (anos atualizados: ${Object.keys(novos).join(', ')})` : ''}.`);
-  }
+  const r = await atualizarContratos(anos, registros, { prazoMs: PRAZO_CONTRATOS_MS });
+  const novos = r.anos;
+  await salvar(ARQ_REGISTROS_PNCP, serializarRegistros(r.registros));
+  if (r.erro) avisos.push(`Compras da Prefeitura (PNCP): ${primeiraLinha(r.erro.message)}; mantido o último dado salvo${Object.keys(novos).length ? ` (anos atualizados: ${Object.keys(novos).join(', ')})` : ''}${r.erro.progresso ? `; a coleta continua na próxima atualização (${r.erro.progresso})` : ''}.`);
   // Ano vazio (ou com menos da metade) não troca um ano salvo com dados: fica o salvo, sem renovar coletadoEm.
   for (const ano of Object.keys(novos)) {
     const d = decidirAnoContratos(salvo && salvo[ano], novos[ano]);

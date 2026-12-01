@@ -10,10 +10,22 @@ const instanteBR = (dia) => Date.parse(`${dia}T00:00:00-03:00`);
 // Contador: o HTML traz o valor OFICIAL (sem JavaScript, nada é estimado); busca.js troca pelo valor correndo.
 const MESES_LONGOS = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
 const pct = (v, t) => `${((v / t) * 100).toFixed(0)}%`;
+// Base da estimativa: mesmos meses do ano anterior (picos como o IPTU contam no mês certo) ou, sem eles, os últimos 12.
+export function baseDoRitmo(r) {
+  const b = r.mesesBaseRitmo || [];
+  if (!r.ritmoSazonal || !b.length) return `ritmo médio dos últimos ${r.mesesRitmo} meses publicados`;
+  const [ano, m1] = b[0].split('-').map(Number);
+  const m2 = Number(b[b.length - 1].slice(5, 7));
+  const meses = m1 === m2 ? MESES_LONGOS[m1 - 1] : `${MESES_LONGOS[m1 - 1]} a ${MESES_LONGOS[m2 - 1]}`;
+  return `ritmo do que entrou nos mesmos meses de ${ano} (${meses})`;
+}
 
 // "A cidade não vive só de impostos": todas as origens oficiais do ano (TCE-SP, até o último mês publicado) e o total pago
 // no mesmo período (Raio-X). Só valores oficiais, sem estimativa. Na home: barras; no impostômetro: uma frase (as barras já estão abaixo).
-export function blocoOrigens(r, gastos, prefixo, resumido) {
+// O painel do município do TCE-SP mostra outros dois números: a receita total COM as intraorçamentárias e a despesa
+// EMPENHADA. Os dois aparecem aqui, com a explicação, para o leitor que comparar achar o mesmo valor.
+// `origem` (opcional): d.origem; o empenhado só entra se a matriz do Tesouro for do mesmo ano e mês.
+export function blocoOrigens(r, gastos, prefixo, resumido, origem = null) {
   const grupos = Object.entries(r.gruposPainel || {}).filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1]);
   const total = grupos.reduce((s, [, v]) => s + v, 0);
   if (!total || !r.temOficialAno) return '';
@@ -22,17 +34,25 @@ export function blocoOrigens(r, gastos, prefixo, resumido) {
   const impostos = (r.gruposPainel || {}).impostos || 0;
   const g = gastos && gastos.anos && gastos.anos[r.anoPainel];
   const mesmoPeriodo = g && g.ultimoMes === String(r.fimOficial).slice(0, 7);
-  const pago = mesmoPeriodo
-    ? `<p>No mesmo período, a Prefeitura, a Câmara e o SAAE pagaram <strong>${reais(g.total)}</strong>, com dinheiro de todas essas fontes. <a href="${prefixo}gastos.html">Raio-X dos gastos</a></p>`
+  const o = origem && origem.anos && origem.anos[r.anoPainel];
+  const empenhada = o && Number(o.mes) === mes && o.despesa && o.despesa.empenhada > 0 ? o.despesa.empenhada : 0;
+  const empenho = empenhada
+    ? ` Já reservado para despesas (empenhado) no período, segundo o Tesouro Nacional: <strong>${reais(empenhada)}</strong>. É esse o número de despesa que painéis como o do TCE-SP mostram; parte do que é reservado só é paga depois.`
     : '';
-  const titulo = `<p class="origens-titulo"><strong>A cidade não vive só de impostos.</strong> ${esc(periodo[0].toUpperCase() + periodo.slice(1))} (último mês oficial), entraram <strong>${reais(total)}</strong> no total; os impostos e taxas da cidade são ${pct(impostos, total)} disso.</p>`;
+  const pago = mesmoPeriodo
+    ? `<p>No mesmo período, a Prefeitura, a Câmara e o SAAE pagaram <strong>${reais(g.total)}</strong>, com dinheiro de todas essas fontes.${empenho} <a href="${prefixo}gastos.html">Raio-X dos gastos</a></p>`
+    : '';
+  const fora = r.foraPainel > 0
+    ? `<p class="nota">Com mais ${reais(r.foraPainel)} que só passaram de um órgão público da cidade para outro, a receita chega a ${reais(total + r.foraPainel)}, o total que o TCE-SP mostra. Aqui esse valor fica fora para não contar o mesmo dinheiro duas vezes.</p>`
+    : '';
+  const titulo = `<p class="origens-titulo"><strong>A cidade não vive só de impostos.</strong> ${esc(periodo[0].toUpperCase() + periodo.slice(1))} (último mês oficial), entraram <strong>${reais(total)}</strong> no total; os impostos e taxas da cidade são ${pct(impostos, total)} disso.</p>${fora}`;
   if (resumido) return `<div class="origens">${titulo}${pago}</div>`;
   const pares = grupos.map(([k, v]) => [GRUPOS_RECEITA[k] || k, v]);
   return `<div class="origens">${titulo}${barras(pares, total)}${pago}<p class="nota">Valores oficiais do TCE-SP até ${dataBR(r.fimOficial)}, sem estimativa. <a href="${prefixo}origem.html">De onde vem e para onde vai o dinheiro</a></p></div>`;
 }
 
-export function blocoContador(r, prefixo, grande, gastos = null) {
-  const ritmo = `estimativa pelo ritmo dos últimos ${r.mesesRitmo} meses publicados`;
+export function blocoContador(r, prefixo, grande, gastos = null, origem = null) {
+  const ritmo = `estimativa pelo ${baseDoRitmo(r)}`;
   const oficialAte = r.temOficialAno
     ? `Oficial até ${dataBR(r.fimOficial)}: ${reaisCentavos(r.oficialAno)} · daqui em diante é ${ritmo}.`
     : `Ainda não há mês oficial de ${r.anoAtual}: todo o valor é ${ritmo}.`;
@@ -42,7 +62,7 @@ export function blocoContador(r, prefixo, grande, gastos = null) {
 <p class="nota">(parte oficial + estimativa)</p>
 <p class="por-morador">Isso dá <strong>${reaisCentavos(r.oficialAno / POPULACAO.valor)}</strong> por morador <small>(${POPULACAO.valor.toLocaleString('pt-BR')} moradores)</small></p>
 <p class="nota">${esc(oficialAte)}</p>
-${blocoOrigens(r, gastos, prefixo, grande)}
+${blocoOrigens(r, gastos, prefixo, grande, origem)}
 <p>${seloFonte('https://transparencia.tce.sp.gov.br/', 'fonte: TCE-SP')}</p>
 ${grande ? '' : `<p><a class="botao" href="${prefixo}impostometro.html">De onde vem o dinheiro de Salto →</a></p>`}
 </div>`;
@@ -75,8 +95,8 @@ export function paginaImpostometro(d) {
   const corpo = `<h1>Impostômetro de Salto</h1>
 <nav class="sumario" aria-label="Nesta página"><a class="chip" href="#impostos-ano">Impostos do ano</a><a class="chip" href="#mes-a-mes">Mês a mês</a><a class="chip" href="#origem">De onde vem</a><a class="chip" href="#fontes-impostometro">Fontes</a></nav>
 ${avisoTce(d, 'receitas')}
-${blocoContador(r, '', true, d.gastos)}
-<p>A parte oficial é o que a Prefeitura registrou no Tribunal de Contas do Estado (TCE-SP), que publica os números com cerca de um mês e meio de atraso. Depois do último mês oficial, o contador sobe no ritmo médio dos últimos ${r.mesesRitmo} meses publicados: é uma estimativa e se corrige sozinha quando sai um mês novo.</p>
+${blocoContador(r, '', true, d.gastos, d.origem)}
+<p>A parte oficial é o que a Prefeitura registrou no Tribunal de Contas do Estado (TCE-SP), que publica os números com cerca de um mês e meio de atraso. Depois do último mês oficial, o contador sobe no ${baseDoRitmo(r)}: é uma estimativa e se corrige sozinha quando sai um mês novo.</p>
 ${aviso(esc(fechamento))}
 ${avisoPainel}
 <section id="impostos-ano" class="secao cartao">

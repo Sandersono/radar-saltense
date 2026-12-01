@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { atualizarContratos } from '../src/coleta/contratos.js';
 import { resumirContratacoes, resumirContratos, MODALIDADES } from '../src/regras/contratos.js';
 import { decidirAnoContratos, anosParaColetar } from '../src/regras/prefeitura.js';
 
@@ -50,4 +51,40 @@ assert.deepEqual(anosParaColetar({ 2027: { coletadoEm: '2027-01-18T12:00:00Z' },
 assert.deepEqual(anosParaColetar({ 2026: { coletadoEm: '2027-01-16T12:00:00Z' } }, 2027, em('2027-01-20T12:00:00Z')), [2027]);
 assert.deepEqual(anosParaColetar({ 2026: { coletadoEm: '2027-01-16T12:00:00Z' }, 2027: { coletadoEm: '2027-01-19T12:00:00Z' } }, 2027, em('2027-01-20T12:00:00Z')), []);
 assert.deepEqual(anosParaColetar({}, 2027, em('2027-03-01T12:00:00Z')), [2027, 2026]);
+// Janela pela metade continua no dia seguinte, sem esperar 7 dias.
+assert.deepEqual(anosParaColetar({ 2026: { coletadoEm: '2027-01-16T12:00:00Z' }, 2027: { coletadoEm: '2027-01-19T12:00:00Z' } }, 2027, em('2027-01-20T12:00:00Z'), { 2027: { janela: { feitas: [] } } }), [2027]);
+
+// Tipos que entram como "contrato" (o site explica a conta).
+assert.deepEqual(k.porTipo, { 'Sem tipo': 4, Contrato: 1 });
+
+// Coleta incremental: registro compacto, resumo igual ao da coleta completa, janelas e arquivo.
+const { registroContrato, registroContratacao, resumirRegistros, novaJanela, serializarRegistros } = await import('../src/regras/contratos.js');
+assert.deepEqual(registroContrato({ niFornecedor: '12345678901', nomeRazaoSocialFornecedor: 'FULANO', valorGlobal: 9, tipoContrato: { nome: 'Comodato' } }), ['Comodato', 9, '', '']);
+assert.deepEqual(registroContrato({ niFornecedor: '11.111.111/0001-11', nomeRazaoSocialFornecedor: 'A LTDA 123.456.789-01', valorGlobal: '10.5' }), ['', 10.5, '11111111000111', 'A LTDA']);
+const reg = { ate: '2026-11-23', contratacoes: { x: registroContratacao({ modalidadeId: 8, valorTotalHomologado: 100 }), y: [6, 0] }, contratos: { a: ['Contrato (termo inicial)', 50, '11111111000111', 'A'], b: ['Empenho', 7, '', ''], c: ['Comodato', 0, '', ''] } };
+const res = resumirRegistros(reg, '2026-12-01T10:00:00Z');
+assert.deepEqual(res.contratacoes.total, { quantidade: 2, valor: 100 });
+assert.equal(res.contratacoes.semDisputa.quantidade, 1);
+assert.deepEqual([res.contratos.quantidade, res.contratos.empenhos.quantidade, res.contratos.porTipo.Comodato, res.ate], [2, 1, 1, '2026-11-23']);
+assert.equal(novaJanela({ ate: '2026-11-23' }, 2026, '2026-11-30').modo, 'atualizacao');
+assert.equal(novaJanela({ ate: '2026-11-30' }, 2026, '2026-11-30'), null);
+assert.deepEqual(novaJanela(null, 2026, '2026-11-30'), { modo: 'publicacao', desde: '2026-01-01', fim: '2026-11-30', feitas: [], parte: null });
+assert.equal(novaJanela(null, 2026, '2027-01-04').fim, '2026-12-31');
+assert.equal(novaJanela(null, 2027, '2026-12-31'), null); // 1º de janeiro: nada publicado ainda
+const salvoReg = { 2026: { ...reg, janela: { modo: 'atualizacao', desde: '2026-11-23', fim: '2026-11-30', feitas: ['k'], parte: { id: 'c8', pagina: 2, vistos: ['x'], total: 3 } } } };
+assert.deepEqual(JSON.parse(serializarRegistros(salvoReg)), salvoReg);
+assert.deepEqual(JSON.parse(serializarRegistros({ 2027: { ate: null, janela: null, contratacoes: {}, contratos: {} } })), { 2027: { ate: null, janela: null, contratacoes: {}, contratos: {} } });
+
+// Textos: tipos de contrato e data do cartão do topo.
+const { notaTipos, ateColeta } = await import('../src/site/prefeitura.js');
+assert.ok(notaTipos({ porTipo: { 'Contrato (termo inicial)': 10, Comodato: 3, Arrendamento: 1 } }).includes('3 comodatos e 1 arrendamento'));
+assert.ok(notaTipos({}).includes('comodatos e arrendamentos'));
+assert.equal(ateColeta(2026, { ate: '2026-11-30', coletadoEm: '2026-12-01T10:00:00Z' }), ' (até 30/11/2026)');
+assert.equal(ateColeta(2026, { coletadoEm: '2026-11-16T16:44:50Z' }), ' (até 16/11/2026)');
+assert.equal(ateColeta(2025, { coletadoEm: '2026-11-16T16:44:50Z' }), '');
+assert.equal(ateColeta(2026, { ate: '2026-12-31' }), '');
+// Registros já até ontem: nada a baixar, mas o resumo sai dos registros (não fica preso no resumo antigo).
+const emDia = await atualizarContratos([2026], { 2026: { ate: '2026-11-30', janela: null, contratacoes: {}, contratos: {} } }, { agora: new Date('2026-12-01T12:00:00Z') });
+assert.equal(emDia.erro, null);
+assert.ok(emDia.anos[2026], 'resumo do ano em dia');
 console.log('ok: contratos');

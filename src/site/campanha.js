@@ -10,6 +10,7 @@ export function cartaoCampanha(c, { titulo = 'Campanha de 2024', sujeito = 'Rece
 <h2>${esc(titulo)}</h2>
 <p>${esc(sujeito)} <strong>${reais(c.total)}</strong>${c.doadoresPessoas > 0 ? `. ${numero(c.doadoresPessoas)} ${c.doadoresPessoas === 1 ? 'pessoa doou' : 'pessoas doaram'}` : ''}.</p>
 ${barraProporcao(partes, reais)}
+<p class="nota">Conta as receitas declaradas ao TSE por origem (partido, pessoas, recursos próprios, financiamento coletivo e outros candidatos). Doação devolvida ao doador não entra no total, por isso o total do TSE pode ser maior.</p>
 <p>${seloFonte(c.link, 'ver doadores no TSE')}</p>
 </section>`;
 }

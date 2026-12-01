@@ -1,6 +1,6 @@
 import { esc } from '../util/texto.js';
 import { FAIXAS_IEGM, DIMENSOES_IEGM, MUNICIPIOS_IEGM } from '../regras/iegm.js';
-import { layout, ORGANIZACAO, ENDERECO, reais, numero, quandoBR, seloFonte, aviso, cartaoNumero, sumario } from './base.js';
+import { layout, ORGANIZACAO, ENDERECO, reais, numero, quandoBR, dataBR, seloFonte, aviso, cartaoNumero, sumario } from './base.js';
 import { cartaoCampanha } from './campanha.js';
 import { NOMES_MES } from './impostometro.js';
 import { cartaoPromessas } from './promessas.js';
@@ -38,7 +38,8 @@ function secaoNota(p) {
   if (!anos.length) return '';
   const ult = anos[anos.length - 1];
   const s = p.iegm.anos[ult].Salto;
-  const linhaTempo = anos.map((a) => barraFaixa(`ano-base ${a} · divulgado em ${Number(a) + 1}`, p.iegm.anos[a].Salto.iegm, a === ult)).join('');
+  // O TCE-SP chama a edição de "IEG-M {ano+1} (Ano Base: {ano})"; o nome da edição não é a data em que saiu.
+  const linhaTempo = anos.map((a) => barraFaixa(`ano-base ${a} · edição IEG-M ${Number(a) + 1}`, p.iegm.anos[a].Salto.iegm, a === ult)).join('');
   const areas = Object.entries(DIMENSOES_IEGM).filter(([k]) => k !== 'iegm').map(([k, nome]) => barraFaixa(nome, s[k])).join('');
   const cidades = ['Salto', ...MUNICIPIOS_IEGM.filter((m) => m !== 'Salto')].filter((m) => p.iegm.anos[ult][m]);
   const tabela = cidades.map((m) => {
@@ -49,7 +50,7 @@ function secaoNota(p) {
 <h2>A nota do Tribunal de Contas</h2>
 <p>O Tribunal de Contas do Estado (TCE-SP) dá uma nota à gestão de cada cidade, o IEG-M. A nota vai de C (baixo nível de adequação) até A (altamente efetiva).</p>
 <div class="grade-numeros">
-${cartaoNumero({ valor: s.iegm || '—', rotulo: `${s.iegm ? `${significado(s.iegm)}; ` : ''}ano-base ${esc(ult)}, divulgado em ${Number(ult) + 1}` })}
+${cartaoNumero({ valor: s.iegm || '—', rotulo: `${s.iegm ? `${significado(s.iegm)}; ` : ''}ano-base ${esc(ult)} (edição IEG-M ${Number(ult) + 1})` })}
 </div>
 <h3>Ano a ano</h3>
 <ul class="barras">${linhaTempo}</ul>
@@ -57,7 +58,7 @@ ${cartaoNumero({ valor: s.iegm || '—', rotulo: `${s.iegm ? `${significado(s.ie
 <ul class="barras">${areas}</ul>
 <h3>Salto e cidades vizinhas, em ${esc(ult)}</h3>
 <table class="tabela-empilha"><thead><tr><th>Cidade</th><th>Nota geral</th><th>O que significa</th></tr></thead><tbody>${tabela}</tbody></table>
-<p class="nota">O ano-base ${esc(ult)} é o IEG-M divulgado em ${Number(ult) + 1}. A nota mede a gestão em cada área a partir de questionários e dados enviados ao TCE.</p>
+<p class="nota">O TCE-SP chama o ano-base ${esc(ult)} de "IEG-M ${Number(ult) + 1}"; esse é o nome da edição, não a data em que a nota saiu. A nota mede a gestão em cada área a partir de questionários e dados enviados ao TCE.</p>
 <p>${seloFonte(URL_IEGM, 'painel do IEG-M (TCE-SP)')}</p>
 </section>`;
 }
@@ -77,6 +78,26 @@ function secaoObras(p) {
 </section>`;
 }
 
+// "Contrato" aqui é todo registro de contrato do PNCP que não é empenho (comodato, arrendamento etc. entram).
+const TIPOS_PLURAL = { Comodato: ['comodato', 'comodatos'], Arrendamento: ['arrendamento', 'arrendamentos'], 'Concessão': ['concessão', 'concessões'], 'Convênio': ['convênio', 'convênios'] };
+export function notaTipos(ct) {
+  const base = 'Aqui "contrato" é todo registro de contrato publicado no PNCP que não é empenho';
+  if (!ct.porTipo) return `<p class="nota">${base}: entram também comodatos e arrendamentos, se houver. A data usada é a de publicação no PNCP, não a da assinatura.</p>`;
+  const outros = Object.entries(ct.porTipo).filter(([nome]) => !/^Contrato/.test(nome)).sort((a, b) => b[1] - a[1])
+    .map(([nome, q]) => (TIPOS_PLURAL[nome] ? `${numero(q)} ${TIPOS_PLURAL[nome][q === 1 ? 0 : 1]}` : `${numero(q)} ${q === 1 ? 'registro' : 'registros'} do tipo "${esc(nome.toLowerCase())}"`));
+  const lista = outros.length > 1 ? `${outros.slice(0, -1).join(', ')} e ${outros[outros.length - 1]}` : outros[0];
+  return `<p class="nota">${outros.length ? `${base}; a conta inclui ${lista}.` : `${base}.`} A data usada é a de publicação no PNCP, não a da assinatura.</p>`;
+}
+
+// Dia (dd/mm/aaaa, horário de São Paulo) de um instante ISO.
+const diaSP = (iso) => new Date(iso).toLocaleDateString('pt-BR', { timeZone: 'America/Sao_Paulo' });
+// Ano ainda aberto na coleta: o número vale "até" o último dia lido (x.ate) ou, sem ele, o dia da coleta.
+// Ano fechado (lido até 31/12 ou coletado depois de terminar) não leva data.
+export const ateColeta = (ano, x) => {
+  const dia = x && x.ate ? dataBR(x.ate) : x && Number.isFinite(Date.parse(x.coletadoEm)) ? diaSP(x.coletadoEm) : '';
+  return dia && dia.endsWith(String(ano)) && dia !== `31/12/${ano}` ? ` (até ${dia})` : '';
+};
+
 const barrasQuantidade = (pares, total) => `<ul class="barras">${pares.map(([rotulo, q]) => linhaBarra(rotulo, total > 0 ? (q / total) * 100 : 0, `${numero(q)} <small>(${pct(q, total)}%)</small>`)).join('')}</ul>`;
 
 function blocoAno(ano, x) {
@@ -89,12 +110,13 @@ function blocoAno(ano, x) {
 <p class="nota">A lei permite comprar sem licitação em casos como valor baixo, emergência ou fornecedor único. Isto é um fato, não uma acusação. Parte das dispensas eletrônicas tem disputa de preço entre fornecedores.</p>
 ${barrasQuantidade(mods, cd.total.quantidade)}
 <p class="nota">O PNCP não traz o valor final de ${numero(cd.semHomologado.quantidade)} das ${numero(cd.total.quantidade)} contratações; por isso aqui contamos quantas foram, não quanto custaram.</p>
-<h3>Contratos assinados em ${esc(ano)}</h3>
+<h3>Contratos publicados no PNCP em ${esc(ano)}</h3>
 <p><strong>${numero(ct.quantidade)}</strong> contratos, somando <strong>${reais(ct.valor)}</strong>.${ct.empenhos.quantidade ? ` Outros ${numero(ct.empenhos.quantidade)} registros são empenhos (${reais(ct.empenhos.valor)}) e ficam fora dessa soma.` : ''}</p>
+${notaTipos(ct)}
 ${top ? `<h3>As 10 empresas com mais valor contratado em ${esc(ano)}</h3>
 <table class="tabela-empilha"><thead><tr><th>Empresa</th><th>Contratos</th><th>Valor</th></tr></thead><tbody>${top}</tbody></table>
 <p class="nota">Valor total dos contratos publicados no ano, que pode valer por mais de um ano. Só empresas com CNPJ aparecem pelo nome.</p>` : ''}
-<p class="nota">Dados coletados em ${esc(quandoBR(x.coletadoEm))}.</p>`;
+<p class="nota">Dados coletados em ${esc(quandoBR(x.coletadoEm))}${x.ate ? `, com o que o PNCP publicou até ${esc(dataBR(x.ate))}` : ''}.</p>`;
 }
 
 // Anos com contratações já registradas, do mais novo ao mais velho (ano recém-aberto, sem nada, não aparece).
@@ -106,7 +128,7 @@ function secaoCompras(p) {
   const [recente, ...outros] = anos;
   return `<section id="compras" class="secao cartao">
 <h2>Como a Prefeitura compra</h2>
-<p>Toda compra ou contratação da Prefeitura vai para o Portal Nacional de Contratações Públicas (PNCP). Aqui estão as contratações, por modalidade, e as empresas com contratos assinados.</p>
+<p>Toda compra ou contratação da Prefeitura vai para o Portal Nacional de Contratações Públicas (PNCP). Aqui estão as contratações, por modalidade, e as empresas com contratos publicados no PNCP.</p>
 ${blocoAno(recente, p.contratos[recente])}
 ${outros.map((a) => `<details><summary>Compras em ${esc(a)}</summary>${blocoAno(a, p.contratos[a])}</details>`).join('\n')}
 <p>${seloFonte(URL_PNCP, 'PNCP, página da Prefeitura')}</p>
@@ -131,7 +153,7 @@ function atalhos(d, p) {
   const anosC = anosComCompras(p);
   if (anosC.length) {
     const a = anosC[0];
-    c.push(cartaoNumero({ valor: numero(p.contratos[a].contratacoes.total.quantidade), rotulo: `contratações em ${esc(a)}`, href: '#compras' }));
+    c.push(cartaoNumero({ valor: numero(p.contratos[a].contratacoes.total.quantidade), rotulo: `contratações em ${esc(a)}${ateColeta(a, p.contratos[a])}`, href: '#compras' }));
   }
   if (d.promessas) c.push(cartaoNumero({ valor: numero(d.promessas.resumo.total), rotulo: 'promessas do plano de governo', href: 'promessas.html' }));
   if (p.campanhaPrefeito) c.push(cartaoNumero({ valor: reais(p.campanhaPrefeito.total), rotulo: 'de campanha do prefeito em 2024', href: '#campanha' }));

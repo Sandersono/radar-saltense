@@ -6699,8 +6699,8 @@
       }
     },
     "completoEm": "2026-11-17T14:23:01.093Z",
-    "atualizadoAte": "2026-12-01T04:44:44.781Z",
-    "coletadoEm": "2026-12-01T04:44:44.781Z",
+    "atualizadoAte": "2026-12-01T10:41:24.940Z",
+    "coletadoEm": "2026-12-01T10:41:24.940Z",
     "comprasPendentes": 0,
     "incompleto": false,
     "erro": null
@@ -8003,7 +8003,7 @@
         "execucao": null
       }
     },
-    "coletadoEm": "2026-12-01T04:45:29.887Z",
+    "coletadoEm": "2026-12-01T10:44:03.188Z",
     "falhas": 0,
     "esgotado": false,
     "adiados": 0,
@@ -8024,6 +8024,6 @@
         "paralisada": true
       }
     ],
-    "coletadoEm": "2026-12-01T04:45:34.536Z"
+    "coletadoEm": "2026-12-01T10:44:07.516Z"
   }
 }

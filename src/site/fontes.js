@@ -60,11 +60,11 @@ ${aviso('Pedido repetido não prova que a Prefeitura ignorou. Pedido não é obr
 </section>
 <section id="presenca" class="secao cartao">
 <h2>Presença</h2>
-<p>Contamos as marcas P, A e AJ dos PDFs oficiais. "Quem mais faltou" conta só as ausências sem justificativa (A). Dado ausente não é falta: célula vazia não conta. As sessões extraordinárias aparecem junto com as ordinárias.</p>
+<p>Contamos as marcas P, A e AJ dos PDFs oficiais. "Quem mais faltou" conta só as ausências sem justificativa (A). Dado ausente não é falta: célula vazia não conta. As sessões extraordinárias aparecem junto com as ordinárias. Só contam as sessões que estão nos PDFs publicados: quando a Câmara publica um mês incompleto (agosto de 2025, por exemplo, só traz 05/08 e 12/08), as sessões que faltam não contam para nenhum vereador.</p>
 </section>
 <section id="votacoes" class="secao cartao">
 <h2>Votações</h2>
-<p>O PDF oficial informa o resultado e cita, às vezes só pelo primeiro nome, quem votou contra ou faltou. O primeiro nome ou o apelido oficial (o que aparece na página do vereador no site da Câmara) é ligado ao vereador; alguns erros de digitação conferidos à mão também (ex.: “Preo” por “Preto”). Se um nome não bater com exatamente um vereador, ele fica de fora. Um voto só é ligado ao vereador se ele aparece na tabela de presença daquele mês (quando ela existe). O site não deduz votos a favor.</p>
+<p>O PDF oficial informa o resultado e cita, às vezes só pelo primeiro nome, quem votou contra ou faltou. O primeiro nome ou o apelido oficial (o que aparece na página do vereador no site da Câmara) é ligado ao vereador; alguns erros de digitação conferidos à mão também (ex.: “Preo” por “Preto”). Se um nome não bater com exatamente um vereador, ele fica de fora. Um voto só é ligado ao vereador se ele aparece na tabela de presença daquele mês (quando ela existe). O site não deduz votos a favor. As votações incluem as das comissões da Câmara, que também aparecem no PDF oficial.</p>
 </section>
 <section id="avisos" class="secao cartao">
 <h2>Avisos sobre os dados oficiais</h2>

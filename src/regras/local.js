@@ -1,4 +1,6 @@
+import { readFileSync } from 'node:fs';
 import { normalizar } from '../util/texto.js';
+import { chaveBairro } from './bairros.js';
 
 // Minúsculas e sem acento, com o MESMO comprimento do original, para os índices baterem.
 const semAcento = (s) => s.split('').map((c) => c.normalize('NFD')[0]).join('').toLowerCase();
@@ -13,18 +15,101 @@ const PREFIXO_BAIRRO = {
 };
 
 const RUA = /\b(ruas|rua|avenidas|avenida|av|travessa|estrada|alameda|praca|rodovia)\.?\s+(.+?)(?=\s*[,;.()]|\s+(?:no|na|nos|nas|em|ate|entre|esquina|proximo|altura|ao lado|desde|sentido|bairro|jardim|jd|vila|parque)\b|\s+e\s+(?:rua|ruas|av|avenida|avenidas|na|no|nas|nos)\b|$)/g;
-const BAIRRO = /\b(bairro|jardim|jd|vila|parque|residencial|chacaras|chacara|condominio|loteamento)\.?\s+(.+?)(?=\s*[,;.()]|\s+(?:e|no|na|nos|nas|em|ate|entre|proximo|especialmente|sentido|onde|para|com|que)\b|$)/g;
+// " - " (com espaço dos dois lados) separa dois nomes: "Bairro Smart City - Vila Flora". "Arco-Íris" não é cortado.
+const BAIRRO = /\b(bairro|jardim|jd|vila|parque|residencial|chacaras|chacara|condominio|loteamento)\.?\s+(.+?)(?=\s*[,;.()]|\s+[-–—]\s+|\s+(?:e|no|na|nos|nas|em|ate|entre|proximo|especialmente|sentido|onde|para|com|que)\b|$)/g;
 const CENTRO = /\b(no|na) centro\b(?!\s+de\b)/;
+
+// Lugar com cara de bairro que não é bairro (chave normalizada; vale também para o que vem depois: "Parque Ecológico do Rio").
+const NAO_BAIRRO = ['parque ecologico'];
+const naoBairro = (chave) => NAO_BAIRRO.some((n) => chave === n || chave.startsWith(`${n} `));
+
+// Lista depois de "Bairros": "Bairros Jardim das Nações, Planalto e Nair Maria". Vai até ponto, parêntese, dois-pontos ou " - ".
+const LISTA = /\bbairros:?\s+/g;
+const FIM_LISTA = /(?<!\b(?:jd|vl))[.():]|\s+[-–—]\s+/;
+const SEPARA_LISTA = /\s*[,;]\s*|\s+e\b\s*/g;
+// Depois de "Bairro X - " vem outro nome: "Bairro Nossa Senhora do Monte Serrat – CECAP".
+const TRACO = /^\s+[-–—]\s+/;
+const COM_PREFIXO = new RegExp(`^(?:${Object.keys(PREFIXO_BAIRRO).join('|')})\\b`);
+const PALAVRAS_PREFIXO = Object.keys(PREFIXO_BAIRRO).filter((p) => p !== 'bairro' && p !== 'jd');
+
+// Bairros conhecidos (apelidos, nomes fixos das páginas e cadastro oficial). Nome solto de uma lista só vira
+// bairro se for um deles: igual a uma chave conhecida, ou, com UM prefixo só (Jardim, Vila...), igual a uma.
+// "Iracema" fica de fora: casa com "Jardim Iracema" e com "Chácaras Iracema".
+// ref: { apelidos, nomes } de bairros-apelidos.json; oficiais: nomes de bairros-oficiais.json.
+export function conhecidosBairros({ apelidos = {}, nomes = {} } = {}, oficiais = []) {
+  const grupo = (k) => (apelidos[k] ? chaveBairro(apelidos[k]) : k);
+  // Do site (apelidos e páginas): nome igual vale direto. Do cadastro oficial: só se for o único candidato.
+  const doSite = new Set([...Object.keys(apelidos), ...Object.values(apelidos).map(chaveBairro), ...Object.keys(nomes)].filter(Boolean));
+  const doCadastro = new Set(oficiais.map(chaveBairro).filter(Boolean));
+  return {
+    grupo,
+    ligar(nome) {
+      const k = chaveBairro(nome);
+      if (!k || naoBairro(k)) return null;
+      if (doSite.has(k)) return nome;
+      // candidato: grupo -> nome a guardar. "Bairro X" do cadastro é guardado como "X" (igual à regra BAIRRO).
+      const alvos = new Map();
+      if (doCadastro.has(k) || doCadastro.has(`bairro ${k}`)) alvos.set(k, nome);
+      for (const p of PALAVRAS_PREFIXO) {
+        const c = `${p} ${k}`;
+        if (doSite.has(c) || doCadastro.has(c)) alvos.set(grupo(c), `${PREFIXO_BAIRRO[p]} ${nome}`);
+      }
+      return alvos.size === 1 ? [...alvos.values()][0] : null;
+    },
+  };
+}
+
+// Referência lida uma vez de data/referencia (só leitura). Arquivo ausente ou ilegível: lista vazia (nunca lança).
+let referencia = null;
+let conhecidosPadrao = null;
+export function referenciaBairros() {
+  if (!referencia) {
+    const ler = (arq) => {
+      try { return JSON.parse(readFileSync(new URL(`../../data/referencia/${arq}`, import.meta.url), 'utf8')); } catch { return null; }
+    };
+    const ref = ler('bairros-apelidos.json') || {};
+    const of = ler('bairros-oficiais.json') || {};
+    const itens = [...(Array.isArray(of.bairros) ? of.bairros : []), ...((of.loteamentos_posteriores && of.loteamentos_posteriores.itens) || [])];
+    referencia = { apelidos: ref.apelidos || {}, nomes: ref.nomes || {}, oficiais: itens.map((b) => b && b.nome).filter((n) => typeof n === 'string') };
+  }
+  return referencia;
+}
+const padrao = () => conhecidosPadrao || (conhecidosPadrao = conhecidosBairros(referenciaBairros(), referenciaBairros().oficiais));
+
+// Partes da lista com a posição de cada uma no texto. Para no primeiro item que começa com minúscula
+// ("e na Prefeitura", "bairros adjacentes"). Item com prefixo (Jardim X) já foi lido pela regra BAIRRO.
+function coletarListas(original, base, conhecidos, achados, inicios) {
+  for (const ini of [...[...base.matchAll(LISTA)].map((m) => m.index + m[0].length), ...inicios]) {
+    const resto = base.slice(ini);
+    const corte = resto.search(FIM_LISTA);
+    const fim = ini + (corte < 0 ? resto.length : corte);
+    let pos = ini;
+    for (const sep of [...base.slice(ini, fim).matchAll(SEPARA_LISTA), null]) {
+      const ate = sep ? ini + sep.index : fim;
+      const parte = original.slice(pos, ate).trim();
+      const ehInicio = pos;
+      pos = sep ? ate + sep[0].length : fim;
+      if (!parte) continue;
+      if (!maiuscula(parte[0]) && !digito(parte[0])) break;
+      if (COM_PREFIXO.test(base.slice(ehInicio, ate).trim())) continue;
+      const nome = conhecidos.ligar(parte.replace(/\s+/g, ' '));
+      if (nome) achados.push({ pos: ehInicio, tipo: 'bairro', nome, chave: normalizar(nome), lista: true });
+    }
+  }
+}
 
 const TITULO_ABREVIADO = /\b(?:dr|dra|prof|profa|pe|cel|gal|eng|des|ver|sto|sta|mal|cap|ten|maj)\./gi;
 
 const maiuscula =(c) => !!c && c !== c.toLowerCase();
 const digito = (c) => /\d/.test(c || '');
 
-function coletar(re, prefixos, tipo, original, base, achados) {
+// tracos: posições logo depois de " - " que segue um nome lido (o nome seguinte é lido como item de lista).
+function coletar(re, prefixos, tipo, original, base, achados, tracos = []) {
   for (const m of base.matchAll(re)) {
     const ini = m.index;
     const fim = ini + m[0].length;
+    const t = base.slice(fim).match(TRACO);
+    if (t) tracos.push(fim + t[0].length);
     const nomeOriginal = original.slice(fim - m[2].length, fim).trim();
     // Aceita se o prefixo está em maiúscula ("Rua", "Jardim") ou se o nome começa com maiúscula ou número.
     if (!maiuscula(original[ini]) && !maiuscula(nomeOriginal[0]) && !digito(nomeOriginal[0])) continue;
@@ -34,28 +119,40 @@ function coletar(re, prefixos, tipo, original, base, achados) {
       if (limpo.length < 2) continue;
       const prefixo = prefixos[m[1]];
       const nome = prefixo ? `${prefixo} ${limpo}` : limpo;
+      if (tipo === 'bairro' && naoBairro(chaveBairro(nome))) continue;
       achados.push({ pos: ini, tipo, nome, chave: normalizar(nome) });
     }
   }
 }
 
-export function extrairLocais(ementa) {
+// conhecidos: conhecidosBairros(...); padrão: os arquivos de data/referencia.
+export function extrairLocais(ementa, conhecidos = padrao()) {
   // "Rua Dr. Barros": o ponto da abreviação vira espaço (mesmo comprimento) para não cortar o nome.
   const semPontoDeTitulo = (s) => s.replace(TITULO_ABREVIADO, (m) => `${m.slice(0, -1)} `);
   const original = semPontoDeTitulo(String(ementa ?? ''));
   const base = semPontoDeTitulo(semAcento(original));
   const achados = [];
   coletar(RUA, PREFIXO_RUA, 'rua', original, base, achados);
-  coletar(BAIRRO, PREFIXO_BAIRRO, 'bairro', original, base, achados);
+  const tracos = [];
+  coletar(BAIRRO, PREFIXO_BAIRRO, 'bairro', original, base, achados, tracos);
   const c = base.search(CENTRO);
   if (c >= 0) achados.push({ pos: c, tipo: 'bairro', nome: 'Centro', chave: 'centro' });
+  coletarListas(original, base, conhecidos, achados, tracos);
   achados.sort((a, b) => a.pos - b.pos);
   const vistos = new Set();
+  // Nome solto da lista que cai num bairro já achado ("Nações" com "Jardim das Nações") não repete.
+  const grupoDe = (a) => conhecidos.grupo(chaveBairro(a.nome));
+  const gruposFixos = new Set(achados.filter((a) => a.tipo === 'bairro' && !a.lista).map(grupoDe));
   return achados
     .filter((a) => {
       const k = `${a.tipo}:${a.chave}`;
       if (vistos.has(k)) return false;
       vistos.add(k);
+      if (a.lista) {
+        const g = grupoDe(a);
+        if (gruposFixos.has(g)) return false;
+        gruposFixos.add(g);
+      }
       return true;
     })
     .map(({ tipo, nome, chave }) => ({ tipo, nome, chave }));

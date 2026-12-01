@@ -40,12 +40,16 @@ export function resumirContratos(lista, n = 10) {
   let valor = 0;
   let quantidade = 0;
   const empenhos = { quantidade: 0, valor: 0 };
+  // Tipos que entram como "contrato" (termo inicial, comodato, arrendamento...): o site explica a conta.
+  const porTipo = {};
   for (const c of lista) {
     const v = Number(c.valorGlobal) || 0;
     // Empenho não é contrato: fica fora do total e do ranking, em campo próprio.
     if (c.tipoContrato?.nome === 'Empenho') { empenhos.quantidade++; empenhos.valor += v; continue; }
     quantidade++;
     valor += v;
+    const tipo = c.tipoContrato?.nome || 'Sem tipo';
+    porTipo[tipo] = (porTipo[tipo] || 0) + 1;
     const doc = String(c.niFornecedor ?? '').replace(/\D/g, '');
     if (doc.length !== 14) continue;
     const e = por.get(doc) ?? { cnpj: doc, nome: limparNomeEmpresa(c.nomeRazaoSocialFornecedor), valor: 0, contratos: 0 };
@@ -53,5 +57,45 @@ export function resumirContratos(lista, n = 10) {
     por.set(doc, e);
   }
   const top = [...por.values()].sort((a, b) => b.valor - a.valor).slice(0, n).map((e) => ({ ...e, valor: centavos(e.valor) }));
-  return { quantidade, valor: centavos(valor), empenhos: { quantidade: empenhos.quantidade, valor: centavos(empenhos.valor) }, top };
+  return { quantidade, valor: centavos(valor), porTipo, empenhos: { quantidade: empenhos.quantidade, valor: centavos(empenhos.valor) }, top };
+}
+
+// Coleta incremental: entre uma coleta e outra fica guardado só o que os resumos usam, por número de controle do PNCP.
+// Contratação: [modalidade, valor homologado]. Contrato: [tipo, valor global, CNPJ, nome]; pessoa física sem nome nem documento.
+export const registroContratacao = (c) => [Number(c.modalidadeId), Number(c.valorTotalHomologado) || 0];
+export function registroContrato(c) {
+  const doc = String(c.niFornecedor ?? '').replace(/\D/g, '');
+  const pj = doc.length === 14;
+  return [c.tipoContrato?.nome || '', Number(c.valorGlobal) || 0, pj ? doc : '', pj ? limparNomeEmpresa(c.nomeRazaoSocialFornecedor) : ''];
+}
+
+// Resumo de um ano (o que o site mostra) a partir dos registros guardados. `ate`: último dia completo.
+export function resumirRegistros(r, coletadoEm) {
+  const cd = Object.values(r.contratacoes || {}).map(([modalidadeId, valorTotalHomologado]) => ({ modalidadeId, valorTotalHomologado }));
+  const ct = Object.values(r.contratos || {}).map(([nome, valorGlobal, niFornecedor, nomeRazaoSocialFornecedor]) => ({ tipoContrato: nome ? { nome } : null, valorGlobal, niFornecedor, nomeRazaoSocialFornecedor }));
+  return { contratacoes: resumirContratacoes(cd), contratos: resumirContratos(ct), coletadoEm, ate: r.ate || null };
+}
+
+export function diaAnterior(dia) {
+  const d = new Date(`${dia}T12:00:00Z`);
+  d.setUTCDate(d.getUTCDate() - 1);
+  return d.toISOString().slice(0, 10);
+}
+
+// Próxima janela de coleta de um ano (datas aaaa-mm-dd, até ontem: dia fechado, a paginação não muda no meio).
+// Sem registros: carga do ano pela data de publicação. Com registros: o que foi publicado ou alterado desde o último
+// dia coletado (inclusive), para pegar também homologações e aditivos. null = nada a fazer hoje.
+export function novaJanela(r, ano, ontem) {
+  if (r && r.ate) return r.ate >= ontem ? null : { modo: 'atualizacao', desde: r.ate, fim: ontem, feitas: [], parte: null };
+  const fim = ontem < `${ano}-12-31` ? ontem : `${ano}-12-31`;
+  return fim < `${ano}-01-01` ? null : { modo: 'publicacao', desde: `${ano}-01-01`, fim, feitas: [], parte: null };
+}
+
+// Um registro por linha: o arquivo muda pouco de uma coleta para outra (diff pequeno no repositório).
+export function serializarRegistros(reg) {
+  const par = ([k, v]) => `${JSON.stringify(k)}:${JSON.stringify(v)}`;
+  const mapa = (m) => `{\n${Object.entries(m || {}).map(par).join(',\n')}\n}`;
+  const anos = Object.entries(reg || {}).map(([ano, { contratacoes, contratos, ...resto }]) =>
+    `${JSON.stringify(ano)}:{${[...Object.entries(resto).map(par), `"contratacoes":${mapa(contratacoes)}`, `"contratos":${mapa(contratos)}`].join(',')}}`);
+  return `{${anos.join(',\n')}}\n`;
 }

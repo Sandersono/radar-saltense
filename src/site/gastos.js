@@ -37,6 +37,7 @@ function blocoAno(ano, a, comOrigem) {
 <h3>Quanto foi pago</h3>
 <p class="numero-grande">${reais(a.total)}</p>
 <p>Pago pela Prefeitura, pela Câmara e pelo SAAE em ${ano}, ${esc(periodo(a))}.</p>
+<p class="nota">É a despesa do próprio ano já paga. Inclui o que um órgão da cidade pagou a outro (que o impostômetro tira das receitas) e não inclui contas de anos anteriores pagas neste ano (restos a pagar). O valor reservado para despesas (empenhado) é maior, porque parte dele só é paga depois.</p>
 ${barras(orgaos, a.total)}
 <h4>Para quem</h4>
 ${barras(grupos, a.total)}

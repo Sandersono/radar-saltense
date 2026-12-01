@@ -10,7 +10,8 @@ export const GRUPOS = {
 };
 
 const HOMENAGEM_MOCAO = /\b(aplauso|congratula|parabeniza|pesar\b|homenage|reconhecimento)/;
-const HONRARIA = /\b(titulo de cidadao|cidadao (salteense|honorario|emerito)|honra ao merito|honraria|medalha|comenda\b|diploma\b)/;
+// Cidadão/cidadã (e plurais) já sem acento: cidadao, cidadaos, cidada, cidadas. "Cidadania" não entra.
+const HONRARIA = /\b(titulos? de cidada(o|os|s)?\b|cidada(o|os|s)? (saltense|salteense|honorari[oa]s?|emerit[oa]s?)\b|honra ao merito|honraria|medalha|comenda\b|diploma\b)/;
 const NOME_OU_DATA = /\b(denomina|institui (o|a) (dia|semana|mes)\b|data comemorativa|calendario oficial)/;
 const ADMINISTRATIVO = ['ato da presidencia', 'atos da mesa', 'portaria'];
 const PODE_SER_HOMENAGEM = ['lei ordinaria', 'lei complementar', 'resolucao', 'decreto legislativo'];
