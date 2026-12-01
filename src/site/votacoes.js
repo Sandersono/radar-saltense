@@ -6,8 +6,21 @@ import { explicacaoDe, TEMAS } from '../regras/explicacoes.js';
 export const FRASE_SITUACAO = {
   comissao: 'Votação na comissão: só os membros da comissão votam. O documento oficial lista apenas quem votou contra e quem faltou.',
   'sem-presenca': 'Não houve registro de presença publicado para esta sessão; por isso não dá para acompanhar o voto de todos os envolvidos.',
+  'sem-detalhe': 'O documento oficial não lista quem votou contra nesta votação; por isso o site não deduz os votos.',
+  'sem-votacao': 'Projeto retirado: não houve votação, então ninguém votou a favor ou contra.',
+};
+const NOTA_CARTAO = {
+  comissao: 'Votação na comissão.',
+  'sem-presenca': 'Sem registro de presença nesta sessão.',
+  'sem-detalhe': 'Sem lista de votos contra.',
+  'sem-votacao': 'Retirado, sem votação.',
 };
 
+// Número do rótulo ("nº 27/2026", "n º 39/2026", "n° 71/2025", "nº 04 de 2026", "nº 01 ao PL..."): "27/2026", "04/2026", "01".
+export function numeroDoRotulo(rotulo) {
+  const m = String(rotulo || '').match(/\bn\s*[º°]?\s*\.?\s*(\d+)(?:\s*(?:\/|de)\s*(\d{4}))?/i);
+  return m ? (m[2] ? `${m[1]}/${m[2]}` : m[1]) : '';
+}
 const ultimo = (pj) => pj.eventos[pj.eventos.length - 1];
 // Corta na última palavra inteira que cabe em max caracteres (sem reticências).
 function cortarPalavra(texto, max) {
@@ -19,9 +32,13 @@ function cortarPalavra(texto, max) {
 }
 // Emenda à Lei Orgânica exige dois terços: o presidente vota.
 const opcoesDe = (pj) => ({ exigeDoisTercos: tipoProjeto(pj.rotulo) === 'organica' });
-const contagem = (v) => [
-  v.situacao === 'completa' ? `${v.aFavor.length} a favor` : '',
-  v.contra.length ? `${v.contra.length} contra` : '',
+// Em veto, "a favor" e "contra" são do veto: a favor mantém, contra derruba.
+const rotulosVoto = (pj) => (tipoProjeto(pj.rotulo) === 'veto'
+  ? { favor: 'A favor do veto (manter)', contra: 'Contra o veto (derrubar)', nFavor: 'pelo veto', nContra: 'contra o veto' }
+  : { favor: 'A favor', contra: 'Contra', nFavor: 'a favor', nContra: 'contra' });
+const contagem = (v, r) => [
+  v.situacao === 'completa' ? `${v.aFavor.length} ${r.nFavor}` : '',
+  v.contra.length ? `${v.contra.length} ${r.nContra}` : '',
   v.ausentes.length ? `${v.ausentes.length} ${v.ausentes.length === 1 ? 'ausente' : 'ausentes'}` : '',
 ].filter(Boolean).join(' · ');
 
@@ -35,11 +52,12 @@ function nomesDe(d, prefixo) {
 function blocoEvento(e, pj, d, ctx, prefixo) {
   const v = votosDoEvento(e, d.presenca, ctx.mesa, opcoesDe(pj));
   const nomes = nomesDe(d, prefixo);
+  const r = rotulosVoto(pj);
   const linha = (classe, rotulo, ids) => (ids.length ? `<p><span class="etiqueta etiqueta-${classe}">${rotulo}</span> ${nomes(ids)}</p>` : '');
   return `<li>
 <p class="resultado"><span class="data">${dataBR(e.data)}</span> ${e.turno ? `${esc(e.turno)}: ` : ''}${esc(e.resultado)}${v.unanimidade ? ' <span class="etiqueta etiqueta-unanime">unanimidade</span>' : ''}</p>
-${linha('favor', 'A favor', v.aFavor)}${linha('contra', 'Contra', v.contra)}${linha('ausentes', 'Ausentes na votação', v.ausentes)}${linha('ausentes', 'Faltaram à sessão', v.faltaramSessao)}
-${v.presidiu ? `<p><span class="etiqueta etiqueta-presidiu">Presidiu a sessão</span> ${nomes([v.presidiu])} (pelo Regimento, o presidente só vota em empate, em matéria que exige dois terços e na eleição da Mesa)</p>` : ''}
+${linha('favor', r.favor, v.aFavor)}${linha('contra', r.contra, v.contra)}${linha('ausentes', 'Ausentes na votação', v.ausentes)}${linha('ausentes', 'Faltaram à sessão', v.faltaramSessao)}
+${v.presidiu ? `<p><span class="etiqueta etiqueta-presidiu">Presidiu a sessão</span> ${nomes([v.presidiu])} (pelo Regimento, o presidente só vota em empate, em matéria que exige dois terços, na eleição da Mesa e em votação secreta)</p>` : ''}
 ${FRASE_SITUACAO[v.situacao] ? `<p class="nota">${esc(FRASE_SITUACAO[v.situacao])}</p>` : ''}
 <p>${seloFonte(e.url, 'PDF oficial')}</p>
 </li>`;
@@ -50,8 +68,10 @@ export function paginaVotacao(pj, d, ctx = {}) {
   const x = explicacaoDe(ctx.explicacoes, pj.rotulo, pj.ementa);
   const slugs = ctx.slugs || new Map();
   const caminho = `votacao/${slugs.get(pj) || 'sem-slug'}.html`;
-  // O layout corta o título no primeiro ":"; por isso o título é o resumo, sem ":" e curto.
-  const titulo = x ? cortarPalavra(x.resumo.replace(/\.$/, '').replace(/:/g, ' ').replace(/\s+/g, ' '), 53) : pj.rotulo;
+  // O layout corta o título no primeiro ":"; por isso o título é o resumo, sem ":" e curto, com o número do rótulo no fim (resumos repetem).
+  const num = numeroDoRotulo(pj.rotulo);
+  const sufixo = num ? ` – nº ${num}` : '';
+  const titulo = x ? cortarPalavra(x.resumo.replace(/\.$/, '').replace(/:/g, ' ').replace(/\s+/g, ' '), 53 - sufixo.length) + sufixo : pj.rotulo;
   const descTexto = x ? x.resumo : pj.ementa;
   const descricao = descTexto.length > 155 ? `${cortarPalavra(descTexto, 154)}…` : descTexto;
   const corpo = `<h1>${esc(pj.rotulo)}</h1>
@@ -87,12 +107,12 @@ export function paginaVotacoes(d, ctx = {}) {
 <h2 class="votacao-titulo">${slugs.get(pj) ? `<a href="votacao/${esc(slugs.get(pj))}.html">${esc(x ? x.resumo : pj.ementa)}</a>` : esc(x ? x.resumo : pj.ementa)}</h2>
 <p class="partido">${esc(pj.rotulo)}${x ? ` · ${esc(TEMAS[x.tema] || 'Outros')}` : ''}</p>
 <p class="resultado"><span class="data">${dataBR(e.data)}</span> ${esc(e.resultado)}${v.unanimidade ? ' <span class="etiqueta etiqueta-unanime">unanimidade</span>' : ''}</p>
-<p>${esc(contagem(v)) || ''}${FRASE_SITUACAO[v.situacao] ? ` <span class="nota">${v.situacao === 'comissao' ? 'Votação na comissão.' : 'Sem registro de presença nesta sessão.'}</span>` : ''}</p>
+<p>${esc(contagem(v, rotulosVoto(pj))) || ''}${NOTA_CARTAO[v.situacao] ? ` <span class="nota">${NOTA_CARTAO[v.situacao]}</span>` : ''}</p>
 </article>`;
   }).join('\n');
   const chips = [['todos', 'Todas'], ...Object.entries(GRUPOS_VOTACAO)].map(([k, nome]) => `<button type="button" class="chip" data-filtro-tipo="${k}" aria-pressed="${k === 'todos'}">${esc(nome)}</button>`).join('');
   const corpo = `<h1>Votações</h1>
-<p>${numero(projetos.length)} projetos e ${numero(totalEventos)} votações registradas no documento oficial da Câmara, cada uma explicada em português simples. Abra uma votação para ver quem votou a favor, contra ou faltou.</p>
+<p>${numero(projetos.length)} projetos e ${numero(totalEventos)} votações registradas no documento oficial da Câmara, com explicação em português simples. Abra uma votação para ver quem votou a favor, contra ou faltou.</p>
 ${aviso('A Câmara publica só quem votou contra e quem faltou. "A favor" é deduzido apenas em votação de plenário com presença registrada no dia: são os presentes que não votaram contra nem faltaram à votação. <a href="fontes.html#votacoes">Veja a regra</a>.')}
 <div class="filtros-votacoes" hidden><div class="chips" role="group" aria-label="Tipo de votação">${chips}</div>
 <label for="filtro-votacoes" class="sr-only">Buscar votação</label><input id="filtro-votacoes" type="search" placeholder="Buscar por assunto ou número"><p id="contagem-votacoes" aria-live="polite"></p></div>

@@ -55,11 +55,12 @@ export function slugsDosProjetos(projetos) {
   return saida;
 }
 
+// Dia com duas sessões: se o mesmo vereador tem marcas diferentes, ele fica fora (não dá para saber em qual sessão foi a votação).
 export function marcasDoDia(presenca, data) {
   const m = new Map();
   for (const [id, p] of Object.entries(presenca || {})) {
-    const s = (p.sessoes || []).find((x) => x.data === data && x.marca);
-    if (s) m.set(id, s.marca);
+    const marcas = new Set((p.sessoes || []).filter((x) => x.data === data && x.marca).map((x) => x.marca));
+    if (marcas.size === 1) m.set(id, [...marcas][0]);
   }
   return m;
 }
@@ -70,19 +71,27 @@ export function presidenteEm(mesa, data) {
   return p ? p.id : null;
 }
 
-// Matéria de dois terços (opcoes.exigeDoisTercos): o presidente vota como os demais, sem dedução.
+// Matéria de dois terços (opcoes.exigeDoisTercos) ou voto de desempate: o presidente vota como os demais.
+// Retirada não é votação; rejeição com "contra" vazio no PDF: se unânime, contra = presentes; se não, não dá para deduzir.
 export function votosDoEvento(e, presenca, mesa, opcoes = {}) {
-  const contra = e.contra || [];
+  const res = e.resultado || '';
+  const contraPdf = e.contra || [];
   const ausentes = e.ausentes || [];
-  const unanimidade = /unanim/i.test(e.resultado || '') && !contra.length;
-  const base = { aFavor: [], contra, ausentes, faltaramSessao: [], presidiu: null, unanimidade };
-  if (/comiss/i.test(e.resultado || '')) return { situacao: 'comissao', ...base };
+  const unanimidade = /unanim/i.test(res) && !contraPdf.length;
+  const base = { aFavor: [], contra: contraPdf, ausentes, faltaramSessao: [], presidiu: null, unanimidade };
+  if (/retirad/i.test(res) && !/aprovad|rejeit/i.test(res)) return { situacao: 'sem-votacao', ...base };
+  if (/comiss/i.test(res)) return { situacao: 'comissao', ...base };
+  const rejeicaoSemLista = /rejeit/i.test(res) && !contraPdf.length;
+  if (rejeicaoSemLista && !unanimidade) return { situacao: 'sem-detalhe', ...base };
   const marcas = marcasDoDia(presenca, e.data);
   if (!marcas.size) return { situacao: 'sem-presenca', ...base };
+  const presidente = opcoes.exigeDoisTercos || /desempate/i.test(res) ? null : presidenteEm(mesa, e.data);
+  const ausente = new Set(ausentes);
+  const presentes = [...marcas].filter(([id, m]) => m === 'P' && !ausente.has(id)).map(([id]) => id);
+  const contra = rejeicaoSemLista ? presentes.filter((id) => id !== presidente) : contraPdf;
   const fora = new Set([...contra, ...ausentes]);
-  const presidente = opcoes.exigeDoisTercos ? null : presidenteEm(mesa, e.data);
   const presidiu = presidente && marcas.get(presidente) === 'P' && !fora.has(presidente) ? presidente : null;
-  const aFavor = [...marcas].filter(([id, m]) => m === 'P' && !fora.has(id) && id !== presidiu).map(([id]) => id);
+  const aFavor = rejeicaoSemLista ? [] : presentes.filter((id) => !fora.has(id) && id !== presidiu);
   const faltaramSessao = [...marcas].filter(([id, m]) => m !== 'P' && !fora.has(id)).map(([id]) => id);
-  return { situacao: 'completa', ...base, aFavor, faltaramSessao, presidiu };
+  return { situacao: 'completa', ...base, contra, aFavor, faltaramSessao, presidiu };
 }

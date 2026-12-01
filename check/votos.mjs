@@ -89,6 +89,37 @@ const doisTercos = votosDoEvento(ev, presenca, mesa, { exigeDoisTercos: true });
 assert.deepEqual(doisTercos.aFavor, ['ana', 'davi']);
 assert.equal(doisTercos.presidiu, null);
 
+// Rejeição unânime sem lista de contra: contra = presentes − ausentes − presidente; ninguém a favor
+const ru = votosDoEvento({ data: '2026-05-05', resultado: 'Veto rejeitado por unanimidade de votos', contra: [], ausentes: ['bia'] }, presenca, mesa);
+assert.equal(ru.situacao, 'completa');
+assert.deepEqual(ru.contra, ['ana']);
+assert.deepEqual(ru.aFavor, []);
+assert.equal(ru.unanimidade, true);
+assert.equal(ru.presidiu, 'davi');
+assert.deepEqual(votosDoEvento({ data: '2026-05-05', resultado: 'Art. 1º Rejeitado por unanimidade de votos', contra: [], ausentes: [] }, presenca, mesa, { exigeDoisTercos: true }).contra, ['ana', 'bia', 'davi']);
+// Rejeição sem unanimidade e sem lista de contra: não dá para deduzir
+const sd = votosDoEvento({ data: '2026-05-05', resultado: 'Projeto rejeitado por maioria de votos', contra: [], ausentes: [] }, presenca, mesa);
+assert.equal(sd.situacao, 'sem-detalhe');
+assert.deepEqual(sd.aFavor, []);
+assert.deepEqual(sd.contra, []);
+// Retirada não é votação; ofício de retirada aprovado é
+const rt = votosDoEvento({ data: '2026-05-05', resultado: 'Projeto retirado a pedido do autor por meio do ofício nº 240/2025.', contra: [], ausentes: [] }, presenca, mesa);
+assert.equal(rt.situacao, 'sem-votacao');
+assert.deepEqual(rt.aFavor, []);
+assert.equal(votosDoEvento({ data: '2026-05-05', resultado: 'Ofício de retirada votado e aprovado por unanimidade de votos.', contra: [], ausentes: [] }, presenca, mesa).situacao, 'completa');
+// Desempate: o presidente votou e entra no a favor
+const de = votosDoEvento({ data: '2026-05-05', resultado: 'Veto aprovado por maioria de votos Com voto de desempate a favor do veto do presidente', contra: ['bia'], ausentes: [] }, presenca, mesa);
+assert.equal(de.presidiu, null);
+assert.deepEqual(de.aFavor, ['ana', 'davi']);
+// Dia com duas sessões: marcas diferentes deixam o vereador fora da dedução (sem promover para P)
+const duas = { ...presenca, eva: { sessoes: [{ data: '2026-05-05', marca: 'AJ' }, { data: '2026-05-05', marca: 'P' }] }, fabi: { sessoes: [{ data: '2026-05-05', marca: 'P' }, { data: '2026-05-05', marca: 'P' }] } };
+assert.equal(marcasDoDia(duas, '2026-05-05').has('eva'), false);
+assert.equal(marcasDoDia(duas, '2026-05-05').get('fabi'), 'P');
+const vd = votosDoEvento(ev, duas, mesa);
+assert.deepEqual(vd.aFavor, ['ana', 'fabi']);
+assert.deepEqual(vd.faltaramSessao, ['caio']);
+assert.deepEqual(votosDoEvento({ ...ev, contra: ['eva'] }, duas, mesa).contra, ['eva']);
+
 // Explicações curadas: validação e busca pela chave do projeto
 const { TEMAS, validarExplicacoes, explicacaoDe, semExplicacao } = await import('../src/regras/explicacoes.js');
 const arq = { projetos: { 'mocao nº 11/2026': { resumo: 'A Câmara parabeniza o atleta Leandro Dias pelo desempenho no kickboxing.', tema: 'homenagem', conferidoEm: '2026-12-01' } } };
@@ -129,5 +160,42 @@ const pag = paginaVotacao(dPag.votacoes[1], dPag, ctxPag);
 assert.ok(pag.includes('Explicação em preparação'), 'sem explicação: texto oficial');
 assert.ok(pag.includes('Não houve registro de presença publicado para esta sessão'));
 assert.ok(pag.includes('Veto: o que é'));
+
+// Veto: rótulos "a favor do veto (manter)" e "contra o veto (derrubar)"; situações novas na página e no cartão
+const dVeto = {
+  meta: { atualizadoEm: '2026-12-01T06:00:00Z' },
+  vereadores: [{ id: 'ana', nome: 'Ana' }, { id: 'bia', nome: 'Bia' }],
+  presenca: dPag.presenca,
+  votacoes: [
+    { rotulo: 'Veto Total ao Autógrafo nº 27/2026', ementa: 'Veto ao PL 13', autor: 'Prefeito', url: '', eventos: [{ data: '2026-05-05', turno: '', resultado: 'Veto mantido por maioria', contra: ['bia'], ausentes: [], url: 'https://pdf' }] },
+    { rotulo: 'Projeto de Lei nº 45/2025', ementa: 'Cria algo', autor: 'Ana', url: '', eventos: [{ data: '2026-05-05', turno: '', resultado: 'Projeto retirado a pedido do autor', contra: [], ausentes: [], url: 'https://pdf' }] },
+    { rotulo: 'Veto Total ao Autógrafo n º 05/2026', ementa: 'Veto ao PL 102', autor: 'Prefeito', url: '', eventos: [{ data: '2026-05-05', turno: '', resultado: 'Veto rejeitado por maioria de votos', contra: [], ausentes: [], url: 'https://pdf' }] },
+  ],
+};
+const mesmo = 'O prefeito vetou o projeto inteiro que cria uma regra para a cidade. A Câmara decide se mantém ou derruba o veto.';
+const arqVeto = { projetos: { 'veto total ao autografo nº 27/2026': { resumo: mesmo, tema: 'outros', conferidoEm: '2026-12-01' }, 'veto total ao autografo n º 05/2026': { resumo: mesmo, tema: 'outros', conferidoEm: '2026-12-01' } } };
+const ctxVeto = { explicacoes: arqVeto, mesa: null, slugs: slugsDosProjetos(dVeto.votacoes) };
+const pagVeto = paginaVotacao(dVeto.votacoes[0], dVeto, ctxVeto);
+assert.ok(pagVeto.includes('A favor do veto (manter)') && pagVeto.includes('Contra o veto (derrubar)'));
+assert.ok(!pagVeto.includes('>A favor<') && !pagVeto.includes('>Contra<'));
+const listaVeto = paginaVotacoes(dVeto, ctxVeto);
+assert.ok(listaVeto.includes('1 pelo veto · 1 contra o veto'), 'contagem do veto');
+assert.ok(listaVeto.includes('Retirado, sem votação.') && listaVeto.includes('Sem lista de votos contra.'));
+assert.ok(paginaVotacao(dVeto.votacoes[1], dVeto, ctxVeto).includes('Projeto retirado: não houve votação, então ninguém votou a favor ou contra.'));
+assert.ok(paginaVotacao(dVeto.votacoes[2], dVeto, ctxVeto).includes('O documento oficial não lista quem votou contra nesta votação'));
+// Títulos: mesmo resumo e números diferentes dão títulos diferentes, sem ":" e com até 53 caracteres antes do nome do site
+const titulo = (pj) => paginaVotacao(pj, dVeto, ctxVeto).match(/<title>([^<]*)<\/title>/)[1].replace(/ \| Radar Saltense$/, '');
+const t27 = titulo(dVeto.votacoes[0]);
+const t05 = titulo(dVeto.votacoes[2]);
+assert.notEqual(t27, t05);
+assert.ok(t27.endsWith(' – nº 27/2026') && t05.endsWith(' – nº 05/2026'), `${t27} / ${t05}`);
+assert.ok(t27.length <= 53 && !t27.includes(':'), t27);
+const { numeroDoRotulo } = await import('../src/site/votacoes.js');
+assert.equal(numeroDoRotulo('Veto Parcial ao Autógrafo n° 71/2025 do Projeto de Lei nº 95/2025'), '71/2025');
+assert.equal(numeroDoRotulo('Moção nº 04 de 2026'), '04/2026');
+assert.equal(numeroDoRotulo('Moções de Aplauso'), '');
+// Nota do presidente cita as quatro situações em que ele vota
+const pagPres = paginaVotacao(dPag.votacoes[0], { ...dPag, vereadores: [...dPag.vereadores, { id: 'davi', nome: 'Davi' }], presenca: { ...dPag.presenca, davi: { sessoes: [{ data: '2026-05-05', marca: 'P' }] } } }, { ...ctxPag, mesa });
+assert.ok(pagPres.includes('na eleição da Mesa e em votação secreta'));
 
 console.log('ok: votos');
