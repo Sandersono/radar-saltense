@@ -91,6 +91,11 @@ const arq = { projetos: { 'mocao nº 11/2026': { resumo: 'A Câmara parabeniza o
 assert.deepEqual(validarExplicacoes(arq), []);
 assert.equal(explicacaoDe(arq, 'Moção nº 11/2026').tema, 'homenagem');
 assert.equal(explicacaoDe(arq, 'Moção nº 12/2026'), null);
+// Rótulo repetido: a chave com o começo da ementa vence a chave só pelo rótulo
+const { chaveComEmenta } = await import('../src/regras/explicacoes.js');
+const rep = { projetos: { 'emenda nº 1/2026': { resumo: 'Geral.', tema: 'outros', conferidoEm: '2026-12-01' }, [chaveComEmenta('Emenda nº 1/2026', 'Altera o PL 9')]: { resumo: 'Específica.', tema: 'outros', conferidoEm: '2026-12-01' } } };
+assert.equal(explicacaoDe(rep, 'Emenda nº 1/2026', 'Altera o PL 9').resumo, 'Específica.');
+assert.equal(explicacaoDe(rep, 'Emenda nº 1/2026', 'Outra ementa').resumo, 'Geral.');
 assert.deepEqual(semExplicacao(arq, [{ rotulo: 'Moção nº 11/2026' }, { rotulo: 'Moção nº 12/2026' }]), ['Moção nº 12/2026']);
 assert.ok(TEMAS.saude);
 const ruim = { projetos: { a: { resumo: 'Projeto importante.', tema: 'xyz', conferidoEm: 'ontem' }, b: { resumo: '', tema: 'saude', conferidoEm: '2026-12-01' } } };

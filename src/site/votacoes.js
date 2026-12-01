@@ -39,7 +39,7 @@ ${FRASE_SITUACAO[v.situacao] ? `<p class="nota">${esc(FRASE_SITUACAO[v.situacao]
 
 export function paginaVotacao(pj, d, ctx = {}) {
   const tipo = TIPOS[tipoProjeto(pj.rotulo)];
-  const x = explicacaoDe(ctx.explicacoes, pj.rotulo);
+  const x = explicacaoDe(ctx.explicacoes, pj.rotulo, pj.ementa);
   const caminho = `votacao/${ctx.slugs.get(pj.rotulo)}.html`;
   const titulo = x ? x.resumo.replace(/\.$/, '') : pj.rotulo;
   const corpo = `<h1>${esc(pj.rotulo)}</h1>
@@ -65,7 +65,7 @@ export function paginaVotacoes(d, ctx = {}) {
   const totalEventos = d.votacoes.reduce((s, p) => s + p.eventos.length, 0);
   const cartoes = ordenados.map((pj) => {
     const grupo = TIPOS[tipoProjeto(pj.rotulo)].grupo;
-    const x = explicacaoDe(ctx.explicacoes, pj.rotulo);
+    const x = explicacaoDe(ctx.explicacoes, pj.rotulo, pj.ementa);
     const e = ultimo(pj);
     const v = votosDoEvento(e, d.presenca, ctx.mesa, opcoesDe(pj));
     const texto = normalizar(`${pj.rotulo} ${pj.ementa} ${x ? x.resumo : ''}`);
