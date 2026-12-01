@@ -3,7 +3,9 @@ import sharp from 'sharp';
 import { geometriaRecorte, fotoSite } from './site/util.js';
 import { paginaInicial } from './site/inicio.js';
 import { paginaVereador } from './site/vereador.js';
-import { paginaVotacoes } from './site/votacoes.js';
+import { paginaVotacoes, paginaVotacao } from './site/votacoes.js';
+import { slugsDosProjetos } from './regras/votos.js';
+import { validarExplicacoes, semExplicacao } from './regras/explicacoes.js';
 import { paginaImpostometro } from './site/impostometro.js';
 import { paginaGastos } from './site/gastos.js';
 import { paginaOrigem } from './site/origem.js';
@@ -66,7 +68,7 @@ export async function gerarSite(d, destino, semanasSalvas = null, { lastmod: arq
     try { semanas = atualizarSemanas({}, d, hojeSP(d.meta.atualizadoEm), d.meta.novidadesRecentes); }
     catch (e) { console.warn(`Arquivo semanal não montado: ${e.message}`); semanas = {}; }
   }
-  for (const pasta of ['vereador', 'semana', 'bairro', 'dados', 'fontes', 'fotos', 'marca/og', 'entenda']) await mkdir(`${destino}/${pasta}`, { recursive: true });
+  for (const pasta of ['vereador', 'semana', 'bairro', 'dados', 'fontes', 'fotos', 'marca/og', 'entenda', 'votacao']) await mkdir(`${destino}/${pasta}`, { recursive: true });
 
   // Entenda e perguntas frequentes (data/referencia/entenda.json): sem o arquivo, as páginas ficam de fora.
   let entenda = null;
@@ -156,9 +158,24 @@ export async function gerarSite(d, destino, semanasSalvas = null, { lastmod: arq
     if (ok) cartoes.add(v.id);
   }
 
+  // Votações explicadas (spec 2026-12-01): arquivos curados; sem eles, as páginas saem com o texto oficial.
+  let explicacoes = null;
+  try {
+    explicacoes = JSON.parse(await readFile('data/referencia/votacoes-explicadas.json', 'utf8'));
+    for (const e of validarExplicacoes(explicacoes)) avisar(`Votações explicadas: ${e}`);
+  } catch (e) { avisar(`Votações explicadas: arquivo não lido (${e.message}); páginas saem só com o texto oficial.`); }
+  let mesa = null;
+  try { mesa = JSON.parse(await readFile('data/referencia/camara-mesa.json', 'utf8')); }
+  catch (e) { avisar(`Mesa da Câmara: arquivo não lido (${e.message}); o presidente conta como os demais vereadores.`); }
+  const slugsVotacao = slugsDosProjetos(d.votacoes);
+  const ctxVotacoes = { explicacoes, mesa, slugs: slugsVotacao };
+  const faltamExplicar = semExplicacao(explicacoes, d.votacoes);
+  if (faltamExplicar.length) avisar(`Votações sem explicação (${faltamExplicar.length}): ${faltamExplicar.slice(0, 15).join('; ')}${faltamExplicar.length > 15 ? '…' : ''}. Escrever em data/referencia/votacoes-explicadas.json (OPERACAO.md).`);
+
   await pagina('index.html', paginaInicial(d));
-  for (const v of d.vereadores) await pagina(`vereador/${v.id}.html`, paginaVereador(v, d, { bairros, cartao: cartoes.has(v.id) }));
-  await pagina('votacoes.html', paginaVotacoes(d));
+  for (const v of d.vereadores) await pagina(`vereador/${v.id}.html`, paginaVereador(v, d, { bairros, cartao: cartoes.has(v.id), slugsVotacao }));
+  await pagina('votacoes.html', paginaVotacoes(d, ctxVotacoes));
+  for (const pj of d.votacoes.filter((p) => p.eventos && p.eventos.length)) await tentar(`Votação ${pj.rotulo}`, () => pagina(`votacao/${slugsVotacao.get(pj.rotulo)}.html`, paginaVotacao(pj, d, ctxVotacoes)));
   await pagina('camara.html', paginaCamara(d));
   await pagina('prefeitura.html', paginaPrefeitura(d));
   await pagina('obras.html', paginaObras(d));
