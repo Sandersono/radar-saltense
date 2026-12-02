@@ -485,8 +485,8 @@
   "criado": "2026-11-17T21:43:00-03:00"
  },
  "fontes.html": {
-  "hash": "b141ed927dcc450b",
-  "quando": "2026-12-01T07:34:46-03:00",
+  "hash": "1b5b2bcc500acc5f",
+  "quando": "2026-12-01T22:40:48-03:00",
   "criado": "2026-11-17T21:43:00-03:00"
  },
  "gastos.html": {
@@ -1025,63 +1025,1583 @@
   "criado": "2026-11-17T21:43:00-03:00"
  },
  "vereador/almir-de-melo-santos.html": {
-  "hash": "28347f9a85993a96",
-  "quando": "2026-12-01T07:44:34-03:00",
+  "hash": "797878650c31ff98",
+  "quando": "2026-12-01T22:40:48-03:00",
   "criado": "2026-11-17T21:43:00-03:00"
  },
  "vereador/antonio-moreira-sobrinho.html": {
-  "hash": "419e8ae626594d18",
-  "quando": "2026-12-01T07:44:34-03:00",
+  "hash": "834fbfe704a50a05",
+  "quando": "2026-12-01T22:40:48-03:00",
   "criado": "2026-11-17T21:43:00-03:00"
  },
  "vereador/arildo-guadagnini.html": {
-  "hash": "e65117f8ee6f3b32",
-  "quando": "2026-12-01T07:44:34-03:00",
+  "hash": "720808407c7409e2",
+  "quando": "2026-12-01T22:40:48-03:00",
   "criado": "2026-11-17T21:43:00-03:00"
  },
  "vereador/clayton-aparecido-dos-santos.html": {
-  "hash": "b0a77e353ef6d0d1",
-  "quando": "2026-12-01T07:44:34-03:00",
+  "hash": "fa2453002a067c3f",
+  "quando": "2026-12-01T22:40:48-03:00",
   "criado": "2026-11-17T21:43:00-03:00"
  },
  "vereador/edemilson-pereira-dos-santos.html": {
-  "hash": "c0968d1149a84b24",
-  "quando": "2026-12-01T07:44:34-03:00",
+  "hash": "4a58bb20fdd47a0b",
+  "quando": "2026-12-01T22:40:48-03:00",
   "criado": "2026-11-17T21:43:00-03:00"
  },
  "vereador/edival-pereira-rosa.html": {
-  "hash": "1cfd3c8640e3099f",
-  "quando": "2026-12-01T07:44:34-03:00",
+  "hash": "6f4e27587f46c547",
+  "quando": "2026-12-01T22:40:48-03:00",
   "criado": "2026-11-17T21:43:00-03:00"
  },
  "vereador/graziela-costa-leite.html": {
-  "hash": "b2640665e5c6c8b4",
-  "quando": "2026-12-01T07:44:34-03:00",
+  "hash": "bc3c2f7335844109",
+  "quando": "2026-12-01T22:40:48-03:00",
   "criado": "2026-11-17T21:43:00-03:00"
  },
  "vereador/henrique-balseiros-chamosa-neto.html": {
-  "hash": "4cd1b8b4e07b499e",
-  "quando": "2026-12-01T07:44:34-03:00",
+  "hash": "7e9defb97d9f7953",
+  "quando": "2026-12-01T22:40:48-03:00",
   "criado": "2026-11-17T21:43:00-03:00"
  },
  "vereador/luzia-de-fatima-izidorio-vidal.html": {
-  "hash": "efb5af8df2a7ac51",
-  "quando": "2026-12-01T07:44:34-03:00",
+  "hash": "5846c84e04fc79cd",
+  "quando": "2026-12-01T22:40:48-03:00",
   "criado": "2026-11-17T21:43:00-03:00"
  },
  "vereador/michel-oliveira-rodrigues-da-silva.html": {
-  "hash": "bad9e57c7ad86b6c",
-  "quando": "2026-12-01T07:44:34-03:00",
+  "hash": "b2c7a021fdd1fee6",
+  "quando": "2026-12-01T22:40:48-03:00",
   "criado": "2026-11-17T21:43:00-03:00"
  },
  "vereador/rogerio-dos-santos-filho.html": {
-  "hash": "264ab540bf9816c8",
-  "quando": "2026-12-01T07:44:34-03:00",
+  "hash": "90107cbe2a269f6f",
+  "quando": "2026-12-01T22:40:48-03:00",
   "criado": "2026-11-17T21:43:00-03:00"
  },
+ "votacao/emenda-1-ao-projeto-de-lei-complementar-n-90-2025-redacao-final-do-projeto-de-le.html": {
+  "hash": "54e6474f081af2fc",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/emenda-aditiva-n-01-ao-pl-11-2025-redacao-final-do-pl-11-2025.html": {
+  "hash": "7b18c28b03cccca5",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/emenda-aditiva-n-01-ao-pl-n-63-2025.html": {
+  "hash": "ba7de56fd396843a",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/emenda-aditiva-n-01-ao-projeto-de-lei-n-28-2025.html": {
+  "hash": "bf3a6a204515266b",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/emenda-aditiva-n-03-ao-projeto-de-lei-n-28-2025.html": {
+  "hash": "92412fddb5201ce8",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/emenda-aditiva-n-04-ao-projeto-de-lei-n-28-2025.html": {
+  "hash": "8d59544daf1a890b",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/emenda-aditiva-n-1-ao-pl-112-2025.html": {
+  "hash": "14023dd2da5f0ad7",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/emenda-modificativa-e-aditiva-n-01-ao-pl-02-2025-redacao-final-do-pl-02-2025.html": {
+  "hash": "274e978ae84bedcf",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/emenda-modificativa-e-aditiva-n-01-ao-pl-03-2025-redacao-final-do-pl-03-2025.html": {
+  "hash": "2dcbb466434758ab",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/emenda-modificativa-e-aditiva-n-01.html": {
+  "hash": "44531e4118ae14a8",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/emenda-modificativa-e-aditiva-n-02-ao-pl-n-09-2025-redacao-final-do-pl-09-2025.html": {
+  "hash": "d154beca9b2accaf",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/emenda-modificativa-e-supressiva-n-01-ao-projeto-de-lei-n-16-2025.html": {
+  "hash": "b8bb0af34d6dbec6",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/emenda-modificativa-n-01-2026-2.html": {
+  "hash": "3eb5091c06850be7",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/emenda-modificativa-n-01-2026.html": {
+  "hash": "cc3bc5a1c976561e",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/emenda-modificativa-n-01-ao-pl-103-25.html": {
+  "hash": "6a2cb90cb1bcb828",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/emenda-modificativa-n-01-ao-pl-n-09-2025.html": {
+  "hash": "c66bdf6f82319f25",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/emenda-modificativa-n-01-ao-projeto-de-lei-n-08-2025-redacao-final-do-pl-08-2025.html": {
+  "hash": "132c7e6835628a45",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/emenda-modificativa-n-01-ao-projeto-de-lei-n-20-2025.html": {
+  "hash": "3dbb62035d3bb30d",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/emenda-modificativa-n-01-ao-projeto-de-lei-n-91-2025.html": {
+  "hash": "257854f064d86615",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/emenda-modificativa-n-01-ao-projeto-de-lei-n-projeto-de-lei-n-84-2025.html": {
+  "hash": "fd7cfe4468702323",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/emenda-modificativa-n-01-ao-projeto-de-lei-n.html": {
+  "hash": "6524400391ed127d",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/emenda-n-01-ao-pl-101-2025.html": {
+  "hash": "cc47b3b8f3e8dc32",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/emenda-n-01-ao-pl-93-2025.html": {
+  "hash": "295d63378694f434",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/emenda-n-01-ao-pl-95-2025.html": {
+  "hash": "932403fc4a6fb9c6",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/emenda-n-01-ao-pl-n-89-2025.html": {
+  "hash": "0b518e7fa74d6146",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/emenda-n-01-ao-projeto-de-lei-n-01-2025.html": {
+  "hash": "68b64beaa5d9abb6",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/emenda-n-01-ao-projeto-de-lei-n-48-2025.html": {
+  "hash": "41e5908feacbf1eb",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/emenda-n-01-ao-projeto-de-lei-n-49-2025.html": {
+  "hash": "ea8aa02f38f1570a",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/emenda-n-01-ao-projeto-de-lei-n-56-2025.html": {
+  "hash": "b55b19ee04c54153",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/emenda-n-01-ao-projeto-de-lei-n-88-2025.html": {
+  "hash": "212a69e0dc78d448",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/emenda-n-02-ao-pl-95-2025.html": {
+  "hash": "4dc07ce1d4372d55",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/emenda-n-03-ao-pl-95-2025.html": {
+  "hash": "633c3dba48555452",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/emenda-n-2-ao-pl-112-2025.html": {
+  "hash": "e082788cd61ed476",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/emenda-n-20-ao-pl-95-2025.html": {
+  "hash": "604440dee021e064",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/emenda-substitutiva-ao-projeto-de-lei-n-100-2025.html": {
+  "hash": "b07821be2e57bb6b",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/emenda-supressiva-n-01-ao-pl-76-2025.html": {
+  "hash": "ea36b5fbaae98aa7",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/emenda-supressiva-n-01-ao-projeto-de-lei-n-22-2025.html": {
+  "hash": "2f0a0eb5b779cbe5",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/emenda-supressiva-n-01-projeto-de-lei-n-16-2025.html": {
+  "hash": "9e8b957acc3d3204",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/emenda-supressiva-n-02-ao-projeto-de-lei-n-28-2025.html": {
+  "hash": "b40b81be08549560",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/emendas-de-n-02-a-25-ao-pl-63-2025-emendas-8-11-19-24-e-25-foram-retiradas-por-m.html": {
+  "hash": "4492683fd289342d",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/emendas-de-numeros-04-a-17-ao-pl-95-2025.html": {
+  "hash": "9f54532a1ecbdd78",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/emendas-n-18-e-19-ao-pl-95-2025.html": {
+  "hash": "4a62865c142f5c11",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/mocao-de-apoio-n-13-2025.html": {
+  "hash": "d03034db1405cc3b",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/mocao-de-apoio-n-15-2025.html": {
+  "hash": "59a7861759185df4",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/mocao-de-congratulacao-n-05-2025.html": {
+  "hash": "401808a59a7f46a8",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/mocao-de-congratulacao-n-06-2025.html": {
+  "hash": "f14d6c4bcc78e8ea",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/mocao-de-congratulacao-n-09-2025.html": {
+  "hash": "1a0bcda8fd576d6e",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/mocao-de-congratulacao-n-10-2025.html": {
+  "hash": "51637c8132328a84",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/mocao-de-congratulacao-n-12-2025.html": {
+  "hash": "eb18e33692d87e82",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/mocao-de-congratulacao-n-14-2025.html": {
+  "hash": "2ce2971f3995182b",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/mocao-de-congratulacao-n-16-2025.html": {
+  "hash": "04b0b4d211b3533e",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/mocao-de-congratulacao-n-17-2025.html": {
+  "hash": "18e7fd62a29e00cd",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/mocao-de-congratulacao-n-18-2025.html": {
+  "hash": "6ac2c741ed232551",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/mocao-de-congratulacoes-n-02-2025.html": {
+  "hash": "5f6ca43079519cee",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/mocao-de-congratulacoes-n-04-2025.html": {
+  "hash": "c0f230705ba72692",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/mocao-de-pesar-n-07-2025.html": {
+  "hash": "6702f64ac84ef234",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/mocao-de-pesar-n-08-2025.html": {
+  "hash": "f1fea4e3cb34611a",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/mocao-de-repudio-n-01-2025.html": {
+  "hash": "3f4ef7c07c0080d9",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/mocao-de-repudio-n-03-2025.html": {
+  "hash": "d3a39422f4019aa3",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/mocao-de-repudio-n-11-2025.html": {
+  "hash": "05b64a323a4d3c73",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/mocao-n-03-de-2026.html": {
+  "hash": "9a7ffb817f9c4679",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/mocao-n-04-de-2026.html": {
+  "hash": "10fc97b020d2fe72",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/mocao-n-05-2026.html": {
+  "hash": "bed1adfc3dc3df07",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/mocao-n-06-2026.html": {
+  "hash": "b2ed11cce6d55f46",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/mocao-n-07-2026.html": {
+  "hash": "dd21040ebe92fd50",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/mocao-n-08-2026.html": {
+  "hash": "4159d65aa3d7ff80",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/mocao-n-09-2026.html": {
+  "hash": "93913cb2bfe01f1f",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/mocao-n-10-2026.html": {
+  "hash": "60452464db3cc7fc",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/mocao-n-11-2026.html": {
+  "hash": "f40f06f8b90c19fa",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/mocao-n-12-2026.html": {
+  "hash": "89c826080e84811c",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/mocao-n-13-2026.html": {
+  "hash": "31f68f6bbc05b871",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/mocao-n-14-2026.html": {
+  "hash": "56f75a33f191a0b0",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-decreto-legislativo-n-01-2025.html": {
+  "hash": "5f5e5da1b8cdd26c",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-decreto-legislativo-n-01-2026.html": {
+  "hash": "d148e4b586da03ac",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-decreto-legislativo-n-02-2025.html": {
+  "hash": "0e2f88dc26ca55d1",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-decreto-legislativo-n-02-2026.html": {
+  "hash": "6c8367ccba9ecb42",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-decreto-legislativo-n-03-2025.html": {
+  "hash": "467c3b4e0d207f70",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-decreto-legislativo-n-03-2026.html": {
+  "hash": "f013525955f7c334",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-decreto-legislativo-n-04-2025.html": {
+  "hash": "8de1b100e15acfe3",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-decreto-legislativo-n-04-2026.html": {
+  "hash": "f504114aadd52935",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-decreto-legislativo-n-05-2025.html": {
+  "hash": "a7b62e1017fea785",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-decreto-legislativo-n-05-2026.html": {
+  "hash": "ee66f0b8ea1c71e9",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-decreto-legislativo-n-06-2025.html": {
+  "hash": "235e97424545e34e",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-decreto-legislativo-n-06-2026.html": {
+  "hash": "d9cb89509983c8c3",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-decreto-legislativo-n-07-2025.html": {
+  "hash": "34ca8dcd53c14c61",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-decreto-legislativo-n-07-2026.html": {
+  "hash": "3a20b3c6a23ae8b6",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-decreto-legislativo-n-08-2025.html": {
+  "hash": "884150dd8fd844f5",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-decreto-legislativo-n-08-2026.html": {
+  "hash": "1d39ed0440007f5a",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-decreto-legislativo-n-09-2025.html": {
+  "hash": "a0ffbe52f5b2bd8c",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-decreto-legislativo-n-09-2026.html": {
+  "hash": "153308339dd345d8",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-decreto-legislativo-n-10-2025.html": {
+  "hash": "361c58ef7313e5b9",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-decreto-legislativo-n-11-2025.html": {
+  "hash": "dcfa987e1c3d3ac5",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-decreto-legislativo-n-12-2025.html": {
+  "hash": "bfcfb2ac7de4fa7c",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-decreto-legislativo-n-13-2025.html": {
+  "hash": "c64eb5afa1f9e37c",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-decreto-legislativo-n-14-2025.html": {
+  "hash": "af20e25ec18fcc6a",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-decreto-legislativo-n-15-2025.html": {
+  "hash": "25972a70a4220cbd",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-decreto-legislativo-n-16-2025.html": {
+  "hash": "69dbe097b8b83ec3",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-decreto-legislativo-n-17-2025.html": {
+  "hash": "85cd37e426e6efa4",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-decreto-legislativo-n-18-2025.html": {
+  "hash": "af322db73cc0a119",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-emenda-a-lei-organica-n-01-2025.html": {
+  "hash": "3bb3ea4625664afd",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-emenda-a-lei-organica-n-01-2026.html": {
+  "hash": "8894c3b4bf646f26",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-05-2025.html": {
+  "hash": "bd365ac773b03470",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-06-2025.html": {
+  "hash": "773b4c1477ea5f53",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-07-2025.html": {
+  "hash": "b8d2fcd643fd6e08",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-08-2025.html": {
+  "hash": "e67042a73690c577",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-09-2025.html": {
+  "hash": "09154a723fbed93f",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-10-2025.html": {
+  "hash": "5fecf3c2c1246aae",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-11-2025-subemenda-n-01-ao-projeto-de-lei-n-11-2025.html": {
+  "hash": "9c5a86106c7933a9",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-complementar-n-15-2025.html": {
+  "hash": "550ff8d7d67231ef",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-complementar-n-50-2025.html": {
+  "hash": "c68ee8eaaeebe6b1",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-complementar-n-86-2025.html": {
+  "hash": "a925450991d6ef67",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-complementar-n-90-2025.html": {
+  "hash": "ae6f06f4b376a6b0",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-01-2025.html": {
+  "hash": "9f33d075b744b69d",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-01-2026.html": {
+  "hash": "348d53d021302011",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-02-2025.html": {
+  "hash": "3ec3bbcad4832692",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-02-2026.html": {
+  "hash": "7a1f465251b3c3d9",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-03-2025.html": {
+  "hash": "f8bd72e75e3d0ae2",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-03-2026.html": {
+  "hash": "705832b56f206a52",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-04-2025.html": {
+  "hash": "270f533004d8ae72",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-06-2026.html": {
+  "hash": "5d6adfba3b149da5",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-07-2026.html": {
+  "hash": "8263eb81f225f6d5",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-08-2026.html": {
+  "hash": "ea138306fde5d24c",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-09-2026.html": {
+  "hash": "ab9bd78bd771402d",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-10-2026.html": {
+  "hash": "a691650547660a56",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-100-2025.html": {
+  "hash": "b4aac3bef49d0009",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-101-2025.html": {
+  "hash": "4220f3bc7e8d96f7",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-102-2025.html": {
+  "hash": "11467167e06033c5",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-103-2025.html": {
+  "hash": "f10f6bc45a055010",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-104-2025.html": {
+  "hash": "611443edb1ea19d7",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-105-2025.html": {
+  "hash": "3d126d6f4249045b",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-106-2025.html": {
+  "hash": "b9036d22f57a8412",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-107-2025.html": {
+  "hash": "1330ce138beb9957",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-108-2025.html": {
+  "hash": "0d5aaa4d8491ec39",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-109-2025.html": {
+  "hash": "b7ed89158d5591f5",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-11-2026.html": {
+  "hash": "0fe24fe39a1dbc09",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-110-2026.html": {
+  "hash": "f08ba8f547046b04",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-111-2025.html": {
+  "hash": "a5ed400c4107b9dc",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-112-2025.html": {
+  "hash": "e62de72117869280",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-113-2025.html": {
+  "hash": "fd9c894366167cf3",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-114-2025.html": {
+  "hash": "1621fe9e63cc79d6",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-115-2025.html": {
+  "hash": "e8b921319613bbe2",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-12-2025.html": {
+  "hash": "a5f0e7d7754b30da",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-12-2026.html": {
+  "hash": "d7b87c47e02dd9ed",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-13-2025.html": {
+  "hash": "fd646f8390e00817",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-13-2026.html": {
+  "hash": "f85fbc95232030fc",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-14-2025.html": {
+  "hash": "0097f79e76b5abfa",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-14-2026.html": {
+  "hash": "fb1d59238b2e8cd4",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-15-2026.html": {
+  "hash": "16c71b346336d35a",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-16-2026.html": {
+  "hash": "12a7c264ede0b3bc",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-17-2025.html": {
+  "hash": "11cc1d486b62e6ce",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-17-2026.html": {
+  "hash": "236232e9d3ecf55f",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-18-2025.html": {
+  "hash": "ec5a7f7771d68c7c",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-18-2026.html": {
+  "hash": "5ad804327018a03b",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-19-2025.html": {
+  "hash": "036042dec2d5edd4",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-19-2026.html": {
+  "hash": "5aabd99a2c8555e2",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-20-2025.html": {
+  "hash": "29dcf35c911f16e8",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-20-2026.html": {
+  "hash": "92b2cc1de35734d3",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-21-2025.html": {
+  "hash": "f357965bd526df7d",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-21-2026.html": {
+  "hash": "7e277873cee04725",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-22-2025.html": {
+  "hash": "98d37f6d025167cc",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-22-2026.html": {
+  "hash": "f23d29cc748fd039",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-23-2025.html": {
+  "hash": "d28907eee4dba1b7",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-23-2026.html": {
+  "hash": "28379136b1ebe1ca",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-24-2025.html": {
+  "hash": "69f4eda0887dcb4b",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-24-2026.html": {
+  "hash": "0293e80d21363768",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-25-2025.html": {
+  "hash": "13357326661e366c",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-25-2026.html": {
+  "hash": "8ca459ec511ca315",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-26-2025.html": {
+  "hash": "7c589ca0b9140964",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-26-2026.html": {
+  "hash": "dcee4c982e29d458",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-27-2025.html": {
+  "hash": "bb6880e430c1efa8",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-27-2026.html": {
+  "hash": "5d8ebef9885c0d96",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-28-2025.html": {
+  "hash": "f2eb969f44d16300",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-28-2026.html": {
+  "hash": "495f630e74a0a74b",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-29-2025.html": {
+  "hash": "431ed6fcfedb90c9",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-29-2026.html": {
+  "hash": "af33ce143416f7db",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-30-2025.html": {
+  "hash": "9b6c82e042bf3e9b",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-30-2026.html": {
+  "hash": "e6059b2dbf1388f2",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-31-2025.html": {
+  "hash": "a75385354ba1797c",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-31-2026.html": {
+  "hash": "8b70637f25e31b2e",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-32-2025.html": {
+  "hash": "2baeba3596f752bd",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-32-2026.html": {
+  "hash": "d13a8c000e2a88ed",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-33-2025.html": {
+  "hash": "e73ec60fc1d2568a",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-33-2026.html": {
+  "hash": "fed20ef73564b341",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-34-2025.html": {
+  "hash": "9b2060c2d70107e9",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-34-2026.html": {
+  "hash": "5e75b3bc4e693482",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-35-2025.html": {
+  "hash": "397850a75a03e304",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-35-2026.html": {
+  "hash": "51305545a655f5c0",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-36-2025.html": {
+  "hash": "1f8982445fe7d498",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-36-2026.html": {
+  "hash": "e61adf2d95168ec4",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-37-2025.html": {
+  "hash": "4b8252d3eb657d49",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-37-2026.html": {
+  "hash": "95dfac647f52a84d",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-38-2025.html": {
+  "hash": "9e47131bbf9dff20",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-38-2026.html": {
+  "hash": "aa3f824e1e473852",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-39-2025.html": {
+  "hash": "7b9f43cedc900c08",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-39-2026.html": {
+  "hash": "b63ace182658ae70",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-40-2025.html": {
+  "hash": "700e4d8309b4ff4c",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-40-2026.html": {
+  "hash": "dc9f885891c21e43",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-41-2025.html": {
+  "hash": "1dbd5e29721eb8d7",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-41-2026.html": {
+  "hash": "7ae1c3df473a70cc",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-42-2025.html": {
+  "hash": "c287b277a6214c2d",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-42-2026.html": {
+  "hash": "6bbf13f81e55e00f",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-43-2025.html": {
+  "hash": "37300e1237ad4573",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-43-2026.html": {
+  "hash": "58308263fb57761f",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-44-2025.html": {
+  "hash": "6cf3d4775c198fe1",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-44-2026.html": {
+  "hash": "ea4eb76019b1d3b0",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-45-2025.html": {
+  "hash": "a67a6b90d4b94d22",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-45-2026.html": {
+  "hash": "9fbe0bd60c43fafe",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-46-2025.html": {
+  "hash": "d4f6297d13076d1f",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-46-2026.html": {
+  "hash": "aabfc0a7fdc92be6",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-47-2025.html": {
+  "hash": "e87f48d4c9e48b4a",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-47-2026.html": {
+  "hash": "329bfbfae7251838",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-48-2025.html": {
+  "hash": "77510fa2c65f6055",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-48-2026.html": {
+  "hash": "25bc438d4d100a3b",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-49-2025.html": {
+  "hash": "6a8dee3c0524d3c9",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-49-2026.html": {
+  "hash": "babd68fa24244a8d",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-50-2026.html": {
+  "hash": "e01e1564e79b468c",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-51-2025.html": {
+  "hash": "cc66adfc88453372",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-51-2026.html": {
+  "hash": "4a1c43da7efca7f5",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-52-2025.html": {
+  "hash": "e37af8ee213d0e43",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-52-2026.html": {
+  "hash": "c77d48e73e03131f",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-53-2025.html": {
+  "hash": "17f156cb0de34092",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-53-2026.html": {
+  "hash": "0e5f9cd27987dd83",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-54-2025.html": {
+  "hash": "6f07f604088ddf4d",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-55-2025.html": {
+  "hash": "edaa500c25435fc1",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-55-2026.html": {
+  "hash": "a591e9cce6715731",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-56-2025.html": {
+  "hash": "db3d35a78fd7b42e",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-56-2026.html": {
+  "hash": "f13467e0531798ba",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-57-2025.html": {
+  "hash": "8daa8457a6cc0c14",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-58-2025.html": {
+  "hash": "1512d7061d51a0b8",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-59-2025.html": {
+  "hash": "bf53d80113a795eb",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-60-2025.html": {
+  "hash": "8f969d61b8140f7c",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-61-2025.html": {
+  "hash": "c7e8a92b3ff00d68",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-62-2025.html": {
+  "hash": "73501a7e6562bd14",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-63-2025.html": {
+  "hash": "0c2a2928c0a69b0e",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-64-2025.html": {
+  "hash": "e3fe2aa13003a98f",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-65-2025.html": {
+  "hash": "8c171da43cb49785",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-66-2025.html": {
+  "hash": "ec802f37a816126c",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-67-2025.html": {
+  "hash": "44fcbb30fdf35119",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-68-2025.html": {
+  "hash": "3f17b03c5a5e084a",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-69-2025.html": {
+  "hash": "7a25d4dc9df07d96",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-70-2025.html": {
+  "hash": "f1eb0bd06fd77be0",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-71-2025.html": {
+  "hash": "0bd8991ede74d3bd",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-72-2025.html": {
+  "hash": "43d74950cc5227d6",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-73-2025.html": {
+  "hash": "dd47f2bbfaab00ab",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-74-2025.html": {
+  "hash": "66467d0c6cdb6a89",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-75-2025.html": {
+  "hash": "d8487722b81daa8a",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-76-2025.html": {
+  "hash": "3a397912b7e768a4",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-77-2025.html": {
+  "hash": "bbc7b9af69b64c8b",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-78-2025.html": {
+  "hash": "f2bb2a1324206407",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-79-2025.html": {
+  "hash": "af81f2586158492d",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-80-2025.html": {
+  "hash": "c45e516fb445c445",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-81-2025.html": {
+  "hash": "97162601e88ab946",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-82-2025.html": {
+  "hash": "9b3b0b8c9fc5d2d2",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-83-2025.html": {
+  "hash": "dfb7ea3583161519",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-85-2024.html": {
+  "hash": "958bea261e9badbd",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-85-2025.html": {
+  "hash": "9b8b4cf0b7371e4f",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-86-2024.html": {
+  "hash": "c5207056f41e3581",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-87-2024.html": {
+  "hash": "89ccfebe3b817fc3",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-87-2025.html": {
+  "hash": "bce10e7aeed468a6",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-88-2024.html": {
+  "hash": "232b60cd4c7f88f0",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-88-2025.html": {
+  "hash": "8db24d0b3e85c8a3",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-89-2024.html": {
+  "hash": "0f72eddf05a675f5",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-89-2025.html": {
+  "hash": "7b5225b40739e83c",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-91-2025.html": {
+  "hash": "b031745d602107c5",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-92-2025.html": {
+  "hash": "8799897d1007ed50",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-93-2025.html": {
+  "hash": "8b82de7c960b0d96",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-94-2025.html": {
+  "hash": "eb2e03bdfb92d896",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-95-2025.html": {
+  "hash": "43135dd3935cb63a",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-96-2025.html": {
+  "hash": "3b16d67ab269af9f",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-97-2025.html": {
+  "hash": "172a4f0892d0b706",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-98-2025.html": {
+  "hash": "eef318749e373e50",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-lei-n-99-2025.html": {
+  "hash": "b1af9146a4f28da2",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-resolucao-n-01-2025.html": {
+  "hash": "b7552492d4ea5bb7",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-resolucao-n-01-2026.html": {
+  "hash": "1bbba1d9ba15f0b7",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-resolucao-n-02-2025.html": {
+  "hash": "78b8dad55611eea3",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/projeto-de-resolucao-n-03-2025.html": {
+  "hash": "7dec7205ba054e40",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/veto-ai-autografo-n-41-2026.html": {
+  "hash": "b0cecda5725bff26",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/veto-autografo-n-87-2025-projeto-de-lei-n-112-2025-loa.html": {
+  "hash": "b214658c80687d26",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/veto-parcial-ao-autografo-n-03-2025-do-projeto-de-lei-n-01-2025.html": {
+  "hash": "82f2eecc786e0785",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/veto-parcial-ao-autografo-n-10-2025-projeto-de-lei-n-09-2025.html": {
+  "hash": "6810aaf77cfc0bf5",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/veto-parcial-ao-autografo-n-19-2025-do-projeto-de-lei-n-23-2025.html": {
+  "hash": "a1a599042a188613",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/veto-parcial-ao-autografo-n-40-2026-pl-n-35-2026.html": {
+  "hash": "0ed730f57d6fa3e5",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/veto-parcial-ao-autografo-n-44-2026-pl-n-38-2026.html": {
+  "hash": "9c477baa77dce319",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/veto-parcial-ao-autografo-n-60-2025-do-projeto-de-lei-n-63-2025.html": {
+  "hash": "ed5b91f08ee659bd",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/veto-parcial-ao-autografo-n-71-2025-do-projeto-de-lei-n-95-2025.html": {
+  "hash": "b7a9af3b4555333c",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/veto-total-ao-autografo-n-01-2026-projeto-de-lei-n-93-2025.html": {
+  "hash": "34c30668214d4f99",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/veto-total-ao-autografo-n-05-2026-pl-n-102-2025.html": {
+  "hash": "c25b006cde4a0bc2",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/veto-total-ao-autografo-n-08-2025-projeto-de-lei-n-03-2025.html": {
+  "hash": "2c24728588e5abb4",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/veto-total-ao-autografo-n-10-2026-projeto-de-lei-n-109-2025.html": {
+  "hash": "fabbea02e1bfa420",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/veto-total-ao-autografo-n-17-2026-pl-n-03-2026.html": {
+  "hash": "bbfc4c2567e22658",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/veto-total-ao-autografo-n-17-2026-pl-n-98-2025.html": {
+  "hash": "90e1b4337f72584c",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/veto-total-ao-autografo-n-27-2026-pl-n-13-2026.html": {
+  "hash": "69e4e5d474098b55",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/veto-total-ao-autografo-n-34-2026.html": {
+  "hash": "89b9ccaa0b0e15df",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/veto-total-ao-autografo-n-52-2025-projeto-de-lei-n-60-2025.html": {
+  "hash": "5a34e1875903b54a",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/veto-total-ao-autografo-n-53-2025-projeto-de-lei-n-53-2025.html": {
+  "hash": "37936a490282534e",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/veto-total-ao-autografo-n-56-2025-projeto-de-lei-n-66-2025.html": {
+  "hash": "62f6f29d39bf649a",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/veto-total-ao-autografo-n-65-2025-projeto-de-lei-n-68-2025.html": {
+  "hash": "2f51ecc2b5b74391",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/veto-total-ao-autografo-n-69-2025-do-projeto-de-lei-n-72-2025.html": {
+  "hash": "3a42c1c6856295fd",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/veto-total-ao-autografo-n-74-2025-projeto-de-lei-n-85-2025.html": {
+  "hash": "04e265f16999cca7",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/veto-total-ao-autografo-n-77-2025-projeto-de-lei-n-100-2025.html": {
+  "hash": "07a6d6c1917fdd05",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/veto-total-ao-autografo-n-78-2025-projeto-de-lei-n-83-2025.html": {
+  "hash": "1326ba0c44db1754",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/veto-total-ao-autografo-n-79-2025-projeto-de-lei-n-87-2025.html": {
+  "hash": "352e35b8cab07573",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/veto-total-ao-autografo-n-82-2025-projeto-de-lei-n-107-2025.html": {
+  "hash": "83b084670990eea5",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
+ "votacao/veto-total-ao-autografo-n-86-2025-projeto-de-lei-n-91-2025.html": {
+  "hash": "cf49ca4219d8c44f",
+  "quando": "2026-12-01T22:40:48-03:00",
+  "criado": "2026-12-01T22:40:48-03:00"
+ },
  "votacoes.html": {
-  "hash": "6f9c5d8e9df4ad79",
-  "quando": "2026-12-01T07:34:46-03:00",
+  "hash": "050cd158b118d8c2",
+  "quando": "2026-12-01T22:40:48-03:00",
   "criado": "2026-11-17T21:43:00-03:00"
  }
 }
