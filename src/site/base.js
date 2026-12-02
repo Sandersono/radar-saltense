@@ -1,4 +1,4 @@
-import { AUTOR, CAMARA } from '../config.js';
+import { AUTOR, CAMARA, INSTAGRAM_SITE } from '../config.js';
 import { esc } from '../util/texto.js';
 import { iniciais, fotoSite } from './util.js';
 import { scriptCloudflare, barraCookies } from './medicao.js';
@@ -86,8 +86,8 @@ export const organizacaoJsonLd = () => ({
   '@context': 'https://schema.org',
   ...ORGANIZACAO,
   description: DESCRICAO,
-  sameAs: [`https://instagram.com/${AUTOR.instagram}`],
-  founder: { '@type': 'Person', name: AUTOR.nome },
+  sameAs: [`https://www.instagram.com/${INSTAGRAM_SITE}/`],
+  founder: { '@type': 'Person', name: AUTOR.nome, sameAs: `https://instagram.com/${AUTOR.instagram}` },
 });
 
 // Instante em ISO com o fuso de São Paulo (sem horário de verão desde 2019): "2026-11-17T21:43:00-03:00".
@@ -220,7 +220,7 @@ ${trilha ? `${trilhaHtml(trilha, prefixo)}\n` : ''}${miolo}
 ${rodapeNav(prefixo)}
 <p>Atualizado em ${esc(quandoBR(atualizadoEm))}. Tudo sai de fontes oficiais: Câmara Municipal de Salto, Tribunal de Contas do Estado (TCE-SP), Tesouro Nacional, IBGE e Tribunal Superior Eleitoral (TSE). <a href="${prefixo}fontes.html">Veja de onde vêm os números</a>.</p>
 <p>Radar Saltense é um projeto independente de ${esc(AUTOR.nome)}, morador de Salto, sem ligação com a Câmara, a Prefeitura ou partidos.</p>
-<p>Achou um erro? Me chama no Instagram: <a href="https://instagram.com/${AUTOR.instagram}">@${AUTOR.instagram}</a>.</p>
+<p>Siga o Radar no Instagram: <a href="https://www.instagram.com/${INSTAGRAM_SITE}/">@${INSTAGRAM_SITE}</a>. Achou um erro? Manda uma mensagem por lá.</p>
 <p><a href="${prefixo}fontes.html#privacidade">Privacidade e audiência</a><span id="abrir-cookies-caixa" hidden> · <button type="button" id="abrir-cookies" class="botao-link">Cookies</button></span></p>
 </div></footer>
 ${barraCookies(prefixo)}

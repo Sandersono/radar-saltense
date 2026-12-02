@@ -5,6 +5,8 @@ export const ANO_INICIO = 2025;
 export const VEREADORES_ESPERADOS = 11;
 export const ESPERA_MS = 2000;
 export const AUTOR = { nome: 'Sanderson Oliveira', instagram: 'sandersonoliveira1' };
+// Perfil oficial do site no Instagram (rodapé e JSON-LD).
+export const INSTAGRAM_SITE = 'radarsaltense';
 // Só preencher com fonte oficial (lei de fixação do subsídio ou Portal da Transparência):
 // export const SALARIO = { valorMensal: 0, fonte: 'https://...' };
 export const SALARIO = null;
