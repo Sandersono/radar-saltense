@@ -1,8 +1,8 @@
-import { ANO_INICIO, OUTROS_NOMES, VEREADORES_ESPERADOS } from './config.js';
+import { ANO_INICIO, NOMES_JUNTOS, OUTROS_NOMES, VEREADORES_ESPERADOS } from './config.js';
 import { lerCard } from './regras/apex.js';
 import { classificar, GRUPOS } from './regras/classificar.js';
 import { extrairLocais, tiposPedido } from './regras/local.js';
-import { criarCasador } from './regras/nomes.js';
+import { criarCasador, casarJuntos } from './regras/nomes.js';
 import { normalizar, anoMesBR } from './util/texto.js';
 import { resumirReceitas, montarImpostometro } from './regras/receitas.js';
 import { resumirDespesas, areasSiconfi } from './regras/despesas.js';
@@ -190,10 +190,13 @@ export function processar({ vereadores, cardsPorAno, presencas, votacoes, receit
         const ausentes = [];
         for (const [lista, destino] of [[e.contra, contra], [e.ausentes, ausentes]]) {
           for (const n of lista) {
-            const id = casar(n);
-            if (!id) naoAtribuidos.push({ fonte: `votação ${b.rotulo} (${e.data})`, nome: n });
-            else if (tabela && !tabela.has(id)) naoAtribuidos.push({ fonte: `votação ${b.rotulo} (${e.data}) — vereador fora da tabela de presença do mês`, nome: n });
-            else destino.push(id);
+            const um = casar(n);
+            const ids = um ? [um] : casarJuntos(casar, n, NOMES_JUNTOS);
+            if (!ids.length) naoAtribuidos.push({ fonte: `votação ${b.rotulo} (${e.data})`, nome: n });
+            for (const id of ids) {
+              if (tabela && !tabela.has(id)) naoAtribuidos.push({ fonte: `votação ${b.rotulo} (${e.data}) — vereador fora da tabela de presença do mês`, nome: n });
+              else destino.push(id);
+            }
           }
         }
         pj.eventos.push({ data: e.data, turno: e.turno, resultado: e.resultado, contra: [...new Set(contra)], ausentes: [...new Set(ausentes)], url: v.url });

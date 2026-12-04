@@ -49,6 +49,16 @@ export function criarCasador(vereadores, outrosNomes = {}) {
   };
 }
 
+// Vírgula esquecida no PDF ("Arildo Edemilson"): o pedaço vale como vários nomes só se estiver na lista
+// conferida à mão (conferidos) E cada palavra, sozinha, for um vereador diferente. Fora disso devolve []
+// e o nome segue sem dono: um "Henrique Preto" de fora nunca vira dois votos sozinho.
+export function casarJuntos(casar, nome, conferidos = []) {
+  const partes = String(nome ?? '').trim().split(/\s+/).filter(Boolean);
+  if (partes.length < 2 || !conferidos.some((c) => normalizar(c) === normalizar(partes.join(' ')))) return [];
+  const ids = partes.map((p) => casar(p));
+  return ids.every(Boolean) && new Set(ids).size === ids.length ? ids : [];
+}
+
 export function dividirNomes(texto) {
   return String(texto ?? '')
     .split(/\s*(?:,|;|\s+e\s+)\s*/)

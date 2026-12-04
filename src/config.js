@@ -16,7 +16,10 @@ export const OUTROS_NOMES = {
   'edival-pereira-rosa': ['Preo'],
   'arildo-guadagnini': ['Rildo'],
   'michel-oliveira-rodrigues-da-silva': ['Chel'],
+  'graziela-costa-leite': ['Graziu'], // veto à LDO 2027, art. 38 (02/12/2026)
 };
+// Dois vereadores escritos sem vírgula no PDF de votações, conferidos à mão.
+export const NOMES_JUNTOS = ['Arildo Edemilson']; // veto à LDO 2027, art. 34 (02/12/2026)
 export const TCE_RECEITAS = 'https://transparencia.tce.sp.gov.br/api/json/receitas/salto';
 export const TCE_DESPESAS = 'https://transparencia.tce.sp.gov.br/api/json/despesas/salto';
 export const SICONFI_RREO = 'https://apidatalake.tesouro.gov.br/ords/siconfi/tt/rreo';

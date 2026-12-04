@@ -7,7 +7,7 @@ assert.equal(limparHtml('a<br>b &amp; <strong>c</strong>'), 'a b & c');
 assert.deepEqual(anoMesBR(Date.parse('2027-01-01T02:00:00Z')), { ano: 2026, mes: 12 });
 console.log('ok: texto');
 
-import { criarCasador, dividirNomes } from '../src/regras/nomes.js';
+import { criarCasador, casarJuntos, dividirNomes } from '../src/regras/nomes.js';
 import { classificar } from '../src/regras/classificar.js';
 
 {
@@ -485,6 +485,11 @@ import { lerApelido } from '../src/regras/vereadores-html.js';
   assert.equal(casar('Rogério'), 'rogerio');
   assert.equal(casar('Rildo'), 'arildo');
   assert.equal(casar('Pedro Preto'), null);
+  assert.deepEqual(casarJuntos(casar, 'Arildo Preto', ['arildo preto']), ['arildo', 'edival']);
+  assert.deepEqual(casarJuntos(casar, 'Arildo Preto'), []); // fora da lista conferida, segue sem dono
+  assert.deepEqual(casarJuntos(casar, 'Pedro Preto', ['Pedro Preto']), []);
+  assert.deepEqual(casarJuntos(casar, 'Arildo Rildo', ['Arildo Rildo']), []);
+  assert.deepEqual(casarJuntos(casar, 'Arildo', ['Arildo']), []);
   const ambiguo = criarCasador([{ id: 'a', nome: 'Ana X', apelido: 'Nina' }, { id: 'b', nome: 'Bia Y', apelido: 'Nina' }]);
   assert.equal(ambiguo('Nina'), null);
   assert.equal(lerApelido('<p>Edival Pereira Rosa &#8211; &#8220;Preto&#8221;</p><p>Partido: União</p>', 'Edival Pereira Rosa'), 'Preto');
