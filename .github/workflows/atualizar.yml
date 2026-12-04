@@ -51,7 +51,7 @@ jobs:
     timeout-minutes: 40
     environment:
       name: github-pages
-      url: ${{ steps.publicar.outputs.page_url }}
+      url: ${{ steps.publicar1.outputs.page_url || steps.publicar2.outputs.page_url || steps.publicar3.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -89,5 +89,22 @@ jobs:
           path: dist
           # Sem isto o artefato deixa de fora pastas e arquivos com ponto (.well-known/security.txt, .nojekyll).
           include-hidden-files: true
-      - id: publicar
+      # A publicação às vezes falha logo depois do envio do artefato ("Fetching artifact metadata failed",
+      # duas vezes em 04/12/2026) e passa numa nova execução. Por isso são até 3 tentativas, com pausa entre
+      # elas: as duas primeiras não derrubam a execução; se a terceira falhar, a execução falha.
+      - id: publicar1
+        uses: actions/deploy-pages@v5
+        continue-on-error: true
+      - name: Pausa antes da 2ª tentativa de publicar
+        if: steps.publicar1.outcome == 'failure'
+        run: sleep 45
+      - id: publicar2
+        if: steps.publicar1.outcome == 'failure'
+        uses: actions/deploy-pages@v5
+        continue-on-error: true
+      - name: Pausa antes da 3ª tentativa de publicar
+        if: steps.publicar2.outcome == 'failure'
+        run: sleep 90
+      - id: publicar3
+        if: steps.publicar2.outcome == 'failure'
         uses: actions/deploy-pages@v5
