@@ -5570,6 +5570,36 @@
         "valor": 143418,
         "assinatura": "2024-10-09",
         "fimVigencia": "2025-10-08"
+      },
+      "11065186000183-2-000083/2026": {
+        "id": "11065186000183-2-000083/2026",
+        "cnpj": "11065186000183",
+        "compra": "11065186000183-1-000129/2026",
+        "objeto": "Contratação de empresa especializada para prestação de serviços profissionais de manutenção mecânica nas infraestruturas operacionais do sistema de tratamento e distribuição de água do SAAE Salto",
+        "categoriaId": 8,
+        "tipo": "Contrato (termo inicial)",
+        "numero": "92",
+        "ano": 2026,
+        "fornecedorCnpj": "05304734000188",
+        "empresa": "CENTRAL DAS BOMBAS COMÉRCIO E SERVIÇOS LTDA EPP",
+        "valor": 6150000,
+        "assinatura": "2026-11-18",
+        "fimVigencia": "2031-11-24"
+      },
+      "11065186000183-2-000084/2026": {
+        "id": "11065186000183-2-000084/2026",
+        "cnpj": "11065186000183",
+        "compra": "11065186000183-1-000136/2026",
+        "objeto": "Contratação semi- integrada de empresa especializada para execução de obras de engenharia destinadas à implantação de rede de sistema de reuso e destinação do lodo da ETA Bela Vista.",
+        "categoriaId": 9,
+        "tipo": "Contrato (termo inicial)",
+        "numero": "89",
+        "ano": 2026,
+        "fornecedorCnpj": "23420254000164",
+        "empresa": "JULIO SANTOS ARQUITETURA LTDA",
+        "valor": 1771129.4,
+        "assinatura": "2026-11-13",
+        "fimVigencia": "2027-11-22"
       }
     },
     "compras": {
@@ -6730,8 +6760,8 @@
       }
     },
     "completoEm": "2026-11-17T14:23:01.093Z",
-    "atualizadoAte": "2026-12-04T14:35:39.841Z",
-    "coletadoEm": "2026-12-04T14:35:39.841Z",
+    "atualizadoAte": "2026-12-04T18:58:51.550Z",
+    "coletadoEm": "2026-12-04T18:58:51.550Z",
     "comprasPendentes": 0,
     "incompleto": false,
     "erro": null
@@ -8034,7 +8064,7 @@
         "execucao": null
       }
     },
-    "coletadoEm": "2026-12-04T14:38:53.371Z",
+    "coletadoEm": "2026-12-04T19:04:14.376Z",
     "falhas": 0,
     "esgotado": false,
     "adiados": 0,
@@ -8055,6 +8085,6 @@
         "paralisada": true
       }
     ],
-    "coletadoEm": "2026-12-04T14:38:58.176Z"
+    "coletadoEm": "2026-12-04T19:04:19.196Z"
   }
 }
