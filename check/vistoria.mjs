@@ -11,7 +11,9 @@ assert.deepEqual(vistoriar([...base, { caminho: 'vereador/a.html', html: corpo('
 
 // Página de perfil sem a frase de abertura: aviso (com a frase, nada)
 assert.deepEqual(vistoriar([...base, { caminho: 'vereador/a.html', html: corpo('<section class="perfil cartao">x</section>') }], arquivos).avisos, ['vereador/a.html: página de perfil sem a frase de abertura.']);
-assert.equal(vistoriar([...base, { caminho: 'vereador/a.html', html: corpo(`<section class="perfil cartao">x</section><p class="abertura">${'a'.repeat(60)}</p>`) }], arquivos).avisos.length, 0);
+assert.equal(vistoriar([...base, { caminho: 'vereador/a.html', html: corpo('<section class="perfil cartao">x</section><p class="abertura">Ana Lima (PSB) é vereadora de Salto/SP. Desde 2025, assinou 3 propostas.</p>') }], arquivos).avisos.length, 0);
+// Frase na forma neutra (cargo não reconhecido): aviso
+assert.deepEqual(vistoriar([...base, { caminho: 'vereador/a.html', html: corpo('<section class="perfil cartao">x</section><p class="abertura">Ana Lima (PSB) tem mandato na Câmara Municipal de Salto/SP.</p>') }], arquivos).avisos, ['vereador/a.html: página de perfil sem o cargo na frase de abertura (o endereço oficial na Câmara mudou de formato?).']);
 
 // CPF bloqueia: no texto, em atributo, em script ou num arquivo de dados publicado
 const comCpf = (extra) => vistoriar([...base.slice(1), { caminho: 'index.html', html: corpo(extra) }], arquivos).bloqueios.length;

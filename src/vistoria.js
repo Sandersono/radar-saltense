@@ -56,8 +56,11 @@ export function vistoriar(paginas, arquivos, dados = []) {
     if (caminho.startsWith('votacao/') && (!/<h1[\s>]/.test(html) || textoVisivel(html).length < 300)) bloqueios.push(`${caminho}: página de votação vazia ou sem título.`);
   }
   // Página de perfil (vereador): a frase de abertura é gerada todo dia com os números do dia. Sem ela, aviso.
+  // Frase na forma neutra (sem "é vereador(a) de Salto/SP") também é aviso: o endereço oficial mudou de formato.
   for (const { caminho, html } of paginas) {
-    if (/class="perfil[ "]/.test(html) && !/<p class="abertura">[^<]{40,}<\/p>/.test(html)) avisos.push(`${caminho}: página de perfil sem a frase de abertura.`);
+    if (!/class="perfil[ "]/.test(html)) continue;
+    if (!/<p class="abertura">[^<]{40,}<\/p>/.test(html)) avisos.push(`${caminho}: página de perfil sem a frase de abertura.`);
+    else if (!/<p class="abertura">[^<]* é vereadora? de Salto\/SP\./.test(html)) avisos.push(`${caminho}: página de perfil sem o cargo na frase de abertura (o endereço oficial na Câmara mudou de formato?).`);
   }
   for (const { caminho, html } of paginas) {
     const texto = textoVisivel(html);

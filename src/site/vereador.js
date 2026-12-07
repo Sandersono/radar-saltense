@@ -1,4 +1,4 @@
-import { ANO_INICIO, INSTAGRAM_VEREADORES, fichaOficial } from '../config.js';
+import { ANO_INICIO, fichaOficial } from '../config.js';
 import { GRUPOS } from '../regras/classificar.js';
 import { esc } from '../util/texto.js';
 import { layout, ENDERECO, CAMARA_JSONLD, SUFIXO, MAX_TITULO, dataBR, link, aviso, foto, seloFonte, barraProporcao, cartaoNumero, reais, numero, GRUPOS_PUBLICOS, AVISO_NOMES, apelidoHtml } from './base.js';
@@ -40,12 +40,24 @@ ${espera > 0 && amostraBoa(x) ? `<p class="nota">Ainda faltam conferir ${numero(
 </section>`;
 }
 
-// Sem gênero: o texto nunca diz "vereador" ou "vereadora" de uma pessoa. Até ~155 caracteres:
-// "Dados oficiais." só entra quando cabe.
+// "vereador" ou "vereadora", lido do endereço da página oficial da pessoa na Câmara (…/vereadora-nome): é a própria
+// Câmara que diz, ninguém escolhe à mão. Decisão do dono em 07/12/2026: título, descrição, frase de abertura e
+// dados estruturados podem dizer o cargo (antes o site não dizia). Sem endereço oficial nesse formato, devolve
+// null e todo o texto fica neutro ("na Câmara de Salto"). Adjetivo com gênero para a pessoa continua fora.
+// O formato é exato de propósito (site da Câmara, "/vereador-" ou "/vereadora-" e o nome, mais nada): na dúvida,
+// null. Se a Câmara mudar o formato, as páginas voltam à forma neutra e a vistoria avisa.
+export const cargoVereador = (v) => {
+  const m = String((v && v.url) || '').match(/^https:\/\/www\.camarasalto\.sp\.gov\.br\/(vereadora?)-[a-z0-9-]+$/);
+  return m ? m[1] : null;
+};
+const maiuscula = (t) => t[0].toUpperCase() + t.slice(1);
+
+// Até ~155 caracteres: "Dados oficiais." só entra quando cabe.
 // Com apelido, ele vem primeiro (é por ele que as pessoas procuram) e o fim sai aos poucos até caber em ~160.
 export const descricaoVereador = (v) => {
+  const cargo = cargoVereador(v);
   if (v.apelido) {
-    const quem = `${v.apelido} (${v.nome}${v.partido ? `, ${v.partido}` : ''}) na Câmara de Salto/SP:`;
+    const quem = `${v.apelido} (${v.nome}${v.partido ? `, ${v.partido}` : ''})${cargo ? `, ${cargo} de Salto/SP:` : ' na Câmara de Salto/SP:'}`;
     const opcoes = [
       `${quem} presença nas sessões, votos, propostas, requerimentos respondidos e emendas. Dados oficiais.`,
       `${quem} presença nas sessões, votos, propostas, requerimentos respondidos e emendas.`,
@@ -54,17 +66,23 @@ export const descricaoVereador = (v) => {
     ];
     return opcoes.find((t) => t.length <= 160) || opcoes[opcoes.length - 1];
   }
-  const frase = `Presença, votos, propostas, requerimentos respondidos e emendas de ${v.nome}${v.partido ? ` (${v.partido})` : ''} na Câmara de Salto/SP.`;
+  const frase = `Presença, votos, propostas, requerimentos respondidos e emendas de ${v.nome}${v.partido ? ` (${v.partido})` : ''}${cargo ? `, ${cargo} de Salto/SP.` : ' na Câmara de Salto/SP.'}`;
   return frase.length + 16 <= 155 ? `${frase} Dados oficiais.` : frase;
 };
 
 // O apelido abre o título (busca por apelido); o nome completo vem entre parênteses.
-// Com o sufixo " | Radar Saltense", até 70 caracteres: o fim sai aos poucos, e por último o nome completo. Sem gênero.
+// Com o sufixo " | Radar Saltense", até 70 caracteres: o fim sai aos poucos, e por último o nome completo.
+// Com cargo conhecido, as formas com "vereador(a) de Salto/SP" vêm primeiro; se nenhuma couber, valem as neutras.
 export const tituloVereador = (v) => {
   const max = MAX_TITULO - SUFIXO.length;
+  const cargo = cargoVereador(v);
   const opcoes = v.apelido
-    ? [`${v.apelido} (${v.nome}) na Câmara de Salto`, `${v.apelido} (${v.nome}), Salto/SP`, `${v.apelido} (${v.nome})`, `${v.apelido} na Câmara de Salto`]
-    : [`${v.nome} na Câmara de Salto: presença e votos`, `${v.nome} na Câmara de Salto`, v.nome];
+    ? [
+      ...(cargo ? [`${v.apelido} (${v.nome}), ${cargo} de Salto/SP`, `${v.apelido} (${v.nome}), ${cargo} em Salto`, `${maiuscula(cargo)} ${v.apelido} (${v.nome})`, `${v.apelido}, ${cargo} de Salto/SP`] : []),
+      `${v.apelido} (${v.nome}) na Câmara de Salto`, `${v.apelido} (${v.nome}), Salto/SP`, `${v.apelido} (${v.nome})`, `${v.apelido} na Câmara de Salto`]
+    : [
+      ...(cargo ? [`${v.nome}, ${cargo} de Salto/SP: presença e votos`, `${v.nome}, ${cargo} de Salto/SP`, `${maiuscula(cargo)} ${v.nome}`] : []),
+      `${v.nome} na Câmara de Salto: presença e votos`, `${v.nome} na Câmara de Salto`, v.nome];
   return opcoes.find((t) => t.length <= max) || opcoes[opcoes.length - 1];
 };
 
@@ -77,15 +95,17 @@ export function bairrosDoVereador(v, d, bairros = []) {
     .slice(0, 5);
 }
 
-// Quem é a pessoa, em uma frase. Sem gênero e sem cargo: "tem mandato na Câmara", nunca "vereador" ou "vereadora".
+// Quem é a pessoa, em uma frase: "é vereador(a) de Salto/SP" quando a Câmara diz o cargo; senão, a forma neutra.
 // Apelido e partido vão entre parênteses para não precisar de artigo ("do", "da").
 export const quemVereador = (v) => {
   const extra = [v.apelido, v.partido].filter(Boolean).join(', ');
-  return `${v.nome}${extra ? ` (${extra})` : ''} tem mandato na Câmara Municipal de Salto/SP.`;
+  const cargo = cargoVereador(v);
+  return `${v.nome}${extra ? ` (${extra})` : ''} ${cargo ? `é ${cargo} de Salto/SP.` : 'tem mandato na Câmara Municipal de Salto/SP.'}`;
 };
 
 // Frase de abertura da página. É montada a cada geração do site com os mesmos números dos cartões
 // (n = { presentes, registradas, propostas, votosContra }), nunca escrita à mão. Parte sem dado some.
+// Só verbos, sem adjetivo com gênero ("teve", "assinou", "votou").
 export function aberturaVereador(v, n = {}) {
   const partes = [];
   if (n.registradas > 0) partes.push(`teve ${percentual(n.presentes, n.registradas)}% de presença (${n.presentes} de ${n.registradas} sessões com registro)`);
@@ -96,20 +116,21 @@ export function aberturaVereador(v, n = {}) {
   return `${quemVereador(v)} Desde ${ANO_INICIO}, ${lista}.`;
 }
 
-// schema.org Person, sem cargo (jobTitle) e sem gênero. sameAs: a página oficial na Câmara e, quando há
-// perfil conferido, o Instagram.
+// schema.org Person. O cargo (jobTitle) entra quando a Câmara diz qual é. sameAs: só a página oficial na Câmara,
+// igual para os 11. Rede social de vereador não entra: nem todos têm perfil, e faltar em um quebraria a mesma régua
+// (decisão do dono em 07/12/2026).
 export function pessoaJsonLd(v) {
-  const insta = INSTAGRAM_VEREADORES[v.id];
-  const iguais = [v.url, insta ? `https://www.instagram.com/${insta}/` : null].filter(Boolean);
+  const cargo = cargoVereador(v);
   return {
     '@context': 'https://schema.org',
     '@type': 'Person',
     name: v.nome,
     ...(v.apelido ? { alternateName: v.apelido } : {}),
     description: quemVereador(v),
+    ...(cargo ? { jobTitle: maiuscula(cargo) } : {}),
     ...(v.fotoLocal ? { image: `${ENDERECO}${fotoSite(v.fotoLocal)}` } : {}),
     url: `${ENDERECO}vereador/${v.id}.html`,
-    ...(iguais.length ? { sameAs: iguais.length === 1 ? iguais[0] : iguais } : {}),
+    ...(v.url ? { sameAs: v.url } : {}),
     memberOf: CAMARA_JSONLD,
     ...(v.partido ? { affiliation: { '@type': 'PoliticalParty', name: v.partido } } : {}),
   };
