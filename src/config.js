@@ -7,6 +7,20 @@ export const ESPERA_MS = 2000;
 export const AUTOR = { nome: 'Sanderson Oliveira', instagram: 'sandersonoliveira1' };
 // Perfil oficial do site no Instagram (rodapé e JSON-LD).
 export const INSTAGRAM_SITE = 'radarsaltense';
+// Perfil de cada vereador no Instagram, conferido à mão na bio em 04/12/2026. Só entra nos dados estruturados
+// (sameAs) da página da pessoa. Quem não tem perfil confirmado fica de fora. Conferir de novo se a Câmara mudar.
+export const INSTAGRAM_VEREADORES = {
+  'almir-de-melo-santos': 'almirdaadegaoficial',
+  'arildo-guadagnini': 'arildoguadagnini',
+  'clayton-aparecido-dos-santos': 'claytonbisposalto',
+  'edemilson-pereira-dos-santos': 'edemilson.salto',
+  'edival-pereira-rosa': 'edival_preto',
+  'graziela-costa-leite': 'dra.grazi_costa',
+  'henrique-balseiros-chamosa-neto': 'henriquebalseiros',
+  'luzia-de-fatima-izidorio-vidal': 'luziavidalsalto',
+  'michel-oliveira-rodrigues-da-silva': 'chelloliveira_',
+  'rogerio-dos-santos-filho': 'drrogeriopinheiro',
+};
 // Só preencher com fonte oficial (lei de fixação do subsídio ou Portal da Transparência):
 // export const SALARIO = { valorMensal: 0, fonte: 'https://...' };
 export const SALARIO = null;

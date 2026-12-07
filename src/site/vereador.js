@@ -1,4 +1,4 @@
-import { ANO_INICIO, fichaOficial } from '../config.js';
+import { ANO_INICIO, INSTAGRAM_VEREADORES, fichaOficial } from '../config.js';
 import { GRUPOS } from '../regras/classificar.js';
 import { esc } from '../util/texto.js';
 import { layout, ENDERECO, CAMARA_JSONLD, SUFIXO, MAX_TITULO, dataBR, link, aviso, foto, seloFonte, barraProporcao, cartaoNumero, reais, numero, GRUPOS_PUBLICOS, AVISO_NOMES, apelidoHtml } from './base.js';
@@ -77,16 +77,39 @@ export function bairrosDoVereador(v, d, bairros = []) {
     .slice(0, 5);
 }
 
-// schema.org Person, sem cargo (jobTitle) e sem gênero.
+// Quem é a pessoa, em uma frase. Sem gênero e sem cargo: "tem mandato na Câmara", nunca "vereador" ou "vereadora".
+// Apelido e partido vão entre parênteses para não precisar de artigo ("do", "da").
+export const quemVereador = (v) => {
+  const extra = [v.apelido, v.partido].filter(Boolean).join(', ');
+  return `${v.nome}${extra ? ` (${extra})` : ''} tem mandato na Câmara Municipal de Salto/SP.`;
+};
+
+// Frase de abertura da página. É montada a cada geração do site com os mesmos números dos cartões
+// (n = { presentes, registradas, propostas, votosContra }), nunca escrita à mão. Parte sem dado some.
+export function aberturaVereador(v, n = {}) {
+  const partes = [];
+  if (n.registradas > 0) partes.push(`teve ${percentual(n.presentes, n.registradas)}% de presença (${n.presentes} de ${n.registradas} sessões com registro)`);
+  if (Number.isFinite(n.propostas)) partes.push(`assinou ${n.propostas} ${n.propostas === 1 ? 'proposta' : 'propostas'}`);
+  if (Number.isFinite(n.votosContra)) partes.push(`votou contra ${n.votosContra} ${n.votosContra === 1 ? 'vez' : 'vezes'}`);
+  if (!partes.length) return quemVereador(v);
+  const lista = partes.length === 1 ? partes[0] : `${partes.slice(0, -1).join(', ')} e ${partes[partes.length - 1]}`;
+  return `${quemVereador(v)} Desde ${ANO_INICIO}, ${lista}.`;
+}
+
+// schema.org Person, sem cargo (jobTitle) e sem gênero. sameAs: a página oficial na Câmara e, quando há
+// perfil conferido, o Instagram.
 export function pessoaJsonLd(v) {
+  const insta = INSTAGRAM_VEREADORES[v.id];
+  const iguais = [v.url, insta ? `https://www.instagram.com/${insta}/` : null].filter(Boolean);
   return {
     '@context': 'https://schema.org',
     '@type': 'Person',
     name: v.nome,
     ...(v.apelido ? { alternateName: v.apelido } : {}),
+    description: quemVereador(v),
     ...(v.fotoLocal ? { image: `${ENDERECO}${fotoSite(v.fotoLocal)}` } : {}),
     url: `${ENDERECO}vereador/${v.id}.html`,
-    ...(v.url ? { sameAs: v.url } : {}),
+    ...(iguais.length ? { sameAs: iguais.length === 1 ? iguais[0] : iguais } : {}),
     memberOf: CAMARA_JSONLD,
     ...(v.partido ? { affiliation: { '@type': 'PoliticalParty', name: v.partido } } : {}),
   };
@@ -129,6 +152,7 @@ ${v.fotoLocal ? '<p class="credito">Foto: Câmara Municipal de Salto</p>' : ''}
 </div>
 </section>
 <section class="secao">
+<p class="abertura">${esc(aberturaVereador(v, { presentes: pres.P, registradas, propostas: totalPropostas, votosContra: v.votosContra }))}</p>
 <div class="grade-numeros">
 ${cartaoNumero({ valor: `${percentual(pres.P, registradas)}%`, rotulo: `de presença (${pres.P} de ${registradas} sessões com registro)` })}
 ${cartaoNumero({ valor: String(totalPropostas), rotulo: `propostas desde ${ANO_INICIO}` })}

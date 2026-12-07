@@ -9,6 +9,10 @@ const arquivos = [...OBRIGATORIAS, 'estilo.css', 'vereador/a.html'];
 // Tudo certo
 assert.deepEqual(vistoriar([...base, { caminho: 'vereador/a.html', html: corpo('<a href="../index.html">x</a>') }], arquivos), { bloqueios: [], avisos: [] });
 
+// Página de perfil sem a frase de abertura: aviso (com a frase, nada)
+assert.deepEqual(vistoriar([...base, { caminho: 'vereador/a.html', html: corpo('<section class="perfil cartao">x</section>') }], arquivos).avisos, ['vereador/a.html: página de perfil sem a frase de abertura.']);
+assert.equal(vistoriar([...base, { caminho: 'vereador/a.html', html: corpo(`<section class="perfil cartao">x</section><p class="abertura">${'a'.repeat(60)}</p>`) }], arquivos).avisos.length, 0);
+
 // CPF bloqueia: no texto, em atributo, em script ou num arquivo de dados publicado
 const comCpf = (extra) => vistoriar([...base.slice(1), { caminho: 'index.html', html: corpo(extra) }], arquivos).bloqueios.length;
 assert.equal(comCpf('<p>CPF 123.456.789-01</p>'), 1);

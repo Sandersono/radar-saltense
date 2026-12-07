@@ -4,7 +4,7 @@ import {
   chaveBairro, montarBairros, bairrosComPagina, validarApelidos, validarNomes, obraCitaBairro, nomeBomParaObra, nomesMaiores, nomesParaObra,
   atribuirSlugs, limparRua, resumoBairro, CORTE_BAIRRO,
 } from '../src/regras/bairros.js';
-import { tituloVereador, descricaoVereador, pessoaJsonLd } from '../src/site/vereador.js';
+import { tituloVereador, descricaoVereador, pessoaJsonLd, aberturaVereador, paginaVereador } from '../src/site/vereador.js';
 import { descricaoBairro, lugarJsonLd, htmlOficial, marcaOficial } from '../src/site/bairros.js';
 import { indiceOficial, situacoesOficiais, avisosOficiais, chaveOficial, juntarNomes, TEXTO_SEM_OFICIAL, ROTULO_PGV } from '../src/regras/bairros-oficiais.js';
 import { extrairLocais, conhecidosBairros } from '../src/regras/local.js';
@@ -224,5 +224,22 @@ for (const v of [comApelido, semApelido]) assert.ok(!/\bvereador(a|es)?\b/i.test
 assert.equal(pessoaJsonLd(comApelido).name, 'Rogério dos Santos Filho');
 assert.equal(pessoaJsonLd(comApelido).alternateName, 'Dr. Rogério Pinheiro');
 assert.equal('alternateName' in pessoaJsonLd(semApelido), false);
+
+// Frase de abertura: montada com os números do dia, sem gênero e sem cargo; parte sem dado some.
+assert.equal(aberturaVereador(comApelido, { presentes: 82, registradas: 87, propostas: 813, votosContra: 47 }),
+  'Rogério dos Santos Filho (Dr. Rogério Pinheiro, Solidariedade) tem mandato na Câmara Municipal de Salto/SP. Desde 2025, teve 94% de presença (82 de 87 sessões com registro), assinou 813 propostas e votou contra 47 vezes.');
+assert.equal(aberturaVereador(semApelido, { presentes: 0, registradas: 0, propostas: 1, votosContra: 1 }),
+  'Arildo Guadagnini (Democracia Cristã) tem mandato na Câmara Municipal de Salto/SP. Desde 2025, assinou 1 proposta e votou contra 1 vez.');
+assert.equal(aberturaVereador({ id: 'z', nome: 'Ana Lima' }, {}), 'Ana Lima tem mandato na Câmara Municipal de Salto/SP.');
+assert.equal(pessoaJsonLd(semApelido).description, 'Arildo Guadagnini (Democracia Cristã) tem mandato na Câmara Municipal de Salto/SP.');
+assert.equal('jobTitle' in pessoaJsonLd(comApelido), false);
+assert.deepEqual(pessoaJsonLd({ ...semApelido, id: 'arildo-guadagnini', url: 'https://www.camarasalto.sp.gov.br/x' }).sameAs, ['https://www.camarasalto.sp.gov.br/x', 'https://www.instagram.com/arildoguadagnini/']);
+assert.equal(pessoaJsonLd({ ...semApelido, url: 'https://www.camarasalto.sp.gov.br/x' }).sameAs, 'https://www.camarasalto.sp.gov.br/x');
+// Com os dados salvos: cada página de vereador sai com a abertura, sem "undefined"/"NaN" e sem gênero.
+for (const v of dados.vereadores) {
+  const abertura = (paginaVereador(v, dados).match(/<p class="abertura">([^<]+)<\/p>/) || [])[1] || '';
+  assert.ok(abertura.includes('tem mandato na Câmara Municipal de Salto/SP.') && abertura.includes('Desde 2025,'), `${v.id}: ${abertura}`);
+  assert.ok(!/undefined|NaN|null|\bvereador(a|es)?\b/i.test(abertura), `${v.id}: ${abertura}`);
+}
 
 console.log('bairros: ok');
