@@ -606,5 +606,24 @@
       "rogerio-dos-santos-filho": 10000
     },
     "indenizacoes": 0
+  },
+  "2026-12": {
+    "grupos": {
+      "vereadores": {
+        "total": 0,
+        "pessoas": 0
+      },
+      "assessores": {
+        "total": 72722.81,
+        "pessoas": 12
+      },
+      "servidores": {
+        "total": 307087.61,
+        "pessoas": 22
+      }
+    },
+    "porVereador": {},
+    "indenizacoes": 0,
+    "parcial": true
   }
 }
