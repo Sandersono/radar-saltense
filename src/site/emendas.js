@@ -1,7 +1,10 @@
 import { esc } from '../util/texto.js';
-import { reaisCentavos, numero, dataBR, seloFonte, aviso, barraProporcao, cartaoNumero } from './base.js';
+import { reaisCentavos, numero, dataBR, link, seloFonte, aviso, barraProporcao, cartaoNumero } from './base.js';
 
 export const URL_EMENDAS = 'https://www.camarasalto.sp.gov.br/orcamento-publico/emendas-impositivas';
+// Os relatórios de execução das emendas são da Prefeitura (Lei 4.124); a Câmara republica.
+export const URL_CONTAS_2026 = 'https://salto.sp.gov.br/prestacao-de-contas-2026';
+const EXECUCAO_2026 = `O site ainda não traz a execução de 2026: ela está nos relatórios trimestrais de prestação de contas das emendas, publicados pela Prefeitura em ${link(URL_CONTAS_2026, 'Prestação de Contas 2026')}.`;
 export const FRASE_EMENDAS = 'Emenda não executada ou devolvida pode ter motivo técnico ou legal; isto é um fato, não uma acusação.';
 export const TITULO_2025 = 'Emendas da legislatura anterior (orçamento aprovado em 2024)';
 
@@ -62,7 +65,7 @@ export function cartaoEmendas(v, d) {
     partes.push(`<h3>2026: o que indicou</h3>
 <p>Indicou <strong>${reaisCentavos(b.total)}</strong> em ${numero(de26.length)} ${de26.length === 1 ? 'emenda' : 'emendas'}: ${reaisCentavos(b.livre)} de uso livre e ${reaisCentavos(b.saude)} para a saúde.</p>
 <details><summary>Ver as ${numero(de26.length)} emendas de 2026</summary><ul class="lista">${de26.map(item2026).join('')}</ul></details>
-<p class="nota">Valores planejados, da tabela da Câmara de ${dataBR(a26.atualizadoEm)}. A execução de 2026 ainda não entra aqui.</p>
+<p class="nota">Valores planejados, da tabela da Câmara de ${dataBR(a26.atualizadoEm)}. ${EXECUCAO_2026}</p>
 <p>${seloFonte(a26.fonte, 'tabela de 2026 (PDF da Câmara)')}</p>`);
   }
   if (de25.length) {
@@ -74,7 +77,7 @@ export function cartaoEmendas(v, d) {
 ${frasesGrupos(grupos) ? `<p>Situação: ${esc(frasesGrupos(grupos))}.</p>` : ''}
 <details><summary>Ver as ${numero(de25.length)} emendas de 2025</summary><ul class="lista">${de25.map(item2025).join('')}</ul></details>
 ${grupos.nao || grupos.devolvida ? aviso(FRASE_EMENDAS) : ''}
-<p>${seloFonte(a25.fonte, 'relatório do 4º trimestre de 2025 (PDF da Câmara)')}</p>`);
+<p>${seloFonte(a25.fonte, 'relatório do 4º trimestre de 2025 (da Prefeitura, PDF no site da Câmara)')}</p>`);
   }
   return `<section id="emendas" class="secao cartao">
 <h2>Emendas ao orçamento</h2>
@@ -113,7 +116,7 @@ export function secaoEmendas(d) {
     partes.push(`<h3>2026: o que cada vereador indicou</h3>
 <p>Cada vereador indica dois blocos: um de uso livre e um para a saúde${comum ? `, em geral de ${reaisCentavos(comum)} cada (${reaisCentavos(r2(comum * 2))} por vereador)` : ''}.</p>
 <table class="tabela-empilha"><thead><tr><th>Vereador</th><th>Uso livre</th><th>Saúde</th><th>Total</th><th>Emendas</th></tr></thead><tbody>${linhas}</tbody></table>
-<p class="nota">Valores planejados, como estão na tabela da Câmara de ${dataBR(a26.atualizadoEm)}. A execução de 2026 ainda não entra aqui.${ajustes ? ` Em ${numero(ajustes)} ${ajustes === 1 ? 'valor' : 'valores'} o texto do PDF veio sem os centavos; o site completou pelo total impresso do bloco.` : ''}</p>
+<p class="nota">Valores planejados, como estão na tabela da Câmara de ${dataBR(a26.atualizadoEm)}. ${EXECUCAO_2026}${ajustes ? ` Em ${numero(ajustes)} ${ajustes === 1 ? 'valor' : 'valores'} o texto do PDF veio sem os centavos; o site completou pelo total impresso do bloco.` : ''}</p>
 <p>${seloFonte(a26.fonte, 'tabela de 2026 (PDF da Câmara)')}</p>`);
   }
   if (a25 && a25.emendas.length) {
@@ -128,7 +131,7 @@ export function secaoEmendas(d) {
     }).join('');
     const g = contarGrupos(res.situacoes);
     partes.push(`<h3>${TITULO_2025}</h3>
-<p>As emendas executadas em 2025 foram indicadas pelos vereadores da legislatura anterior, no orçamento aprovado em 2024. Situação em ${dataBR(a25.atualizadoEm)}, segundo o relatório da Câmara.</p>
+<p>As emendas executadas em 2025 foram indicadas pelos vereadores da legislatura anterior, no orçamento aprovado em 2024. Situação em ${dataBR(a25.atualizadoEm)}, segundo o relatório de prestação de contas das emendas feito pela Prefeitura (Lei 4.124) e republicado no site da Câmara.</p>
 <div class="grade-numeros">
 ${cartaoNumero({ valor: reaisCentavos(res.total), rotulo: `indicados em ${numero(a25.emendas.filter((x) => typeof x.valor === 'number').length)} emendas com valor (de ${numero(a25.emendas.length)})` })}
 ${cartaoNumero({ valor: reaisCentavos(res.pago), rotulo: `pagos até ${dataBR(a25.atualizadoEm)}` })}
@@ -137,7 +140,7 @@ ${barraProporcao(Object.keys(ROTULO_GRUPO).map((k) => ({ rotulo: ROTULO_GRUPO[k]
 <table class="tabela-empilha larga"><thead><tr><th>Vereador</th><th>Indicado</th><th>Pago</th>${Object.values(ROTULO_GRUPO).map((r) => `<th>${r}</th>`).join('')}</tr></thead><tbody>${linhas}</tbody></table>
 ${aviso(FRASE_EMENDAS)}
 <p class="nota">"Em andamento" junta as emendas iniciadas e as em execução. Emenda não executada não tem valor no relatório e fica fora das somas. Os nomes com link são de vereadores que também estão na Câmara agora.</p>
-<p>${seloFonte(a25.fonte, 'relatório do 4º trimestre de 2025 (PDF da Câmara)')}</p>`);
+<p>${seloFonte(a25.fonte, 'relatório do 4º trimestre de 2025 (da Prefeitura, PDF no site da Câmara)')}</p>`);
   }
   if (!partes.length) return '';
   return `<section id="emendas" class="secao cartao">

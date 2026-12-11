@@ -574,7 +574,7 @@
           "paragrafos": [
             "A página de obras junta as quatro fontes e é refeita todo dia.",
             "Há {{obrasEmExecucao}} obras em execução ou contratadas em Salto.",
-            "Há {{obrasParalisadas}} obras paralisadas, segundo a Prefeitura, o TCE-SP ou o Obrasgov.br."
+            "Há {{obrasParalisadas}} obras paralisadas ou inacabadas, segundo a Prefeitura, o TCE-SP ou o Obrasgov.br."
           ]
         },
         {
@@ -927,7 +927,7 @@
     {
       "grupo": "Obras",
       "pergunta": "Quais obras estão paradas em Salto?",
-      "resposta": "Há {{obrasParalisadas}} obras paralisadas, segundo a Prefeitura, o TCE-SP ou o Obrasgov.br. A página de obras cita a fonte de cada uma.",
+      "resposta": "Há {{obrasParalisadas}} obras paralisadas ou inacabadas, segundo a Prefeitura, o TCE-SP ou o Obrasgov.br. A página de obras cita a fonte de cada uma.",
       "link": "obras.html#paralisadas"
     },
     {

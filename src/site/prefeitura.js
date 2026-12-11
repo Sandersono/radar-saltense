@@ -59,7 +59,7 @@ ${cartaoNumero({ valor: s.iegm || '—', rotulo: `${s.iegm ? `${significado(s.ie
 <ul class="barras">${areas}</ul>
 <h3>Salto e cidades vizinhas, em ${esc(ult)}</h3>
 <table class="tabela-empilha"><thead><tr><th>Cidade</th><th>Nota geral</th><th>O que significa</th></tr></thead><tbody>${tabela}</tbody></table>
-<p class="nota">O TCE-SP chama o ano-base ${esc(ult)} de "IEG-M ${Number(ult) + 1}"; esse é o nome da edição, não a data em que a nota saiu. A nota mede a gestão em cada área a partir de questionários e dados enviados ao TCE.</p>
+<p class="nota">O TCE-SP chama o ano-base ${esc(ult)} de "IEG-M ${Number(ult) + 1}"; esse é o nome da edição, não a data em que a nota saiu. A nota mede a gestão em cada área a partir de questionários e dados enviados ao TCE. "Defesa Civil" é a área que o TCE-SP chama de i-Cidade, "Proteção dos Cidadãos (Defesa Civil)": mede o planejamento da cidade para acidentes e desastres.</p>
 <p>${seloFonte(URL_IEGM, 'painel do IEG-M (TCE-SP)')}</p>
 </section>`;
 }
@@ -146,7 +146,7 @@ function atalhos(d, p) {
   }
   if (d.obras) {
     const par = d.obras.resumo.paralisadas;
-    c.push(cartaoNumero({ valor: numero(d.obras.resumo.total), rotulo: `obras na lista${par ? ` (${numero(par)} ${par === 1 ? 'paralisada' : 'paralisadas'})` : ''}`, href: 'obras.html' }));
+    c.push(cartaoNumero({ valor: numero(d.obras.resumo.total), rotulo: `obras na lista${par ? ` (${numero(par)} ${par === 1 ? 'paralisada ou inacabada' : 'paralisadas ou inacabadas'})` : ''}`, href: 'obras.html' }));
   } else if (p.obras) {
     const par = p.obras.obras.filter((x) => x.paralisada).length;
     c.push(cartaoNumero({ valor: numero(p.obras.obras.length), rotulo: `obras no painel do TCE${par ? ` (${numero(par)} ${par === 1 ? 'paralisada' : 'paralisadas'})` : ''}`, href: '#obras' }));

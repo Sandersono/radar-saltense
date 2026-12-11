@@ -72,6 +72,26 @@ export function agruparPorProcesso(contratacoes) {
   });
 }
 
+// Mesmo contrato publicado mais de uma vez no PNCP (mesmo órgão, fornecedor, número, ano e valor; "89" e "00089" são o mesmo número):
+// conta uma vez e vale a publicação mais recente, como nas licitações. Contrato sem número ou sem valor nunca é juntado.
+export function semContratosRepetidos(contratos) {
+  const numero = (n) => { const s = String(n ?? '').trim(); return /^\d+$/.test(s) ? String(Number(s)) : normalizar(s); };
+  const seq = (id) => Number((/-0*(\d+)\/\d{4}$/.exec(id) || [])[1]) || 0;
+  const ano = (id) => Number((/\/(\d{4})$/.exec(id) || [])[1]) || 0;
+  const grupos = new Map();
+  for (const c of contratos || []) {
+    const n = numero(c.numero);
+    const a = c.ano || Number(String(c.assinatura || '').slice(0, 4)) || null;
+    const chave = n && a && c.valor > 0 ? `${c.cnpj}|${c.fornecedorCnpj || ''}|${n}|${a}|${Math.round(c.valor * 100)}` : `id|${c.id}`;
+    if (!grupos.has(chave)) grupos.set(chave, []);
+    grupos.get(chave).push(c);
+  }
+  return [...grupos.values()].map((lista) => {
+    const ordem = [...lista].sort((x, y) => ano(y.id) - ano(x.id) || seq(y.id) - seq(x.id));
+    return { contrato: ordem[0], repetidos: ordem.slice(1).map((c) => c.id) };
+  });
+}
+
 // Grupo da obra na página. A palavra "paralisada" é sempre da fonte (Prefeitura, TCE-SP ou Obrasgov.br).
 export function situacaoObra({ contrato, licitacao, obrasgov, tce, prefeitura }, hoje) {
   const og = (obrasgov && obrasgov.situacao) || '';
@@ -350,7 +370,9 @@ export function montarObras({ pncp, obrasgov, paralisadas, tce, tceDataBase, lig
   const ligDe = (ids) => ids.map((x) => porFonte.get(x)).find(Boolean) || null;
 
   const contratacoes = Object.values((pncp && pncp.contratacoes) || {}).filter((c) => ORGAOS[c.cnpj]);
-  const contratos = Object.values((pncp && pncp.contratos) || {}).filter((c) => ORGAOS[c.cnpj] && c.tipo !== 'Empenho');
+  const unicos = semContratosRepetidos(Object.values((pncp && pncp.contratos) || {}).filter((c) => ORGAOS[c.cnpj] && c.tipo !== 'Empenho'));
+  const contratos = unicos.map((u) => u.contrato);
+  const repetidosDe = new Map(unicos.map((u) => [u.contrato.id, u.repetidos]));
   const compras = (pncp && pncp.compras) || {};
   const grupos = agruparPorProcesso(contratacoes);
   const grupoDe = new Map();
@@ -367,7 +389,8 @@ export function montarObras({ pncp, obrasgov, paralisadas, tce, tceDataBase, lig
   let obras = [];
   for (const ct of contratos) {
     const g = grupoDoContrato(ct);
-    const l = ligDe([ct.id, ...(g ? g.ids : ct.compra ? [ct.compra] : [])]);
+    const repetidos = repetidosDe.get(ct.id) || [];
+    const l = ligDe([ct.id, ...repetidos, ...(g ? g.ids : ct.compra ? [ct.compra] : [])]);
     const modalidade = g ? g.atual.modalidadeId : compras[ct.compra] && compras[ct.compra].modalidadeId;
     const amparo = g ? g.atual.amparo : compras[ct.compra] && compras[ct.compra].amparo;
     if (!l && !ehObra(ct.objeto, modalidade, ct.categoriaId, amparo)) continue;
@@ -375,7 +398,7 @@ export function montarObras({ pncp, obrasgov, paralisadas, tce, tceDataBase, lig
     obras.push(nova({
       ...comObjeto(ct.objeto), orgao, empresa: ct.empresa, fornecedorCnpj: ct.fornecedorCnpj, anoContrato: Number(String(ct.assinatura || '').slice(0, 4)) || ct.ano,
       valor: ct.valor, tipoValor: 'contrato', assinatura: ct.assinatura, fimVigencia: ct.fimVigencia,
-      contrato: { id: ct.id, url: urlPncp(ct.id), numero: ct.numero },
+      contrato: { id: ct.id, url: urlPncp(ct.id), numero: ct.numero, ...(repetidos.length ? { repetidos } : {}) },
       licitacao: g ? licitacaoDe(g) : ct.compra ? { id: ct.compra, url: urlPncp(ct.compra) } : null,
       ligacao: l, idBase: g ? `${SIGLA[orgao]}-${slug(g.atual.processo || g.atual.id)}` : `${SIGLA[orgao]}-contrato-${seqDe(ct.id)}`,
     }));

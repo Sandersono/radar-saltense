@@ -8,12 +8,20 @@ const mediana = (xs) => {
 };
 
 // Texto da página oficial (P78): resposta = anexo "Resposta Requerimento"; vale a data mais antiga.
+// Anexo com o tipo em branco (o portal publica assim às vezes: Req. 703 e 705/2025) só conta quando o nome do arquivo
+// começa com "Resp." ou "Resposta" seguido de "Req..." (com ou sem "ao" no meio), como em "Resp. Req. 703-25 ...".
+// A "Data Documento" é a data do anexo no portal, não o dia da entrega.
+const NOME_RESPOSTA = /^resp(?:osta)?\.?\s*(?:ao\s+)?req/i;
 export function lerRespostas(texto) {
   const datas = [];
   let respondido = false;
-  for (const parte of String(texto ?? '').split(/Tipo Documento:/).slice(1)) {
+  const partes = String(texto ?? '').split(/Tipo Documento:/);
+  for (let i = 1; i < partes.length; i++) {
+    const parte = partes[i];
     const tipo = parte.split(/\n|\|/)[0].trim();
-    if (!/^Resposta Requerimento/i.test(tipo)) continue;
+    const semTipo = !tipo || /^Data Documento:/i.test(tipo);
+    const nome = ((/Nome(?: do Documento)?:\s*([^\n|]*)[\s|]*$/i.exec(partes[i - 1]) || [])[1] || '').trim();
+    if (!/^Resposta Requerimento/i.test(tipo) && !(semTipo && NOME_RESPOSTA.test(nome))) continue;
     respondido = true;
     const m = parte.match(/Data Documento:\s*(\d{2})\/(\d{2})\/(\d{4})/);
     if (m) datas.push(`${m[3]}-${m[2]}-${m[1]}`);
@@ -22,18 +30,24 @@ export function lerRespostas(texto) {
   return { respondido, data: datas[0] || null };
 }
 
-// Ordem: nunca conferidos (mais novos primeiro); depois sem resposta, de até 180 dias, conferidos há mais tempo (não hoje).
-export function filaRespostas(estado, requerimentos, hoje, limite = 150) {
+// Versão da regra de leitura dos anexos (2 = anexo sem tipo conta pelo nome). A coleta grava a versão em cada registro lido
+// ("regra"); registro sem resposta lido por versão anterior, ou sem a marca, é relido uma vez, mesmo antigo.
+// Não depende do dia em que o código vai ao ar. Mudou a leitura? Some 1.
+export const REGRA_LEITURA = 2;
+
+// Ordem: nunca conferidos (mais novos primeiro); depois sem resposta, de até 180 dias (ou lidos por regra anterior),
+// conferidos há mais tempo (não hoje).
+export function filaRespostas(estado, requerimentos, hoje, limite = 150, regra = REGRA_LEITURA) {
   const nunca = requerimentos.filter((r) => !estado[r.id])
     .sort((a, b) => (b.data || '').localeCompare(a.data || '') || String(b.id).localeCompare(String(a.id)));
   const pendentes = requerimentos.filter((r) => {
     const e = estado[r.id];
-    return e && !e.respondido && r.data && dias(r.data, hoje) <= 180 && e.conferidoEm < hoje;
+    return e && !e.respondido && r.data && e.conferidoEm < hoje && (dias(r.data, hoje) <= 180 || (e.regra || 1) < regra);
   }).sort((a, b) => estado[a.id].conferidoEm.localeCompare(estado[b.id].conferidoEm) || String(a.id).localeCompare(String(b.id)));
   return [...nunca, ...pendentes].slice(0, limite).map((r) => r.id);
 }
 
-// Percentual e tempo típico só valem quando quase todos os requerimentos já foram conferidos.
+// Percentual e dias até a data do anexo (mediana) só valem quando quase todos os requerimentos já foram conferidos.
 export const amostraBoa = (x) => x.conferidos > 0 && x.conferidos >= 0.8 * x.feitos;
 
 // Um registro por linha, na ordem dos ids, para o git não brigar numa linha gigante.

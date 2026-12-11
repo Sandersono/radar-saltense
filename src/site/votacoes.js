@@ -1,7 +1,12 @@
 import { esc, normalizar } from '../util/texto.js';
 import { layout, dataBR, seloFonte, aviso, numero, ENDERECO, ORGANIZACAO } from './base.js';
-import { TIPOS, GRUPOS_VOTACAO, tipoProjeto, votosDoEvento } from '../regras/votos.js';
+import { TIPOS, GRUPOS_VOTACAO, tipoProjeto, votosDoEvento, chaveDaFicha, escolherFicha, fichaDoEvento } from '../regras/votos.js';
 import { explicacaoDe, TEMAS } from '../regras/explicacoes.js';
+import { criarCasador } from '../regras/nomes.js';
+import { OUTROS_NOMES, fichaOficial } from '../config.js';
+
+// Em toda página de votação: "a favor" não está em documento nenhum, é dedução pela lista de presença.
+export const avisoDeducao = (prefixo = '') => aviso(`A Câmara publica só quem votou contra e quem faltou à votação. "A favor" não está escrito em nenhum documento: o site deduz, só em votação de plenário, que votou a favor quem a lista de presença da sessão marca como presente e não aparece entre os contrários nem entre os ausentes. Presença na lista não garante presença na hora do voto: o vereador pode ter saído antes da votação sem que o documento registre. Para confirmar um voto, confira a ata da sessão. <a href="${prefixo}fontes.html#votacoes">Veja a regra</a>.`);
 
 export const FRASE_SITUACAO = {
   comissao: 'Votação na comissão: só os membros da comissão votam. O documento oficial lista apenas quem votou contra e quem faltou.',
@@ -42,13 +47,51 @@ function cortarPalavra(texto, max) {
 const opcoesDe = (pj) => ({ exigeDoisTercos: tipoProjeto(pj.rotulo) === 'organica' });
 // Em veto, "a favor" e "contra" são do veto: a favor mantém, contra derruba.
 const rotulosVoto = (pj) => (tipoProjeto(pj.rotulo) === 'veto'
-  ? { favor: 'A favor do veto (manter)', contra: 'Contra o veto (derrubar)', nFavor: 'pelo veto', nContra: 'contra o veto' }
-  : { favor: 'A favor', contra: 'Contra', nFavor: 'a favor', nContra: 'contra' });
-const contagem = (v, r) => [
+  ? { favor: 'A favor do veto (manter), deduzido pela presença', contra: 'Contra o veto (derrubar)', nFavor: 'pelo veto', nContra: 'contra o veto' }
+  : { favor: 'A favor, deduzido pela presença', contra: 'Contra', nFavor: 'a favor', nContra: 'contra' });
+// Registros oficiais que divergem: sem placar fechado.
+const contagem = (v, r) => (v.divergencias.length ? '' : [
   v.situacao === 'completa' ? `${v.aFavor.length} ${r.nFavor}` : '',
   v.contra.length ? `${v.contra.length} ${r.nContra}` : '',
   v.ausentes.length ? `${v.ausentes.length} ${v.ausentes.length === 1 ? 'ausente' : 'ausentes'}` : '',
-].filter(Boolean).join(' · ');
+].filter(Boolean).join(' · '));
+
+// Ficha do projeto no portal (d.proposituras, campo "solucao"): só vale quando o número/ano do rótulo aponta para uma única ficha.
+const cacheFichas = new WeakMap();
+function fichasDe(d) {
+  if (!cacheFichas.has(d)) {
+    const indice = new Map();
+    for (const p of d.proposituras || []) {
+      if (!p.data || !p.categoria) continue;
+      const k = `${p.categoria}|${Number(p.numero)}/${p.data.slice(0, 4)}`;
+      indice.set(k, [...(indice.get(k) || []), p]);
+    }
+    cacheFichas.set(d, { indice, casar: indice.size ? criarCasador(d.vereadores, OUTROS_NOMES) : () => null });
+  }
+  return cacheFichas.get(d);
+}
+function votosComFicha(e, pj, d, ctx) {
+  const { indice, casar } = fichasDe(d);
+  const p = escolherFicha(pj, indice.get(chaveDaFicha(pj)) || []);
+  const ficha = p && p.solucao ? { ...fichaDoEvento(pj, e, p.solucao, casar), url: fichaOficial(p.id) } : null;
+  return { ficha, v: votosDoEvento(e, d.presenca, ctx.mesa, { ...opcoesDe(pj), ficha }) };
+}
+
+function notaDivergencias(v, ficha, r, nomes) {
+  if (!v.divergencias.length) return '';
+  const placar = (p) => (p === 'unanimidade' ? 'unanimidade' : 'maioria de votos');
+  const frases = v.divergencias.map((x) => {
+    if (x.tipo === 'placar') return `o documento de votações registra ${placar(x.documento)}; a ficha do projeto no portal da Câmara registra ${placar(x.ficha)}`;
+    if (x.tipo === 'contra') return [
+      x.soFicha.length ? `a ficha do projeto registra voto contrário de ${nomes(x.soFicha)}, que o documento de votações não lista` : '',
+      x.soDocumento.length ? `o documento de votações lista voto contrário de ${nomes(x.soDocumento)}, que a ficha do projeto não cita` : '',
+    ].filter(Boolean).join('; ');
+    if (x.tipo === 'presenca') return `o documento de votações lista ${nomes(x.ids)} em "${esc(r.contra)}"; a lista de presença da sessão de ${dataBR(v.dataSessao)} marca falta`;
+    return `a ficha do projeto registra a ausência de ${nomes(x.ids)}; a lista de presença marca presença e o documento de votações não traz o nome entre os ausentes`;
+  });
+  return `${aviso(`<strong>Registros oficiais divergem:</strong> ${frases.join('; ')}. O site mostra os registros como estão e não fecha o placar desta votação.`)}
+${ficha && ficha.frase ? `<p class="nota">Na ficha do projeto: "${esc(ficha.frase)}" ${seloFonte(ficha.url, 'ficha no portal da Câmara')}</p>` : ''}`;
+}
 
 function nomesDe(d, prefixo) {
   const nome = Object.fromEntries(d.vereadores.map((v) => [v.id, v.nome]));
@@ -58,13 +101,15 @@ function nomesDe(d, prefixo) {
 }
 
 function blocoEvento(e, pj, d, ctx, prefixo) {
-  const v = votosDoEvento(e, d.presenca, ctx.mesa, opcoesDe(pj));
+  const { v, ficha } = votosComFicha(e, pj, d, ctx);
   const nomes = nomesDe(d, prefixo);
   const r = rotulosVoto(pj);
   const linha = (classe, rotulo, ids) => (ids.length ? `<p><span class="etiqueta etiqueta-${classe}">${rotulo}</span> ${nomes(ids)}</p>` : '');
   return `<li>
-<p class="resultado"><span class="data">${dataBR(e.data)}</span> ${e.turno ? `${esc(e.turno)}: ` : ''}${esc(e.resultado)}${v.unanimidade ? ' <span class="etiqueta etiqueta-unanime">unanimidade</span>' : ''}</p>
-${linha('favor', r.favor, v.aFavor)}${linha('contra', r.contra, v.contra)}${linha('ausentes', 'Ausentes na votação', v.ausentes)}${linha('ausentes', 'Faltaram à sessão', v.faltaramSessao)}
+<p class="resultado"><span class="data">${dataBR(v.dataSessao)}</span> ${e.turno ? `${esc(e.turno)}: ` : ''}${esc(e.resultado)}${v.unanimidade && !v.divergencias.length ? ' <span class="etiqueta etiqueta-unanime">unanimidade</span>' : ''}</p>
+${v.dataAjustada ? `<p class="nota">Data ajustada: o documento de votações traz ${dataBR(e.data)}, dia sem sessão na lista de presença. A ficha do projeto no portal da Câmara cita a reunião de ${dataBR(v.dataSessao)}; o site usa a data e a presença desse dia. ${seloFonte(ficha.url, 'ficha no portal da Câmara')}</p>` : ''}
+${linha('favor', r.favor, v.aFavor)}${linha('contra', r.contra, v.contra)}${linha('ausentes', 'Ausentes na votação', v.ausentes)}${linha('ausentes', 'Faltaram à sessão', v.faltaramSessao)}${linha('ausentes', 'Sem voto deduzido', v.semDeducao)}
+${notaDivergencias(v, ficha, r, nomes)}
 ${v.presidiu ? `<p><span class="etiqueta etiqueta-presidiu">Presidiu a sessão</span> ${nomes([v.presidiu])} (pelo Regimento, o presidente só vota em empate, em matéria que exige dois terços, na eleição da Mesa e em votação secreta)</p>` : ''}
 ${FRASE_SITUACAO[v.situacao] ? `<p class="nota">${esc(FRASE_SITUACAO[v.situacao])}</p>` : ''}
 <p>${seloFonte(e.url, 'PDF oficial')}</p>
@@ -85,7 +130,7 @@ export function paginaVotacao(pj, d, ctx = {}) {
   const corpo = `<h1>${esc(pj.rotulo)}</h1>
 ${x ? `<p class="explicacao">${esc(x.resumo)}</p><p class="partido">Tema: ${esc(TEMAS[x.tema] || 'Outros')}</p>` : aviso('Explicação em preparação. Abaixo, o texto oficial da Câmara.')}
 <section class="secao cartao"><h2>${esc(tipo.nome)}: o que é</h2><p>${esc(tipo.oQueE)}</p></section>
-<section class="secao cartao"><h2>Como foi a votação</h2>${pj.eventos.length ? `<ul class="eventos">${pj.eventos.map((e) => blocoEvento(e, pj, d, ctx, '../')).join('')}</ul>` : '<p>Sem votação registrada.</p>'}</section>
+<section class="secao cartao"><h2>Como foi a votação</h2>${pj.eventos.length ? `${avisoDeducao('../')}<ul class="eventos">${pj.eventos.map((e) => blocoEvento(e, pj, d, ctx, '../')).join('')}</ul>` : '<p>Sem votação registrada.</p>'}</section>
 <section class="secao cartao"><h2>Texto oficial</h2><p>${esc(pj.ementa)}</p><p class="partido">Autor: ${esc(pj.autor)}</p>${pj.url ? `<p>${seloFonte(pj.url, 'ficha na Câmara')}</p>` : ''}</section>
 <p><a href="../votacoes.html">← Todas as votações</a> · <a href="../fontes.html#votacoes">Como contamos os votos</a></p>`;
   return layout({
@@ -109,19 +154,20 @@ export function paginaVotacoes(d, ctx = {}) {
     const grupo = TIPOS[tipoProjeto(pj.rotulo)].grupo;
     const x = explicacaoDe(ctx.explicacoes, pj.rotulo, pj.ementa);
     const e = ultimo(pj);
-    const v = votosDoEvento(e, d.presenca, ctx.mesa, opcoesDe(pj));
+    const { v } = votosComFicha(e, pj, d, ctx);
+    const nota = v.divergencias.length ? 'Registros oficiais divergem; veja os detalhes na página da votação.' : NOTA_CARTAO[v.situacao];
     const texto = normalizar(`${pj.rotulo} ${pj.ementa} ${x ? x.resumo : ''} ${TEMAS[x && x.tema] || ''}`);
     return `<article class="cartao votacao" data-tipo="${grupo}" data-texto="${esc(texto)}">
 <h2 class="votacao-titulo">${slugs.get(pj) ? `<a href="votacao/${esc(slugs.get(pj))}.html">${esc(x ? x.resumo : pj.ementa)}</a>` : esc(x ? x.resumo : pj.ementa)}</h2>
 <p class="partido">${esc(pj.rotulo)}${x ? ` · ${esc(TEMAS[x.tema] || 'Outros')}` : ''}</p>
-<p class="resultado"><span class="data">${dataBR(e.data)}</span> ${esc(e.resultado)}${v.unanimidade ? ' <span class="etiqueta etiqueta-unanime">unanimidade</span>' : ''}</p>
-<p>${esc(contagem(v, rotulosVoto(pj))) || ''}${NOTA_CARTAO[v.situacao] ? ` <span class="nota">${NOTA_CARTAO[v.situacao]}</span>` : ''}</p>
+<p class="resultado"><span class="data">${dataBR(v.dataSessao)}</span> ${esc(e.resultado)}${v.unanimidade && !v.divergencias.length ? ' <span class="etiqueta etiqueta-unanime">unanimidade</span>' : ''}</p>
+<p>${esc(contagem(v, rotulosVoto(pj))) || ''}${nota ? ` <span class="nota">${nota}</span>` : ''}</p>
 </article>`;
   }).join('\n');
   const chips = [['todos', 'Todas'], ...Object.entries(GRUPOS_VOTACAO)].map(([k, nome]) => `<button type="button" class="chip" data-filtro-tipo="${k}" aria-pressed="${k === 'todos'}">${esc(nome)}</button>`).join('');
   const corpo = `<h1>Votações</h1>
 <p>${numero(projetos.length)} projetos e ${numero(totalEventos)} votações registradas no documento oficial da Câmara, com explicação em português simples. Abra uma votação para ver quem votou a favor, contra ou faltou.</p>
-${aviso('A Câmara publica só quem votou contra e quem faltou. "A favor" é deduzido apenas em votação de plenário com presença registrada no dia: são os presentes que não votaram contra nem faltaram à votação. <a href="fontes.html#votacoes">Veja a regra</a>.')}
+${avisoDeducao()}
 <div class="filtros-votacoes" hidden><div class="chips" role="group" aria-label="Tipo de votação">${chips}</div>
 <label for="filtro-votacoes" class="sr-only">Buscar votação</label><input id="filtro-votacoes" type="search" placeholder="Buscar por assunto ou número"><p id="contagem-votacoes" aria-live="polite"></p></div>
 <div id="lista-votacoes">${cartoes}</div>`;

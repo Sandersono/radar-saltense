@@ -200,4 +200,55 @@ assert.equal(numeroDoRotulo('Moções de Aplauso'), '');
 const pagPres = paginaVotacao(dPag.votacoes[0], { ...dPag, vereadores: [...dPag.vereadores, { id: 'davi', nome: 'Davi' }], presenca: { ...dPag.presenca, davi: { sessoes: [{ data: '2026-05-05', marca: 'P' }] } } }, { ...ctxPag, mesa });
 assert.ok(pagPres.includes('na eleição da Mesa e em votação secreta'));
 
+// Registros oficiais que divergem (revisão de 11/12/2026). Ficha do projeto no portal = outro registro da mesma votação.
+const { fichaDoEvento, chaveDaFicha } = await import('../src/regras/votos.js');
+const casar = (n) => ({ 'Ana Lima': 'ana', 'Bia Reis': 'bia' })[n] || null;
+// Ausência só na ficha: o nome sai do "a favor" deduzido
+const pjF = { rotulo: 'Veto Total ao Autógrafo nº 53/2025 – Projeto de Lei nº 53/2025', eventos: [{ data: '2026-05-05', resultado: 'Veto total aprovado por maioria de votos.', contra: ['bia'], ausentes: [] }] };
+assert.equal(chaveDaFicha(pjF), 'Lei Ordinária|53/2025');
+const fF = fichaDoEvento(pjF, pjF.eventos[0], 'Veto mantido por maioria de votos, sendo contrária a vereadora Bia Reis, com ausência da vereadora Ana Lima.', casar);
+assert.deepEqual([fF.placar, fF.contrarios, fF.ausentes], ['maioria', ['bia'], ['ana']]);
+const vF = votosDoEvento(pjF.eventos[0], presenca, null, { ficha: fF });
+assert.deepEqual([vF.aFavor, vF.semDeducao, vF.divergencias], [['davi'], ['ana'], [{ tipo: 'ausente-ficha', ids: ['ana'] }]]);
+// Placar: o documento diz unanimidade, a ficha diz maioria com voto contrário (vale também em comissão)
+const pjC = { rotulo: 'Projeto de Lei nº 12/2026', eventos: [{ data: '2026-05-06', resultado: 'Projeto aprovado por unanimidade de votos na Comissão Mista', contra: [], ausentes: [] }] };
+const fC = fichaDoEvento(pjC, pjC.eventos[0], 'Projeto aprovado por maioria de votos, com voto contrário da vereadora Bia Reis, na 02ª Reunião de Comissão Mista, realizada no dia 06.05.2026.', casar);
+const vC = votosDoEvento(pjC.eventos[0], presenca, null, { ficha: fC });
+assert.deepEqual([vC.situacao, vC.unanimidade, vC.divergencias.map((x) => x.tipo)], ['comissao', false, ['placar', 'contra']]);
+// Registro de artigo ou emenda não é comparado com a frase do projeto na ficha
+assert.equal(fichaDoEvento(pjC, { data: '2026-05-06', resultado: 'Art. 2º aprovado por unanimidade' }, 'Projeto aprovado por maioria de votos no dia 06.05.2026.', casar).frase, null);
+// Presença contradiz o documento: voto contra de quem a lista marca falta
+assert.deepEqual(votosDoEvento({ ...ev, contra: ['caio'] }, presenca, mesa).divergencias, [{ tipo: 'presenca', ids: ['caio'] }]);
+// Data: dia do documento sem lista de presença; o dia vizinho só vale quando a frase da ficha sobre o mesmo tipo de registro o cita
+const evD = { data: '2026-05-06', resultado: 'Art 1: veto mantido (', contra: ['bia'], ausentes: [] };
+const pjD = { rotulo: 'Veto Autógrafo nº 9/2026 (PL nº 9/2026)', eventos: [evD, { ...evD, resultado: 'Art 2: veto mantido (' }] };
+const fichaD = (solucao) => fichaDoEvento(pjD, evD, solucao, casar);
+const vD = votosDoEvento(evD, presenca, null, { ficha: fichaD('Projeto aprovado por unanimidade de votos na reunião realizada no dia 07.04.2026. Solução Final do Veto - Pauta da 14ª Reunião Ordinária realizada em 05.05.2026 Art 1: veto mantido Art 2: veto mantido') });
+assert.deepEqual([vD.situacao, vD.dataSessao, vD.dataAjustada, vD.aFavor], ['completa', '2026-05-05', true, ['ana', 'davi']]);
+assert.equal(votosDoEvento(evD, presenca, null).situacao, 'sem-presenca');
+// A frase com o dia vizinho é do projeto, não do veto; ou a ficha cita o próprio dia do documento: não ajusta
+assert.equal(fichaD('Projeto aprovado por unanimidade de votos na reunião realizada no dia 05.05.2026.').dataFicha, null);
+assert.equal(fichaD('Veto mantido na reunião realizada no dia 05.05.2026. Veto mantido na reunião realizada no dia 06.05.2026.').dataFicha, null);
+// Lista de nomes da ficha que não casa inteira com vereadores fica null (não comparada)
+assert.equal(fichaDoEvento(pjF, pjF.eventos[0], 'Veto mantido por maioria de votos, sendo contrários os vereadores Bia Reis e Zeca Um.', casar).contrarios, null);
+// Ficha com a aprovação do projeto e o veto: cada evento só é comparado com a frase do seu tipo
+const duasFrases = 'Projeto aprovado por unanimidade de votos. Veto mantido por maioria de votos.';
+const evP = { data: '2026-04-07', resultado: 'Projeto aprovado por unanimidade de votos' };
+assert.equal(fichaDoEvento(pjF, pjF.eventos[0], duasFrases, casar).placar, 'maioria');
+assert.equal(fichaDoEvento({ rotulo: 'Projeto de Lei nº 53/2025', eventos: [evP] }, evP, duasFrases, casar).placar, 'unanimidade');
+// Projeto de lei complementar divide a categoria e a numeração com os projetos de lei no portal: só vale a ficha de ementa igual
+const { escolherFicha } = await import('../src/regras/votos.js');
+const plc = { rotulo: 'Projeto de Lei Complementar nº 50/2025', ementa: 'Acrescenta o Título V-A ao Código Tributário Municipal para instituir a Contribuição' };
+assert.equal(escolherFicha(plc, [{ id: 1, ementa: 'Dá nome a uma rua do Jardim das Nações' }]), null);
+assert.equal(escolherFicha(plc, [{ id: 1, ementa: 'Dá nome a uma rua do Jardim das Nações' }, { id: 2, ementa: 'Acrescenta o Título V-A ao Código Tributário Municipal para instituir a Contribuição para o Custeio' }]).id, 2);
+// Página: aviso da dedução em toda votação; divergência no lugar do placar fechado, com a frase e o link da ficha
+assert.ok(pagMocao.includes('Presença na lista não garante presença na hora do voto'));
+const pjDiv = { rotulo: 'Moção nº 12/2026', ementa: 'Moção de Apoio', autor: 'Ana', url: '', eventos: [{ data: '2026-05-05', turno: '', resultado: 'Moção aprovada por maioria de votos', contra: ['bia'], ausentes: [], url: 'https://pdf' }] };
+const dDiv = { ...dPag, vereadores: [{ id: 'ana', nome: 'Ana Lima' }, { id: 'bia', nome: 'Bia Reis' }], votacoes: [pjDiv], proposituras: [{ id: '9', categoria: 'Moção', numero: '12', data: '2026-04-01', solucao: 'Moção aprovada por maioria de votos, sendo contrária a vereadora Bia Reis, com ausência da vereadora Ana Lima, na 14ª Reunião Ordinária realizada no dia 05.05.2026.' }] };
+const ctxDiv = { explicacoes: arq, mesa: null, slugs: slugsDosProjetos(dDiv.votacoes) };
+const pagDiv = paginaVotacao(pjDiv, dDiv, ctxDiv);
+assert.ok(pagDiv.includes('Registros oficiais divergem') && pagDiv.includes('Sem voto deduzido') && pagDiv.includes('P78_ID_PROJETO:9'));
+const listaDiv = paginaVotacoes(dDiv, ctxDiv);
+assert.ok(listaDiv.includes('Registros oficiais divergem') && !listaDiv.includes('1 contra'));
+
 console.log('ok: votos');
