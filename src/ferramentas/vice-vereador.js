@@ -11,9 +11,11 @@ import { ocultarDocumentos } from '../util/texto.js';
 
 const ANOS = [2021, 2022, 2023, 2024];
 // Como o portal escreve o nome nas fichas desse período (conferido em 11/12/2026).
-const GRAFIAS = ['Fabio Jorge Rodrigues', 'Fabio Jorge'];
-// Assinatura que não identifica a pessoa: fica de fora da conta e a página avisa quantas são.
-const AMBIGUAS = ['Fabio'];
+// "Fabio" sozinho entra porque a legislatura de 2021 a 2024 só tem um vereador com esse nome (eleitos e suplentes
+// de 2020 no TSE que aparecem como autores); assim o número bate com o da página do mandato (mandato-2021-2024.html).
+const GRAFIAS = ['Fabio Jorge Rodrigues', 'Fabio Jorge', 'Fabio'];
+// Assinatura que não identifica a pessoa: fica de fora da conta e a página avisa quantas são. Hoje, nenhuma.
+const AMBIGUAS = [];
 const SAIDA = 'data/referencia/vice-vereador.json';
 
 const porAno = await coletarProposituras(ANOS, new Date().getFullYear());

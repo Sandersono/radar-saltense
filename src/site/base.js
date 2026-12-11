@@ -131,7 +131,7 @@ export const trilhaJsonLd = (trilha) => ({
 
 // Rodapé com todas as seções. Página que não foi gerada nesta rodada (sem dado) sai da lista.
 const SECOES = [
-  ['index.html#vereadores', 'Vereadores'], ['camara.html', 'Câmara'], ['prefeitura.html', 'Prefeitura'], ['prefeito.html', 'Prefeito'], ['vice-prefeito.html', 'Vice-prefeito'], ['obras.html', 'Obras'],
+  ['index.html#vereadores', 'Vereadores'], ['camara.html', 'Câmara'], ['prefeitura.html', 'Prefeitura'], ['prefeito.html', 'Prefeito'], ['vice-prefeito.html', 'Vice-prefeito'], ['mandato-2021-2024.html', 'Mandato 2021 a 2024'], ['obras.html', 'Obras'],
   ['gastos.html', 'Gastos'], ['origem.html', 'De onde vem o dinheiro'], ['impostometro.html', 'Impostos'], ['promessas.html', 'Promessas'],
   ['votacoes.html', 'Votações'], ['bairros.html', 'Bairros'], ['semana.html', 'Resumo da semana'],
 ];

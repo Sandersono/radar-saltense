@@ -82,6 +82,7 @@ export const PAGINAS_LLMS = [
   ['prefeitura.html', 'Prefeitura', 'Promessas do plano de governo, obras, compras no PNCP e a nota do TCE-SP (IEGM).'],
   ['prefeito.html', 'Prefeito', 'Projetos que a Prefeitura enviou à Câmara, vetos votados, campanha de 2024, candidaturas e bens declarados ao TSE.'],
   ['vice-prefeito.html', 'Vice-prefeito', 'Candidaturas, resultado nas eleições e bens declarados ao TSE.'],
+  ['mandato-2021-2024.html', 'Mandato de 2021 a 2024', 'Raio-X do mandato encerrado: quem se elegeu para prefeito e vice, receita e despesa ano a ano e as propostas de cada vereador.'],
   ['obras.html', 'Obras', 'Obras da Prefeitura e do SAAE: licitações, contratos, obras federais e paralisadas, com a fonte de cada situação.'],
   ['impostometro.html', 'Impostos', 'Quanto Salto arrecada no ano, mês a mês, pelos dados do TCE-SP.'],
   ['gastos.html', 'Gastos', 'Raio-X dos gastos: por órgão, por área e as empresas que mais receberam.'],

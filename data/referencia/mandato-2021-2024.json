@@ -1,0 +1,787 @@
+{
+  "periodo": {
+    "inicio": 2021,
+    "fim": 2024
+  },
+  "eleicao": 2020,
+  "coletadoEm": "2026-12-11T12:13:03.549Z",
+  "fontes": {
+    "tse": "https://divulgacandcontas.tse.jus.br/divulga/",
+    "camara": "https://cmsalto.sisvetor.com.br/ords/cmsalto/f?p=742:92",
+    "tce": "https://transparencia.tce.sp.gov.br/"
+  },
+  "governo": {
+    "prefeito": {
+      "id": "laerte-sonsin-junior",
+      "nome": "Laerte Sonsin Júnior",
+      "apelido": "Laerte Sonsin",
+      "partido": "PL",
+      "coligacao": "Renovação Em Dobro",
+      "resultado": "Eleito",
+      "registro": "Deferido",
+      "link": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/SUDESTE/SP/2030402020/250000637681/2020/70050",
+      "bens": {
+        "total": 710000,
+        "itens": 6,
+        "porTipo": [
+          {
+            "tipo": "Casa",
+            "valor": 350000
+          },
+          {
+            "tipo": "Terreno",
+            "valor": 185000
+          },
+          {
+            "tipo": "Depósito bancário em conta corrente no País",
+            "valor": 80000
+          },
+          {
+            "tipo": "Sala ou conjunto",
+            "valor": 70000
+          },
+          {
+            "tipo": "Veículo automotor terrestre: caminhão, automóvel, moto, etc.",
+            "valor": 25000
+          }
+        ]
+      }
+    },
+    "vice": {
+      "id": "edemilson-pereira-dos-santos",
+      "nome": "Edemilson Pereira dos Santos",
+      "apelido": "Edemilson Santos",
+      "partido": "PODE",
+      "coligacao": "Renovação Em Dobro",
+      "resultado": "Eleito",
+      "registro": "Deferido",
+      "link": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/SUDESTE/SP/2030402020/250000637680/2020/70050",
+      "bens": {
+        "total": 60500,
+        "itens": 3,
+        "porTipo": [
+          {
+            "tipo": "Veículo automotor terrestre: caminhão, automóvel, moto, etc.",
+            "valor": 38000
+          },
+          {
+            "tipo": "Outras participações societárias",
+            "valor": 22500
+          }
+        ]
+      }
+    }
+  },
+  "vereadores": [
+    {
+      "id": "cicero-granjeiro-landim",
+      "nome": "Cícero Granjeiro Landim",
+      "apelido": "Cícero Landim",
+      "partido": "PL",
+      "coligacao": "Pl",
+      "resultado": "Eleito por média",
+      "registro": "Deferido",
+      "link": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/SUDESTE/SP/2030402020/250000638611/2020/70050",
+      "bens": {
+        "total": 905000,
+        "itens": 6,
+        "porTipo": [
+          {
+            "tipo": "Casa",
+            "valor": 720000
+          },
+          {
+            "tipo": "Depósito bancário em conta corrente no País",
+            "valor": 100000
+          },
+          {
+            "tipo": "Veículo automotor terrestre: caminhão, automóvel, moto, etc.",
+            "valor": 67000
+          },
+          {
+            "tipo": "Outros créditos e poupança vinculados",
+            "valor": 18000
+          }
+        ]
+      },
+      "suplente": false,
+      "propostas": {
+        "total": 262,
+        "melhoria": 145,
+        "cobranca": 72,
+        "homenagem": 17,
+        "lei": 20,
+        "outros": 8,
+        "emCoautoria": 30,
+        "primeira": "2021-04-13",
+        "ultima": "2024-10-29"
+      }
+    },
+    {
+      "id": "antonio-cordeiro-dos-santos",
+      "nome": "Antonio Cordeiro dos Santos",
+      "apelido": "Cordeiro",
+      "partido": "PT",
+      "coligacao": "Pt",
+      "resultado": "Eleito por média",
+      "registro": "Deferido",
+      "link": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/SUDESTE/SP/2030402020/250000678250/2020/70050",
+      "bens": {
+        "total": 882915.54,
+        "itens": 9,
+        "porTipo": [
+          {
+            "tipo": "Casa",
+            "valor": 400000
+          },
+          {
+            "tipo": "Terreno",
+            "valor": 280000
+          },
+          {
+            "tipo": "Dinheiro em espécie - moeda nacional",
+            "valor": 100000
+          },
+          {
+            "tipo": "Benfeitorias",
+            "valor": 80000
+          },
+          {
+            "tipo": "Veículo automotor terrestre: caminhão, automóvel, moto, etc.",
+            "valor": 22000
+          },
+          {
+            "tipo": "Outras aplicações e Investimentos",
+            "valor": 915.54
+          }
+        ]
+      },
+      "suplente": false,
+      "propostas": {
+        "total": 592,
+        "melhoria": 282,
+        "cobranca": 278,
+        "homenagem": 7,
+        "lei": 22,
+        "outros": 3,
+        "emCoautoria": 48,
+        "primeira": "2021-02-02",
+        "ultima": "2024-07-02"
+      }
+    },
+    {
+      "id": "daniel-fraga-moreira-bertani",
+      "nome": "Daniel Fraga Moreira Bertani",
+      "apelido": "Dr Daniel Bertani Veterinário",
+      "partido": "PODE",
+      "coligacao": "Pode",
+      "resultado": "Eleito por média",
+      "registro": "Deferido",
+      "link": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/SUDESTE/SP/2030402020/250000638585/2020/70050",
+      "bens": {
+        "total": 168317.13,
+        "itens": 4,
+        "porTipo": [
+          {
+            "tipo": "Terreno",
+            "valor": 70000
+          },
+          {
+            "tipo": "Veículo automotor terrestre: caminhão, automóvel, moto, etc.",
+            "valor": 47000
+          },
+          {
+            "tipo": "Casa",
+            "valor": 41317.13
+          },
+          {
+            "tipo": "Outras participações societárias",
+            "valor": 10000
+          }
+        ]
+      },
+      "suplente": false,
+      "propostas": {
+        "total": 213,
+        "melhoria": 86,
+        "cobranca": 88,
+        "homenagem": 5,
+        "lei": 29,
+        "outros": 5,
+        "emCoautoria": 52,
+        "primeira": "2021-01-29",
+        "ultima": "2024-06-04"
+      }
+    },
+    {
+      "id": "edival-pereira-rosa",
+      "nome": "Edival Pereira Rosa",
+      "apelido": "Edival Preto",
+      "partido": "DEM",
+      "coligacao": "Dem",
+      "resultado": "Eleito por média",
+      "registro": "Deferido",
+      "link": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/SUDESTE/SP/2030402020/250001036734/2020/70050",
+      "bens": {
+        "total": 411023.72,
+        "itens": 3,
+        "porTipo": [
+          {
+            "tipo": "Casa",
+            "valor": 382259.72
+          },
+          {
+            "tipo": "Veículo automotor terrestre: caminhão, automóvel, moto, etc.",
+            "valor": 28764
+          }
+        ]
+      },
+      "suplente": false,
+      "propostas": {
+        "total": 261,
+        "melhoria": 188,
+        "cobranca": 61,
+        "homenagem": 2,
+        "lei": 8,
+        "outros": 2,
+        "emCoautoria": 24,
+        "primeira": "2021-02-02",
+        "ultima": "2024-04-09"
+      }
+    },
+    {
+      "id": "ezequiel-de-souza-damasceno",
+      "nome": "Ezequiel de Souza Damasceno",
+      "apelido": "Kiel",
+      "partido": "PP",
+      "coligacao": "Pp",
+      "resultado": "Eleito por QP",
+      "registro": "Deferido",
+      "link": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/SUDESTE/SP/2030402020/250001197804/2020/70050",
+      "bens": {
+        "total": 350000,
+        "itens": 3,
+        "porTipo": [
+          {
+            "tipo": "Terreno",
+            "valor": 200000
+          },
+          {
+            "tipo": "Prédio comercial",
+            "valor": 150000
+          }
+        ]
+      },
+      "suplente": false,
+      "propostas": {
+        "total": 195,
+        "melhoria": 139,
+        "cobranca": 27,
+        "homenagem": 5,
+        "lei": 23,
+        "outros": 1,
+        "emCoautoria": 13,
+        "primeira": "2021-02-02",
+        "ultima": "2024-11-11"
+      }
+    },
+    {
+      "id": "jose-benedito-de-carvalho",
+      "nome": "Jose Benedito de Carvalho",
+      "apelido": "Macaia",
+      "partido": "SOLIDARIEDADE",
+      "coligacao": "Solidariedade",
+      "resultado": "Eleito por média",
+      "registro": "Deferido",
+      "link": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/SUDESTE/SP/2030402020/250001200821/2020/70050",
+      "bens": {
+        "total": 667398.23,
+        "itens": 3,
+        "porTipo": [
+          {
+            "tipo": "Casa",
+            "valor": 634137.23
+          },
+          {
+            "tipo": "Veículo automotor terrestre: caminhão, automóvel, moto, etc.",
+            "valor": 33261
+          }
+        ]
+      },
+      "suplente": false,
+      "propostas": {
+        "total": 570,
+        "melhoria": 498,
+        "cobranca": 48,
+        "homenagem": 6,
+        "lei": 14,
+        "outros": 4,
+        "emCoautoria": 41,
+        "primeira": "2021-02-02",
+        "ultima": "2024-12-10"
+      }
+    },
+    {
+      "id": "marcio-conrado",
+      "nome": "Márcio Conrado",
+      "apelido": "Márcio Conrado",
+      "partido": "PODE",
+      "coligacao": "Pode",
+      "resultado": "Eleito por QP",
+      "registro": "Deferido",
+      "link": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/SUDESTE/SP/2030402020/250000638579/2020/70050",
+      "bens": {
+        "total": 320970,
+        "itens": 3,
+        "porTipo": [
+          {
+            "tipo": "Casa",
+            "valor": 250000
+          },
+          {
+            "tipo": "Outras participações societárias",
+            "valor": 70970
+          }
+        ]
+      },
+      "suplente": false,
+      "propostas": {
+        "total": 55,
+        "melhoria": 25,
+        "cobranca": 21,
+        "homenagem": 1,
+        "lei": 7,
+        "outros": 1,
+        "emCoautoria": 6,
+        "primeira": "2021-01-04",
+        "ultima": "2024-07-30"
+      }
+    },
+    {
+      "id": "henrique-balseiros-chamosa-neto",
+      "nome": "Henrique Balseiros Chamosa Neto",
+      "apelido": "Prof Henrique Balseiros",
+      "partido": "PL",
+      "coligacao": "Pl",
+      "resultado": "Eleito por QP",
+      "registro": "Deferido",
+      "link": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/SUDESTE/SP/2030402020/250000638626/2020/70050",
+      "bens": {
+        "total": 37000,
+        "itens": 1,
+        "porTipo": [
+          {
+            "tipo": "Outros créditos e poupança vinculados",
+            "valor": 37000
+          }
+        ]
+      },
+      "suplente": false,
+      "propostas": {
+        "total": 1044,
+        "melhoria": 753,
+        "cobranca": 257,
+        "homenagem": 5,
+        "lei": 26,
+        "outros": 3,
+        "emCoautoria": 29,
+        "primeira": "2021-02-17",
+        "ultima": "2024-12-10"
+      }
+    },
+    {
+      "id": "fabio-jorge-rodrigues",
+      "nome": "Fabio Jorge Rodrigues",
+      "apelido": "Prof. Fabio Jorge",
+      "partido": "PSD",
+      "coligacao": "Psd",
+      "resultado": "Eleito por QP",
+      "registro": "Deferido",
+      "link": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/SUDESTE/SP/2030402020/250001036370/2020/70050",
+      "bens": {
+        "total": 38000,
+        "itens": 1,
+        "porTipo": [
+          {
+            "tipo": "Veículo automotor terrestre: caminhão, automóvel, moto, etc.",
+            "valor": 38000
+          }
+        ]
+      },
+      "suplente": false,
+      "propostas": {
+        "total": 739,
+        "melhoria": 574,
+        "cobranca": 117,
+        "homenagem": 11,
+        "lei": 31,
+        "outros": 6,
+        "emCoautoria": 50,
+        "primeira": "2021-02-09",
+        "ultima": "2024-11-19"
+      }
+    },
+    {
+      "id": "alessandro-dernival-da-silva",
+      "nome": "Alessandro Dernival da Silva",
+      "apelido": "Sandro Palhaço",
+      "partido": "PATRIOTA",
+      "coligacao": "Patriota",
+      "resultado": "Eleito por média",
+      "registro": "Deferido",
+      "link": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/SUDESTE/SP/2030402020/250000673364/2020/70050",
+      "bens": {
+        "total": 0,
+        "itens": 0,
+        "porTipo": []
+      },
+      "suplente": false,
+      "propostas": {
+        "total": 393,
+        "melhoria": 364,
+        "cobranca": 16,
+        "homenagem": 4,
+        "lei": 7,
+        "outros": 2,
+        "emCoautoria": 25,
+        "primeira": "2021-02-09",
+        "ultima": "2024-09-17"
+      }
+    },
+    {
+      "id": "vinicius-saudino-de-moraes",
+      "nome": "Vinicius Saudino de Moraes",
+      "apelido": "Vinicius Saudino",
+      "partido": "PSD",
+      "coligacao": "Psd",
+      "resultado": "Eleito por média",
+      "registro": "Deferido",
+      "link": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/SUDESTE/SP/2030402020/250001036367/2020/70050",
+      "bens": {
+        "total": 83000,
+        "itens": 2,
+        "porTipo": [
+          {
+            "tipo": "Apartamento",
+            "valor": 56000
+          },
+          {
+            "tipo": "Veículo automotor terrestre: caminhão, automóvel, moto, etc.",
+            "valor": 27000
+          }
+        ]
+      },
+      "suplente": false,
+      "propostas": {
+        "total": 769,
+        "melhoria": 477,
+        "cobranca": 221,
+        "homenagem": 11,
+        "lei": 53,
+        "outros": 7,
+        "emCoautoria": 47,
+        "primeira": "2021-01-11",
+        "ultima": "2024-11-19"
+      }
+    },
+    {
+      "id": "gideon-tavares",
+      "nome": "Gideon Tavares",
+      "apelido": "Gideon Tavares",
+      "partido": "PODE",
+      "coligacao": "Pode",
+      "resultado": "Suplente",
+      "registro": "Deferido",
+      "link": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/SUDESTE/SP/2030402020/250000638574/2020/70050",
+      "bens": {
+        "total": 0,
+        "itens": 0,
+        "porTipo": []
+      },
+      "suplente": true,
+      "propostas": {
+        "total": 859,
+        "melhoria": 636,
+        "cobranca": 192,
+        "homenagem": 8,
+        "lei": 15,
+        "outros": 8,
+        "emCoautoria": 15,
+        "primeira": "2021-06-15",
+        "ultima": "2024-12-10"
+      }
+    },
+    {
+      "id": "michel-oliveira-rodrigues-da-silva",
+      "nome": "Michel Oliveira Rodrigues da Silva",
+      "apelido": "Chell Oliveira",
+      "partido": "PT",
+      "coligacao": "Pt",
+      "resultado": "Suplente",
+      "registro": "Deferido",
+      "link": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/SUDESTE/SP/2030402020/250000678244/2020/70050",
+      "bens": {
+        "total": 29360.89,
+        "itens": 1,
+        "porTipo": [
+          {
+            "tipo": "Terreno",
+            "valor": 29360.89
+          }
+        ]
+      },
+      "suplente": true,
+      "propostas": {
+        "total": 56,
+        "melhoria": 32,
+        "cobranca": 20,
+        "homenagem": 2,
+        "lei": 2,
+        "outros": 0,
+        "emCoautoria": 1,
+        "primeira": "2021-07-07",
+        "ultima": "2021-08-10"
+      }
+    }
+  ],
+  "camara": {
+    "total": 5739,
+    "porGrupo": {
+      "melhoria": 4194,
+      "cobranca": 1301,
+      "homenagem": 55,
+      "lei": 167,
+      "outros": 22
+    },
+    "porAno": {
+      "2021": {
+        "total": 1314,
+        "melhoria": 894,
+        "cobranca": 339,
+        "homenagem": 9,
+        "lei": 65,
+        "outros": 7
+      },
+      "2022": {
+        "total": 1176,
+        "melhoria": 805,
+        "cobranca": 314,
+        "homenagem": 6,
+        "lei": 46,
+        "outros": 5
+      },
+      "2023": {
+        "total": 2098,
+        "melhoria": 1522,
+        "cobranca": 500,
+        "homenagem": 27,
+        "lei": 42,
+        "outros": 7
+      },
+      "2024": {
+        "total": 1151,
+        "melhoria": 973,
+        "cobranca": 148,
+        "homenagem": 13,
+        "lei": 14,
+        "outros": 3
+      }
+    },
+    "executivo": 173,
+    "assinaturasSemDono": 0
+  },
+  "dinheiro": {
+    "receitas": {
+      "2021": {
+        "meses": 12,
+        "total": 472909254.32,
+        "impostos": 133958138.97,
+        "grupos": {
+          "outras": 20725382.94,
+          "impostos": 133958138.97,
+          "uniao": 85539157.81,
+          "estado": 148129726.34,
+          "fundeb": 55094450.04,
+          "saae": 29462398.22
+        }
+      },
+      "2022": {
+        "meses": 12,
+        "total": 562935198.83,
+        "impostos": 150221784.72,
+        "grupos": {
+          "estado": 179690806.5,
+          "impostos": 150221784.72,
+          "saae": 34612090,
+          "outras": 29360207.57,
+          "fundeb": 62609913.01,
+          "uniao": 106289377.03,
+          "emprestimos": 151020
+        }
+      },
+      "2023": {
+        "meses": 12,
+        "total": 609710274.95,
+        "impostos": 168031786.9,
+        "grupos": {
+          "impostos": 168031786.9,
+          "outras": 29378132.1,
+          "estado": 185689024.99,
+          "fundeb": 65810877.99,
+          "uniao": 116057965.11,
+          "saae": 37755819.88,
+          "emprestimos": 6986667.98
+        }
+      },
+      "2024": {
+        "meses": 12,
+        "total": 717746410.08,
+        "impostos": 191344717.14,
+        "grupos": {
+          "outras": 19802201.34,
+          "estado": 198205895.66,
+          "impostos": 191344717.14,
+          "uniao": 133660742.99,
+          "fundeb": 79538333.75,
+          "saae": 56041030.45,
+          "emprestimos": 39153488.75
+        }
+      }
+    },
+    "despesas": {
+      "2021": {
+        "meses": 12,
+        "total": 404493692.37,
+        "porOrgao": {
+          "prefeitura": 371457575.56,
+          "camara": 4321735.23,
+          "saae": 28714381.58
+        },
+        "porGrupo": {
+          "empresas": 198356083.32,
+          "publicos": 203787010.36,
+          "pessoas": 2350598.69
+        }
+      },
+      "2022": {
+        "meses": 12,
+        "total": 489565404.67,
+        "porOrgao": {
+          "prefeitura": 449146276.07,
+          "camara": 4898683.25,
+          "saae": 35520445.35
+        },
+        "porGrupo": {
+          "empresas": 237839295.06,
+          "publicos": 249124516.93,
+          "pessoas": 2601592.68
+        }
+      },
+      "2023": {
+        "meses": 12,
+        "total": 657121945.43,
+        "porOrgao": {
+          "prefeitura": 612547473.07,
+          "camara": 6485604.08,
+          "saae": 38088868.28
+        },
+        "porGrupo": {
+          "empresas": 302051066.86,
+          "publicos": 350299798.9,
+          "pessoas": 4771079.67
+        }
+      },
+      "2024": {
+        "meses": 12,
+        "total": 696360274.67,
+        "porOrgao": {
+          "prefeitura": 636784936.41,
+          "camara": 6805170.08,
+          "saae": 52770168.18
+        },
+        "porGrupo": {
+          "empresas": 339904847.06,
+          "publicos": 352934167.08,
+          "pessoas": 3521260.53
+        }
+      }
+    },
+    "topEmpresas": [
+      {
+        "cnpj": "21147808000176",
+        "nome": "CSO AMBIENTAL DE SALTO SPE SA",
+        "total": 171611806.7
+      },
+      {
+        "cnpj": "12043445000804",
+        "nome": "INSTITUTO DE GESTAO ADMINISTRACAO E TREINAMENTO EM SAUDE IGATS",
+        "total": 118800218.56
+      },
+      {
+        "cnpj": "12043445000138",
+        "nome": "INSTITUTO DE GESTAO ADMINISTRACAO E TREINAMENTO EM SAUDE IGATS",
+        "total": 86926116.58
+      },
+      {
+        "cnpj": "04172213000151",
+        "nome": "COMPANHIA PIRATININGA DE FORCA E LUZ",
+        "total": 49263204.95
+      },
+      {
+        "cnpj": "69144434000161",
+        "nome": "SANCETUR SANTA CECILIA TURISMO LTDA",
+        "total": 36921577.82
+      },
+      {
+        "cnpj": "09445502000109",
+        "nome": "SOLUCOES SERVICOS TERCEIRIZADOS EIRELI",
+        "total": 28454273.21
+      },
+      {
+        "cnpj": "50351626000110",
+        "nome": "BENEFICENCIA HOSPITALAR DE CESARIO LANGE",
+        "total": 27687494.32
+      },
+      {
+        "cnpj": "57623761000117",
+        "nome": "DNP TERRAPLANAGEM E PAVIMENTADORA FORESTO LTDA",
+        "total": 20503737.1
+      },
+      {
+        "cnpj": "21998472000155",
+        "nome": "AQUAMEC INDUSTRIA E COMERCIO DE EQUIPAMENTOS S/A",
+        "total": 19000000
+      },
+      {
+        "cnpj": "21922507000172",
+        "nome": "MEGA VALE ADMINISTRADORA DE CARTOES E SERVICOS LTDA",
+        "total": 15984492.17
+      },
+      {
+        "cnpj": "10470642000108",
+        "nome": "SIANET DATACENTER PROVEDORES LTDA ME",
+        "total": 15531927.05
+      },
+      {
+        "cnpj": "07267476001619",
+        "nome": "INSTITUTO BRASILEIRO DE DESENVOLVIMENTO DA ADMINISTRACAO HOSPITALAR IBDAH",
+        "total": 14149281.14
+      },
+      {
+        "cnpj": "13734857000187",
+        "nome": "GOTALIMPA PRODUTOS E SERVICOS DE LIMPEZA LTDA",
+        "total": 13811200.21
+      },
+      {
+        "cnpj": "03802330000199",
+        "nome": "CONSTRUDAHER CONSTRUCOES LTDA",
+        "total": 12944394.73
+      },
+      {
+        "cnpj": "48211585000115",
+        "nome": "SOCIEDADE BENEFICENTE CAMINHO DE DAMASCO",
+        "total": 12689935.56
+      }
+    ]
+  }
+}

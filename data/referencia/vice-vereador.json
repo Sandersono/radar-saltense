@@ -1,28 +1,29 @@
 {
   "fonte": "https://cmsalto.sisvetor.com.br/ords/cmsalto/f?p=742:92",
-  "coletadoEm": "2026-12-11T11:43:12.230Z",
+  "coletadoEm": "2026-12-11T12:08:16.558Z",
   "periodo": {
     "inicio": 2021,
     "fim": 2024
   },
   "grafias": [
     "Fabio Jorge Rodrigues",
-    "Fabio Jorge"
+    "Fabio Jorge",
+    "Fabio"
   ],
-  "foraPorGrafia": 3,
-  "total": 736,
+  "foraPorGrafia": 0,
+  "total": 739,
   "porGrupo": {
     "melhoria": 574,
-    "cobranca": 115,
+    "cobranca": 117,
     "homenagem": 11,
     "lei": 31,
-    "outros": 5
+    "outros": 6
   },
   "porAno": {
     "2021": {
-      "total": 125,
+      "total": 127,
       "melhoria": 70,
-      "cobranca": 43,
+      "cobranca": 45,
       "homenagem": 1,
       "lei": 10,
       "outros": 1
@@ -36,12 +37,12 @@
       "outros": 2
     },
     "2023": {
-      "total": 109,
+      "total": 110,
       "melhoria": 73,
       "cobranca": 23,
       "homenagem": 3,
       "lei": 8,
-      "outros": 2
+      "outros": 3
     },
     "2024": {
       "total": 438,
@@ -52,7 +53,7 @@
       "outros": 0
     }
   },
-  "emCoautoria": 47,
+  "emCoautoria": 50,
   "primeira": "2021-02-09",
   "ultima": "2024-11-19",
   "leis": [

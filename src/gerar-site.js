@@ -12,6 +12,7 @@ import { paginaOrigem } from './site/origem.js';
 import { paginaCamara } from './site/camara.js';
 import { paginaPrefeitura } from './site/prefeitura.js';
 import { paginaMandatario, CARGOS } from './site/mandatario.js';
+import { paginaMandatoAnterior, temMandato, caminhoMandato } from './site/mandato-anterior.js';
 import { paginaFontes } from './site/fontes.js';
 import { paginaSemana, paginaSemanaArquivo, semanaVazia } from './site/semana.js';
 import { atualizarSemanas, hojeSP } from './regras/semana.js';
@@ -54,6 +55,8 @@ export const ARQUIVO_OFICIAIS = 'data/referencia/bairros-oficiais.json';
 export const ARQUIVO_TSE = 'data/referencia/tse-candidatos.json';
 // Mandato de vereador do vice-prefeito (2021 a 2024), gravado por src/ferramentas/vice-vereador.js.
 export const ARQUIVO_VICE_VEREADOR = 'data/referencia/vice-vereador.json';
+// Raio-X de mandatos encerrados, gravado por src/ferramentas/mandato-anterior.js.
+export const ARQUIVOS_MANDATOS = { 'mandato-2021-2024.html': 'data/referencia/mandato-2021-2024.json' };
 
 async function lerJson(caminho) {
   try { return JSON.parse(await readFile(caminho, 'utf8')); } catch (e) { if (e.code === 'ENOENT') return null; throw e; }
@@ -105,12 +108,22 @@ export async function gerarSite(d, destino, semanasSalvas = null, { lastmod: arq
   let mandatoVice = null;
   try { mandatoVice = await lerJson(ARQUIVO_VICE_VEREADOR); } catch (e) { avisar(`Mandato de vereador do vice: ${ARQUIVO_VICE_VEREADOR} ilegível (${e.message}); a seção não sai.`); }
   const temMandatario = (k) => Boolean(pessoasTse[k] && Array.isArray(pessoasTse[k].eleicoes) && pessoasTse[k].eleicoes.length);
+  // Mandatos encerrados: sem o arquivo (ou com ele ilegível), a página não sai e os links somem.
+  const mandatosAnteriores = {};
+  for (const [caminho, arquivo] of Object.entries(ARQUIVOS_MANDATOS)) {
+    try {
+      const m = await lerJson(arquivo);
+      if (temMandato(m) && caminhoMandato(m) === caminho) mandatosAnteriores[caminho] = m;
+      else if (m) avisar(`Mandato anterior: ${arquivo} com formato inesperado; ${caminho} não gerado.`);
+    } catch (e) { avisar(`Mandato anterior: ${arquivo} ilegível (${e.message}); ${caminho} não gerado.`); }
+  }
 
   // Páginas que não saem nesta rodada somem do rodapé e das listas (links nunca quebram).
   const ausentes = [
     !d.promessas && 'promessas.html', !d.receitas && 'impostometro.html', !d.origem && 'origem.html', !d.gastos && 'gastos.html',
     !artigos.length && 'entenda.html', !faq.length && 'perguntas-frequentes.html',
     ...Object.entries(CARGOS).map(([k, c]) => !temMandatario(k) && c.caminho),
+    ...Object.keys(ARQUIVOS_MANDATOS).map((c) => !mandatosAnteriores[c] && c),
   ].filter(Boolean);
   const existentes = new Set(artigos.map((a) => `entenda/${a.slug}.html`));
   definirPaginasAusentes(ausentes);
@@ -202,6 +215,7 @@ export async function gerarSite(d, destino, semanasSalvas = null, { lastmod: arq
     const temFoto = await tentar(`Foto de ${c.cargo}`, async () => { await recortarFoto(`data/bruto/${c.foto}`, `${destino}/${fotoSite(c.foto)}`); return true; });
     await tentar(`Página ${c.caminho}`, () => pagina(c.caminho, paginaMandatario(k, d, pessoasTse, { foto: temFoto ? c.foto : null, mandatoAnterior: k === 'vice' ? mandatoVice : null })));
   }
+  for (const [caminho, m] of Object.entries(mandatosAnteriores)) await tentar(`Página ${caminho}`, () => pagina(caminho, paginaMandatoAnterior(m, d)));
   await pagina('obras.html', paginaObras(d));
   await pagina('fontes.html', paginaFontes(d));
   await pagina('semana.html', paginaSemana(d, ENDERECO, semanas, linksBairros));

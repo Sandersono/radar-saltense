@@ -1,6 +1,48 @@
 // Propostas de um mandato anterior na Câmara, lidas do portal de proposituras (hoje: o do vice-prefeito, 2021 a 2024).
 import { classificar } from './classificar.js';
+import { criarCasador } from './nomes.js';
 import { normalizar } from '../util/texto.js';
+
+// Autor que não é uma pessoa: fica fora da lista de assinaturas sem dono.
+const INSTITUCIONAL = /^(prefeitura|camara|mesa|comissao|todos os vereadores|outros|demais|decoro)/;
+
+// Propostas de uma legislatura encerrada, por vereador, com a mesma regra de nomes da legislatura atual.
+// pessoas: [{ id, nome, apelido }] (eleitos e suplentes que aparecem como autores); outrosNomes: grafias conferidas à mão.
+export function resumirLegislatura(props, pessoas, outrosNomes = {}) {
+  const casar = criarCasador(pessoas, outrosNomes);
+  const zero = () => Object.fromEntries(PUBLICOS.map((g) => [g, 0]));
+  const porVereador = Object.fromEntries(pessoas.map((p) => [p.id, { total: 0, ...zero(), emCoautoria: 0, primeira: null, ultima: null }]));
+  const porGrupo = zero();
+  const porAno = {};
+  const semDono = new Map();
+  let total = 0;
+  let executivo = 0;
+  for (const p of props) {
+    if (!p.data) continue;
+    const grupo = classificar(p.categoria, p.ementa);
+    if (!PUBLICOS.includes(grupo)) continue;
+    const autores = p.autores || [];
+    if (autores.some((a) => /^prefeitura/.test(normalizar(a).trim()))) executivo += 1;
+    for (const a of autores) if (!casar(a) && !INSTITUCIONAL.test(normalizar(a).trim())) semDono.set(a, (semDono.get(a) || 0) + 1);
+    const ids = [...new Set(autores.map(casar).filter(Boolean))];
+    if (!ids.length) continue;
+    const ano = p.data.slice(0, 4);
+    if (!porAno[ano]) porAno[ano] = { total: 0, ...zero() };
+    total += 1;
+    porGrupo[grupo] += 1;
+    porAno[ano][grupo] += 1;
+    porAno[ano].total += 1;
+    for (const id of ids) {
+      const v = porVereador[id];
+      v.total += 1;
+      v[grupo] += 1;
+      if (autores.length > 1) v.emCoautoria += 1;
+      if (!v.primeira || p.data < v.primeira) v.primeira = p.data;
+      if (!v.ultima || p.data > v.ultima) v.ultima = p.data;
+    }
+  }
+  return { total, porGrupo, porAno, porVereador, executivo, semDono: [...semDono].sort((a, b) => b[1] - a[1]).map(([nome, n]) => ({ nome, n })) };
+}
 
 const PUBLICOS = ['melhoria', 'cobranca', 'homenagem', 'lei', 'outros'];
 

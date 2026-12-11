@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { resumirMandato } from '../src/regras/mandato.js';
+import { resumirMandato, resumirLegislatura } from '../src/regras/mandato.js';
 import { nomeProprio, resumirBens, resumirEleicao, resumirVotos, resultadoProjeto, resultadoNeutro, resultadoVeto, atosDoExecutivo } from '../src/regras/tse.js';
 
 assert.equal(nomeProprio('JOSÉ DA SILVA E SOUZA'), 'José da Silva e Souza');
@@ -36,6 +36,16 @@ assert.equal(mandato.total, 2);
 assert.deepEqual([mandato.porGrupo.melhoria, mandato.porGrupo.lei, mandato.porGrupo.cobranca], [1, 1, 0]);
 assert.deepEqual([mandato.emCoautoria, mandato.primeira, mandato.ultima, mandato.porAno['2022'].total], [1, '2021-03-01', '2022-05-02', 1]);
 assert.deepEqual(mandato.leis.map((l) => [l.id, l.autores, l.ementa]), [['2', 2, 'Dispõe sobre algo.']]);
+
+const leg = resumirLegislatura([
+  { categoria: 'Indicação', autores: ['Ana Lima', 'Beto'], data: '2021-03-01', ementa: 'Tapa-buraco' },
+  { categoria: 'Requerimento', autores: ['Souza'], data: '2022-04-01', ementa: 'Pergunta' },
+  { categoria: 'Lei Ordinária', autores: ['Prefeitura de Salto'], data: '2022-05-01', ementa: 'Dispõe' },
+  { categoria: 'Indicação', autores: ['Fulano de Tal'], data: '2022-06-01', ementa: 'Poda' },
+], [{ id: 'ana', nome: 'Ana Lima', apelido: 'Ana' }, { id: 'beto', nome: 'Roberto Souza', apelido: 'Beto' }], { beto: ['Souza'] });
+assert.deepEqual([leg.total, leg.executivo, leg.porGrupo.melhoria, leg.porGrupo.cobranca, leg.porAno['2022'].total], [2, 1, 1, 1, 1]);
+assert.deepEqual([leg.porVereador.ana.total, leg.porVereador.ana.emCoautoria, leg.porVereador.beto.total, leg.porVereador.beto.cobranca], [1, 1, 2, 1]);
+assert.deepEqual(leg.semDono, [{ nome: 'Fulano de Tal', n: 1 }]);
 
 assert.equal(resultadoProjeto(''), 'sem');
 assert.equal(resultadoProjeto('Emenda rejeitada. Projeto aprovado por unanimidade de votos na 30ª Reunião.'), 'aprovado');

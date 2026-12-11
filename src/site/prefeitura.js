@@ -176,6 +176,7 @@ function secaoQuem(m = {}) {
 <h2>Quem governa</h2>
 <ul class="lista lista-compacta">${itens.map(([k, c]) => `<li><a href="${c.caminho}">${esc(m[k].nome)}</a> <span class="num">${c.cargo}</span></li>`).join('')}</ul>
 <p class="nota">Projetos enviados à Câmara, vetos, candidaturas e bens declarados ao TSE.</p>
+${paginaAusente('mandato-2021-2024.html') ? '' : '<p>Mandato anterior: <a href="mandato-2021-2024.html">o raio-X de 2021 a 2024</a>.</p>'}
 </section>`;
 }
 
