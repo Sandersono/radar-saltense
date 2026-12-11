@@ -49,7 +49,7 @@ main { max-width: 1040px; margin: 0 auto; padding: .5rem 1rem 2rem; }
 main p, main li { overflow-wrap: anywhere; }
 /* Em tabela, anywhere espremia as colunas e quebrava números ("202/4"); break-word só quebra palavra que não cabe */
 main td { overflow-wrap: break-word; }
-td[data-rotulo="Valor"], td[data-rotulo="Ano"], td[data-rotulo="Total"], td[data-rotulo="Contratos"], td[data-rotulo="Feitos"], td[data-rotulo="Conferidos"], td[data-rotulo="Respondidos"], td[data-rotulo="%"], td[data-rotulo="Tempo típico"], td[data-rotulo="Nota geral"] { white-space: nowrap; font-variant-numeric: tabular-nums; }
+td[data-rotulo="Valor"], td[data-rotulo="Ano"], td[data-rotulo="Total"], td[data-rotulo="Contratos"], td[data-rotulo="Feitos"], td[data-rotulo="Conferidos"], td[data-rotulo="Respondidos"], td[data-rotulo="%"], td[data-rotulo="Dias até a data no portal"], td[data-rotulo="Nota geral"] { white-space: nowrap; font-variant-numeric: tabular-nums; }
 .secao { margin: 2.25rem 0; }
 .cartao { background: var(--branco); border: 1px solid var(--linha); border-radius: var(--raio); box-shadow: var(--sombra); padding: 1rem 1.1rem; }
 /* O respiro do cartão vem do padding; a margem do primeiro e do último filho não soma em cima dele */

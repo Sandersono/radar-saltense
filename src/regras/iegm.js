@@ -1,7 +1,7 @@
 import { normalizar } from '../util/texto.js';
 
 export const FAIXAS_IEGM = { 'A': 'Altamente efetiva', 'B+': 'Muito efetiva', 'B': 'Efetiva', 'C+': 'Em fase de adequação', 'C': 'Baixo nível de adequação' };
-export const DIMENSOES_IEGM = { iegm: 'Nota geral', plan: 'Planejamento', fisc: 'Gestão fiscal', educ: 'Educação', saude: 'Saúde', amb: 'Meio ambiente', cidade: 'Proteção da cidade', gov: 'Governança de TI' };
+export const DIMENSOES_IEGM = { iegm: 'Nota geral', plan: 'Planejamento', fisc: 'Gestão fiscal', educ: 'Educação', saude: 'Saúde', amb: 'Meio ambiente', cidade: 'Defesa Civil', gov: 'Governança de TI' };
 export const MUNICIPIOS_IEGM = ['Salto', 'Itu', 'Indaiatuba', 'Itupeva', 'Cabreúva', 'Sorocaba'];
 const CAMPOS = { iegm: 'iegm', plan: 'iplanejamento', fisc: 'ifiscal', educ: 'ieduc', saude: 'isaude', amb: 'iamb', cidade: 'icidade', gov: 'igov' };
 

@@ -1,7 +1,7 @@
 import { chromium } from 'playwright';
 import { APEX, UA } from '../config.js';
 import { aguardarVez, marcarFim } from './http.js';
-import { lerRespostas } from '../regras/respostas.js';
+import { lerRespostas, REGRA_LEITURA } from '../regras/respostas.js';
 
 const MAX_FALHAS_SEGUIDAS = 5;
 
@@ -24,7 +24,7 @@ export async function coletarRespostas(ids, hoje, orcamentoMs = 8 * 60 * 1000) {
         await page.goto(`${APEX}?p=742:78:::::P78_ID_PROJETO:${id}`, { waitUntil: 'domcontentloaded', timeout: 20000 });
         await page.waitForFunction(() => /Tipo Documento/.test(document.body.innerText), null, { timeout: 15000 });
         const texto = await page.evaluate(() => document.body.innerText);
-        estado[id] = { ...lerRespostas(texto), conferidoEm: hoje };
+        estado[id] = { ...lerRespostas(texto), conferidoEm: hoje, regra: REGRA_LEITURA };
         seguidas = 0;
       } catch {
         falhas.push(id);

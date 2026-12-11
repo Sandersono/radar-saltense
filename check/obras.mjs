@@ -180,6 +180,15 @@ const k2 = { ...ctCentro, id: '46634507000106-2-000020/2026', compra: lic9.id, o
 const ids = (ordem) => montarObras({ pncp: { contratacoes: { [lic9.id]: lic9 }, contratos: Object.fromEntries(ordem.map((k) => [k.id, k])), compras: {} }, numerosPromessa: numeros, hoje: H }).lista.map((o) => `${o.id}=${o.contrato.id}`).sort();
 assert.deepEqual(ids([k1, k2]), ids([k2, k1]));
 assert.ok(ids([k1, k2])[0].startsWith('prefeitura-99-2026-contrato-2026-20='));
+
+// Mesmo contrato publicado duas vezes no PNCP (mesmo órgão, número, ano e valor): conta uma vez, vale a publicação mais recente.
+const p1 = { ...ctCentro, numero: '10', ano: 2026 };
+const p2 = { ...p1, id: '46634507000106-2-000012/2026', numero: '00010' };
+const duplo = (b) => montarObras({ pncp: { contratacoes: {}, contratos: { [p1.id]: p1, [b.id]: b }, compras: {} }, numerosPromessa: numeros, hoje: H });
+assert.deepEqual(duplo(p2).lista.map((o) => [o.contrato.id, o.contrato.repetidos]), [[p2.id, [p1.id]]]);
+assert.equal(duplo(p2).resumo.valorContratado, 186500);
+assert.equal(duplo({ ...p2, valor: 186501 }).lista.length, 2); // valor diferente: outro contrato
+assert.equal(duplo({ ...p2, fornecedorCnpj: '22222222000122' }).lista.length, 2); // fornecedor diferente: outro contrato
 console.log('ok: obras');
 
 // Ligação pendente com "buscar": aponta obra candidata, sem confundir rua com estação de tratamento

@@ -9,10 +9,10 @@ export const ABERTURA_OBRAS = 'Lista montada todo dia com as licitações e cont
 
 // [grupo, título, âncora, explicação]
 export const GRUPOS = [
-  ['paralisada', 'Paralisadas', 'paralisadas', 'Obras que a própria Prefeitura, o TCE-SP ou o Obrasgov.br declaram paralisadas ou inacabadas. A palavra é da fonte, citada em cada obra.'],
+  ['paralisada', 'Paralisadas ou inacabadas', 'paralisadas', 'Obras que a própria Prefeitura, o TCE-SP ou o Obrasgov.br declaram paralisadas ou inacabadas. A palavra é da fonte, citada em cada obra.'],
   ['execucao', 'Em execução ou contratadas', 'em-execucao', 'Contrato publicado no PNCP e ainda em vigência, ou obra em execução segundo o TCE-SP ou o Obrasgov.br.'],
   ['licitacao', 'Em licitação', 'em-licitacao', 'Edital recebendo propostas, ou licitação já homologada cujo contrato ainda não foi publicado no PNCP.'],
-  ['federal', 'Dinheiro federal registrado, obra não iniciada no sistema', 'dinheiro-federal', 'Recurso do Governo Federal registrado no Obrasgov.br ("Cadastrada"). A obra ainda não começou no sistema e não achamos licitação dela no PNCP.'],
+  ['federal', 'Só no painel federal, com situação "Cadastrada"', 'dinheiro-federal', 'Obras que aparecem no Obrasgov.br, o painel de obras do Governo Federal, com a situação "Cadastrada". É só o que o painel mostra, e ele pode estar desatualizado: a situação não diz se a obra começou. O valor é o investimento previsto registrado no painel: pode incluir a contrapartida do município e não mostra quanto já foi empenhado ou pago. Não achamos licitação nem contrato dessas obras no PNCP.'],
   ['encerrada', 'Encerradas em 2025 e 2026', 'encerradas', 'Contratos com a vigência terminada, ou obras concluídas segundo o Obrasgov.br ou o TCE-SP.'],
 ];
 
@@ -28,10 +28,13 @@ export function situacao(o) {
   const og = o.obrasgovSituacao;
   const segundoOg = og ? `segundo o Obrasgov.br (${og.id})` : 'segundo o Obrasgov.br';
   switch (o.grupo) {
-    case 'paralisada':
-      if (o.prefeitura) return `Paralisada, declarada pela Prefeitura${o.prefeitura.pct != null ? ` (cerca de ${pctBR(o.prefeitura.pct)} feito)` : ''}`;
-      if (o.tce && o.tce.paralisada) return `${o.tce.situacao}, segundo o TCE-SP`;
-      return `${og.situacao}, ${segundoOg}`;
+    case 'paralisada': {
+      // Contrato vencido: o PNCP guardado só traz o fim da vigência (aditivo e rescisão não são coletados).
+      const vencido = o.contrato && !o.vigente && o.fimVigencia ? `; no PNCP, a vigência do contrato terminou em ${dataBR(o.fimVigencia)}` : '';
+      if (o.prefeitura) return `Paralisada, declarada pela Prefeitura${o.prefeitura.pct != null ? ` (cerca de ${pctBR(o.prefeitura.pct)} feito)` : ''}${vencido}`;
+      if (o.tce && o.tce.paralisada) return `${o.tce.situacao}, segundo o TCE-SP${vencido}`;
+      return `${og.situacao}, ${segundoOg}${vencido}`;
+    }
     case 'execucao':
       if (o.contrato) return o.vigente ? (o.fimVigencia ? `Contrato em vigência até ${dataBR(o.fimVigencia)}` : 'Contrato em vigência') : `Vigência do contrato terminou em ${dataBR(o.fimVigencia)}; em execução ${tce ? 'segundo o TCE-SP' : segundoOg}`;
       if (o.tce) return tce.charAt(0).toUpperCase() + tce.slice(1);
@@ -44,7 +47,7 @@ export function situacao(o) {
       return l.encerramento ? `Propostas encerradas em ${dataBR(l.encerramento)}; resultado ainda não publicado no PNCP` : 'Em licitação';
     }
     case 'federal':
-      return 'Recurso federal registrado; obra não iniciada no sistema';
+      return `No painel federal (Obrasgov.br): situação "${og ? og.situacao : 'Cadastrada'}"`;
     default:
       if (o.contrato && o.fimVigencia) return `Vigência do contrato terminou em ${dataBR(o.fimVigencia)}`;
       if (o.tce) return `${o.tce.situacao}, segundo o TCE-SP`;
@@ -52,7 +55,15 @@ export function situacao(o) {
   }
 }
 
-const ROTULO_VALOR = { contrato: 'Valor do contrato', homologado: 'Valor homologado', estimado: 'Valor estimado', previsto: 'Valor previsto' };
+// A palavra é de cada fonte: "Inacabada" (Obrasgov.br) não é "paralisada" (Prefeitura, TCE-SP ou Obrasgov.br).
+export function palavrasDasParadas(lista) {
+  const itens = (lista || []).filter((o) => o.grupo === 'paralisada');
+  const inacabadas = itens.filter((o) => !(o.prefeitura && o.prefeitura.paralisada) && !(o.tce && o.tce.paralisada) && o.obrasgovSituacao && o.obrasgovSituacao.situacao === 'Inacabada').length;
+  const p = itens.length - inacabadas;
+  return [p && `${numero(p)} ${p === 1 ? 'paralisada' : 'paralisadas'}`, inacabadas && `${numero(inacabadas)} ${inacabadas === 1 ? 'inacabada' : 'inacabadas'}`].filter(Boolean).join(' e ');
+}
+
+const ROTULO_VALOR = { contrato: 'Valor do contrato', homologado: 'Valor homologado', estimado: 'Valor estimado', previsto: 'Investimento previsto' };
 
 function cartaoObra(o, tceDataBase) {
   const og = o.obrasgov;
@@ -71,6 +82,8 @@ function cartaoObra(o, tceDataBase) {
   if (repasse.length) linhas.push(['Dinheiro federal', esc(repasse.map((r) => r.charAt(0) + r.slice(1).toLocaleLowerCase('pt-BR')).join('; '))]);
   const notas = [];
   if (og.length > 1) notas.push(`Registrada ${og.length} vezes no Obrasgov.br.`);
+  const repetidos = (o.contrato && o.contrato.repetidos) || [];
+  if (repetidos.length) notas.push(`Contrato publicado ${repetidos.length + 1} vezes no PNCP com o mesmo número e o mesmo valor; o site conta uma vez.`);
   if (o.grupo === 'execucao' && !o.contrato && !o.tce && !o.prefeitura) notas.push('Contrato não encontrado no PNCP a partir de 2025.');
   const links = [];
   if (o.contrato && o.contrato.url) links.push(seloFonte(o.contrato.url, 'contrato no PNCP'));
@@ -146,10 +159,10 @@ export function cartaoObras(d) {
   if (!o) return '';
   const g = o.resumo.porGrupo;
   const partes = [
-    g.paralisada && `${numero(g.paralisada)} ${g.paralisada === 1 ? 'paralisada' : 'paralisadas'}`,
+    g.paralisada && palavrasDasParadas(o.lista),
     g.execucao && `${numero(g.execucao)} em execução ou contratadas`,
     g.licitacao && `${numero(g.licitacao)} em licitação`,
-    g.federal && `${numero(g.federal)} só com dinheiro federal registrado`,
+    g.federal && `${numero(g.federal)} só no painel federal, com situação "Cadastrada"`,
   ].filter(Boolean);
   return `<section id="obras" class="secao cartao">
 <h2>Obras em Salto</h2>
@@ -195,7 +208,7 @@ ${avisosFontes(o.fontes, d.meta.atualizadoEm)}
 <div class="grade-numeros">
 ${cartaoNumero({ valor: numero(r.total), rotulo: 'obras na lista, fora as encerradas' })}
 ${cartaoNumero({ valor: reais(r.valorContratado), rotulo: 'em contratos de obras em execução ou paralisadas' })}
-${cartaoNumero({ valor: numero(r.paralisadas), rotulo: `${r.paralisadas === 1 ? 'obra paralisada' : 'obras paralisadas'}, segundo a Prefeitura, o TCE-SP ou o Obrasgov.br`, href: r.paralisadas ? '#paralisadas' : undefined })}
+${cartaoNumero({ valor: numero(r.paralisadas), rotulo: r.paralisadas ? `${r.paralisadas === 1 ? 'obra' : 'obras'}: ${palavrasDasParadas(o.lista)}, na palavra de cada fonte (Prefeitura, TCE-SP ou Obrasgov.br)` : 'obras paralisadas ou inacabadas, segundo a Prefeitura, o TCE-SP ou o Obrasgov.br', href: r.paralisadas ? '#paralisadas' : undefined })}
 </div>
 ${fraseComposicao(o.lista) ? `<p class="nota">${fraseComposicao(o.lista)}</p>` : ''}
 </section>

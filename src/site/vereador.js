@@ -35,7 +35,7 @@ function cartaoRespostas(v, d) {
   const espera = x.feitos - x.conferidos;
   return `<section class="secao cartao">
 <h2>Requerimentos respondidos</h2>
-${amostraBoa(x) ? `<p><strong>${numero(x.respondidos)} de ${numero(x.conferidos)}</strong> requerimentos conferidos foram respondidos (${x.percentual}%).${x.medianaDias === null ? '' : ` A resposta costuma levar ${x.medianaDias} dias.`}</p>` : `<p>${numero(x.conferidos)} de ${numero(x.feitos)} conferidos até agora; o percentual aparece quando o robô terminar de conferir.</p>`}
+${amostraBoa(x) ? `<p><strong>${numero(x.respondidos)} de ${numero(x.conferidos)}</strong> requerimentos conferidos foram respondidos (${x.percentual}%).${x.medianaDias === null ? '' : ` Em metade dos casos, a resposta aparece no portal com data de até ${x.medianaDias} dias depois do pedido.`}</p>` : `<p>${numero(x.conferidos)} de ${numero(x.feitos)} conferidos até agora; o percentual aparece quando o robô terminar de conferir.</p>`}
 ${espera > 0 && amostraBoa(x) ? `<p class="nota">Ainda faltam conferir ${numero(espera)} de ${numero(x.feitos)} requerimentos.</p>` : ''}
 <p class="nota">Resposta = documento anexado na ficha oficial. Indicações não entram: o portal não registra resposta a elas.</p>
 </section>`;
