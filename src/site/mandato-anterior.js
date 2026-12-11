@@ -41,7 +41,7 @@ function secaoDinheiro(m) {
     const r = receitas[a] || {};
     const d = despesas[a] || {};
     const o = d.porOrgao || {};
-    return `<tr><td data-rotulo="Ano">${esc(a)}</td><td data-rotulo="Receita">${cel(r.total)}</td><td data-rotulo="Impostos e taxas da cidade">${cel(r.impostos)}</td><td data-rotulo="Despesa paga">${cel(d.total)}</td>${Object.keys(ORGAOS).map((k) => `<td data-rotulo="${esc(ORGAOS[k])}">${cel(o[k])}</td>`).join('')}</tr>`;
+    return `<tr><td data-rotulo="Ano">${esc(a)}</td><td data-rotulo="Receita">${cel(r.total)}</td><td data-rotulo="Impostos e taxas">${cel(r.impostos)}</td><td data-rotulo="Despesa paga">${cel(d.total)}</td>${Object.keys(ORGAOS).map((k) => `<td data-rotulo="${esc(ORGAOS[k])}">${cel(o[k])}</td>`).join('')}</tr>`;
   }).join('');
   const grupos = {};
   for (const a of anos) for (const [g, v] of Object.entries((receitas[a] || {}).grupos || {})) grupos[g] = (grupos[g] || 0) + v;
@@ -80,11 +80,31 @@ ${porAno ? `<h3>Ano a ano</h3>\n<table class="tabela-empilha"><thead><tr><th>Ano
 </section>`;
 }
 
+const temPresenca = (m) => Boolean(m.plenario && m.plenario.presenca && Number.isFinite(m.plenario.presenca.sessoes) && m.vereadores.some((v) => v.presenca));
+const pdfsVotacoes = (m) => ((m.plenario && m.plenario.votacoes && m.plenario.votacoes.pdfs) || []).filter((p) => p && p.url && p.ano);
+
+function secaoPresenca(m, d) {
+  if (!temPresenca(m)) return '';
+  const pr = m.plenario.presenca;
+  const atuais = new Set(((d && d.vereadores) || []).map((v) => v.id));
+  const lista = m.vereadores.filter((v) => v.presenca).sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
+  const cel = (rotulo, n) => `<td data-rotulo="${rotulo}">${numero(n || 0)}</td>`;
+  const linhas = lista.map((v) => `<tr><td data-rotulo="Vereador">${atuais.has(v.id) ? `<a href="vereador/${esc(v.id)}.html">${esc(v.nome)}</a>` : esc(v.nome)}${v.suplente ? ' <span class="nota">(suplente na eleição)</span>' : ''}</td>${cel('Sessões com registro', v.presenca.total)}${cel('Presenças', v.presenca.P)}${cel('Faltas', v.presenca.A)}${cel('Faltas justificadas', v.presenca.AJ)}</tr>`).join('');
+  return `<section id="presenca" class="secao cartao">
+<h2>Presença nas sessões</h2>
+<p>Os PDFs de presença da Câmara registram <strong>${pl(pr.sessoes, 'sessão', 'sessões')}</strong>${pr.primeira && pr.ultima ? ` de ${dataBR(pr.primeira)} a ${dataBR(pr.ultima)}` : ''}.</p>
+<table class="tabela-empilha"><thead><tr><th>Vereador</th><th>Sessões com registro</th><th>Presenças</th><th>Faltas</th><th>Faltas justificadas</th></tr></thead><tbody>${linhas}</tbody></table>
+<p>${seloFonte(pr.pagina || 'https://www.camarasalto.sp.gov.br/sessoes/presenca-dos-vereadores', 'PDFs de presença da Câmara')}</p>
+<p class="nota">Contam as marcas P (presença), A (ausência) e AJ (ausência justificada) dos PDFs oficiais; sessões extraordinárias contam junto com as ordinárias. Célula sem marca não conta para ninguém: é o que o PDF traz em caso de licença, suplência ou vaga, conforme a nota de rodapé de cada PDF, por isso o número de sessões muda de uma linha para outra. Só contam as sessões que estão nos PDFs publicados.</p>
+</section>`;
+}
+
 function secaoFalta(m) {
   return `<section id="falta" class="secao cartao">
 <h2>O que ainda não entrou</h2>
 <ul class="lista lista-compacta">
-<li>Presença nas sessões e votos de cada vereador em plenário.</li>
+${temPresenca(m) ? '' : '<li>Presença nas sessões.</li>'}
+<li>Votos de cada vereador em plenário: os PDFs de votações desse período têm datas e nomes com erros de digitação que a leitura automática ainda não resolve.${pdfsVotacoes(m).length ? ` Enquanto isso, os PDFs oficiais: ${pdfsVotacoes(m).map((p) => link(p.url, `votações de ${esc(p.ano)}`)).join(', ')}.` : ''}</li>
 <li>Emendas impositivas dos vereadores.</li>
 <li>Promessas do plano de governo registrado no TSE, conferidas uma a uma.</li>
 <li>Votos recebidos na eleição de ${esc(m.eleicao)}.</li>
@@ -100,6 +120,7 @@ export function paginaMandatoAnterior(m, d) {
   const secoes = `${secaoGoverno(m)}
 ${secaoDinheiro(m)}
 ${secaoCamara(m, d)}
+${secaoPresenca(m, d)}
 ${secaoFalta(m)}`;
   const numeros = [
     somar(m.dinheiro.receitas, 'total') > 0 && cartaoNumero({ valor: reais(somar(m.dinheiro.receitas, 'total')), rotulo: `de receita de ${inicio} a ${fim}`, href: '#dinheiro' }),
@@ -117,7 +138,7 @@ ${secaoFalta(m)}`;
 ${numeros.length ? `<div class="grade-numeros">\n${numeros.join('\n')}\n</div>` : ''}
 ${m.coletadoEm ? `<p class="nota">Dados lidos das fontes oficiais em ${dataBR(String(m.coletadoEm).slice(0, 10))}. Mandato encerrado: esta página não muda todo dia.</p>` : ''}
 </section>
-${sumario(secoes, [['governo', 'Quem se elegeu'], ['dinheiro', 'O dinheiro'], ['camara', 'A Câmara'], ['falta', 'O que falta']])}
+${sumario(secoes, [['governo', 'Quem se elegeu'], ['dinheiro', 'O dinheiro'], ['camara', 'A Câmara'], ['presenca', 'Presença'], ['falta', 'O que falta']])}
 ${secoes}
 <nav class="secao" aria-labelledby="t-veja">
 <h2 id="t-veja">Veja também</h2>

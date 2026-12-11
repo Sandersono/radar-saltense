@@ -4,7 +4,7 @@
     "fim": 2024
   },
   "eleicao": 2020,
-  "coletadoEm": "2026-12-11T12:13:03.549Z",
+  "coletadoEm": "2026-12-11T13:00:57.219Z",
   "fontes": {
     "tse": "https://divulgacandcontas.tse.jus.br/divulga/",
     "camara": "https://cmsalto.sisvetor.com.br/ords/cmsalto/f?p=742:92",
@@ -115,6 +115,12 @@
         "emCoautoria": 30,
         "primeira": "2021-04-13",
         "ultima": "2024-10-29"
+      },
+      "presenca": {
+        "P": 195,
+        "A": 2,
+        "AJ": 1,
+        "total": 198
       }
     },
     {
@@ -167,6 +173,12 @@
         "emCoautoria": 48,
         "primeira": "2021-02-02",
         "ultima": "2024-07-02"
+      },
+      "presenca": {
+        "P": 188,
+        "A": 1,
+        "AJ": 4,
+        "total": 193
       }
     },
     {
@@ -211,6 +223,12 @@
         "emCoautoria": 52,
         "primeira": "2021-01-29",
         "ultima": "2024-06-04"
+      },
+      "presenca": {
+        "P": 170,
+        "A": 0,
+        "AJ": 1,
+        "total": 171
       }
     },
     {
@@ -247,6 +265,12 @@
         "emCoautoria": 24,
         "primeira": "2021-02-02",
         "ultima": "2024-04-09"
+      },
+      "presenca": {
+        "P": 197,
+        "A": 0,
+        "AJ": 1,
+        "total": 198
       }
     },
     {
@@ -283,6 +307,12 @@
         "emCoautoria": 13,
         "primeira": "2021-02-02",
         "ultima": "2024-11-11"
+      },
+      "presenca": {
+        "P": 194,
+        "A": 2,
+        "AJ": 2,
+        "total": 198
       }
     },
     {
@@ -319,6 +349,12 @@
         "emCoautoria": 41,
         "primeira": "2021-02-02",
         "ultima": "2024-12-10"
+      },
+      "presenca": {
+        "P": 191,
+        "A": 0,
+        "AJ": 7,
+        "total": 198
       }
     },
     {
@@ -355,6 +391,12 @@
         "emCoautoria": 6,
         "primeira": "2021-01-04",
         "ultima": "2024-07-30"
+      },
+      "presenca": {
+        "P": 57,
+        "A": 0,
+        "AJ": 0,
+        "total": 57
       }
     },
     {
@@ -387,6 +429,12 @@
         "emCoautoria": 29,
         "primeira": "2021-02-17",
         "ultima": "2024-12-10"
+      },
+      "presenca": {
+        "P": 195,
+        "A": 2,
+        "AJ": 1,
+        "total": 198
       }
     },
     {
@@ -419,6 +467,12 @@
         "emCoautoria": 50,
         "primeira": "2021-02-09",
         "ultima": "2024-11-19"
+      },
+      "presenca": {
+        "P": 193,
+        "A": 3,
+        "AJ": 2,
+        "total": 198
       }
     },
     {
@@ -446,6 +500,12 @@
         "emCoautoria": 25,
         "primeira": "2021-02-09",
         "ultima": "2024-09-17"
+      },
+      "presenca": {
+        "P": 197,
+        "A": 0,
+        "AJ": 1,
+        "total": 198
       }
     },
     {
@@ -482,6 +542,12 @@
         "emCoautoria": 47,
         "primeira": "2021-01-11",
         "ultima": "2024-11-19"
+      },
+      "presenca": {
+        "P": 189,
+        "A": 1,
+        "AJ": 8,
+        "total": 198
       }
     },
     {
@@ -509,6 +575,12 @@
         "emCoautoria": 15,
         "primeira": "2021-06-15",
         "ultima": "2024-12-10"
+      },
+      "presenca": {
+        "P": 165,
+        "A": 0,
+        "AJ": 3,
+        "total": 168
       }
     },
     {
@@ -541,6 +613,12 @@
         "emCoautoria": 1,
         "primeira": "2021-07-07",
         "ultima": "2021-08-10"
+      },
+      "presenca": {
+        "P": 5,
+        "A": 0,
+        "AJ": 0,
+        "total": 5
       }
     }
   ],
@@ -589,6 +667,37 @@
     },
     "executivo": 173,
     "assinaturasSemDono": 0
+  },
+  "plenario": {
+    "presenca": {
+      "pagina": "https://www.camarasalto.sp.gov.br/sessoes/presenca-dos-vereadores",
+      "pdfs": 31,
+      "sessoes": 198,
+      "dias": 193,
+      "primeira": "2021-02-02",
+      "ultima": "2024-12-11",
+      "nomesSemDono": 0
+    },
+    "votacoes": {
+      "pdfs": [
+        {
+          "ano": 2021,
+          "url": "https://www.camarasalto.sp.gov.br/pdf/tramitacao-votacao-dos-projetos/votacao-dos-projetos-2021.pdf"
+        },
+        {
+          "ano": 2022,
+          "url": "https://www.camarasalto.sp.gov.br/pdf/tramitacao-votacao-dos-projetos/votacao-dos-projetos-2022.pdf"
+        },
+        {
+          "ano": 2023,
+          "url": "https://www.camarasalto.sp.gov.br/pdf/tramitacao-votacao-dos-projetos/votacao-dos-projetos-2023.pdf"
+        },
+        {
+          "ano": 2024,
+          "url": "https://www.camarasalto.sp.gov.br/pdf/tramitacao-votacao-dos-projetos/votacao-dos-projetos-2024.pdf"
+        }
+      ]
+    }
   },
   "dinheiro": {
     "receitas": {

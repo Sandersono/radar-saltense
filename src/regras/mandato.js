@@ -3,6 +3,45 @@ import { classificar } from './classificar.js';
 import { criarCasador } from './nomes.js';
 import { normalizar } from '../util/texto.js';
 
+const dois = (n) => String(n).padStart(2, '0');
+const contar = (mapa, chave) => mapa.set(chave, (mapa.get(chave) || 0) + 1);
+const ordenado = (mapa) => [...mapa].sort((a, b) => b[1] - a[1]).map(([nome, n]) => ({ nome, n }));
+
+// Presença de uma legislatura encerrada, só com as marcas P, A e AJ dos PDFs oficiais.
+// arquivos: [{ ano, arquivo, sessoes: ['dd/mm'], linhas: [{ nome, marcas }] }] (lerPresenca, página a página).
+// Célula sem marca (licença, suplência, cargo ainda não assumido) não conta para ninguém: dado ausente não é falta.
+export function resumirPresencas(arquivos, casar) {
+  const porVereador = {};
+  const semDono = new Map();
+  const dono = new Map(); // a mesma data vinda de outro arquivo é ignorada
+  const datas = [];
+  let sessoes = 0;
+  for (const arq of arquivos) {
+    arq.sessoes.forEach((dm, k) => {
+      const [d, m] = dm.split('/').map(Number);
+      if (!(d >= 1 && d <= 31 && m >= 1 && m <= 12)) return;
+      const data = `${arq.ano}-${dois(m)}-${dois(d)}`;
+      if (dono.has(data) && dono.get(data) !== arq.arquivo) return;
+      if (arq.linhas.every((l) => !l.marcas[k])) return;
+      dono.set(data, arq.arquivo);
+      datas.push(data);
+      sessoes += 1;
+      for (const l of arq.linhas) {
+        const marca = l.marcas[k];
+        if (!marca) continue;
+        const nome = l.nome.replace(/[*–]/g, ' ').replace(/\s+/g, ' ').trim(); // marcas de nota de rodapé do PDF
+        const id = casar(nome);
+        if (!id) { contar(semDono, nome); continue; }
+        const p = porVereador[id] ??= { P: 0, A: 0, AJ: 0, total: 0 };
+        p[marca] += 1;
+        p.total += 1;
+      }
+    });
+  }
+  datas.sort();
+  return { sessoes, dias: new Set(datas).size, primeira: datas[0] || null, ultima: datas[datas.length - 1] || null, porVereador, semDono: ordenado(semDono) };
+}
+
 // Autor que não é uma pessoa: fica fora da lista de assinaturas sem dono.
 const INSTITUCIONAL = /^(prefeitura|camara|mesa|comissao|todos os vereadores|outros|demais|decoro)/;
 

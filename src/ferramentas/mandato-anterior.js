@@ -6,11 +6,15 @@
 // As cópias brutas ficam fora do repositório (data/bruto/proposituras-<ano>.json e data/bruto/historico/) e são
 // reaproveitadas; para ler tudo de novo, apague esses arquivos antes de rodar.
 import { writeFile } from 'node:fs/promises';
-import { UA, APEX, TCE_RECEITAS, TCE_DESPESAS } from '../config.js';
+import { UA, APEX, CAMARA, TCE_RECEITAS, TCE_DESPESAS } from '../config.js';
 import { coletarProposituras } from '../coleta/proposituras.js';
-import { baixarComCache } from '../coleta/http.js';
+import { baixar, baixarComCache } from '../coleta/http.js';
+import { itensDoPdf } from '../pdf.js';
 import { lerCard } from '../regras/apex.js';
-import { resumirLegislatura } from '../regras/mandato.js';
+import { criarCasador } from '../regras/nomes.js';
+import { linkCategoriaAno, linksPdfPresenca } from '../regras/presenca-html.js';
+import { lerPresenca } from '../regras/presenca-pdf.js';
+import { resumirLegislatura, resumirPresencas } from '../regras/mandato.js';
 import { resumirEleicao, nomeProprio } from '../regras/tse.js';
 import { resumirReceitas } from '../regras/receitas.js';
 import { resumirDespesas, grupoFornecedor } from '../regras/despesas.js';
@@ -26,6 +30,10 @@ const OUTROS_NOMES = {
   'marcio-conrado': ['Conrado'],
   'ezequiel-de-souza-damasceno': ['Ezequiel de S. Damaceno (Kiel'],
   'jose-benedito-de-carvalho': ['Macia'], // erro de digitação de "Macaia" na ficha 28540
+  // Grafias do PDF de votações: sobrenome ou apelido sozinho e um erro de digitação ("Fabio Joge", 06/04/2021).
+  'daniel-fraga-moreira-bertani': ['Bertani'],
+  'michel-oliveira-rodrigues-da-silva': ['Chell'],
+  'fabio-jorge-rodrigues': ['Fabio Joge'],
 };
 const SAIDA = `data/referencia/mandato-${MANDATO.inicio}-${MANDATO.fim}.json`;
 const ANOS = Array.from({ length: MANDATO.fim - MANDATO.inicio + 1 }, (_, i) => MANDATO.inicio + i);
@@ -84,6 +92,41 @@ const camara = resumirLegislatura(props, vereadores, OUTROS_NOMES);
 for (const v of vereadores) Object.assign(v, { propostas: camara.porVereador[v.id] });
 const { porVereador, semDono, ...resumoCamara } = camara;
 
+// 2b. Plenário: presença (PDFs por mês ou bimestre) e votações (um PDF por ano), com a cópia bruta fora do repositório.
+const casar = criarCasador(vereadores, OUTROS_NOMES);
+const PAGINA_PRESENCA = `${CAMARA}/sessoes/presenca-dos-vereadores`;
+const indicePresenca = (await baixar(PAGINA_PRESENCA)).toString('utf8');
+const arquivosPresenca = [];
+const pdfsPresenca = [];
+for (const ano of ANOS) {
+  const urlAno = linkCategoriaAno(indicePresenca, ano, CAMARA);
+  if (!urlAno) throw new Error(`Não achei a página de presença de ${ano}.`);
+  const links = linksPdfPresenca((await baixar(urlAno)).toString('utf8'), CAMARA);
+  if (!links.length) throw new Error(`Nenhum PDF de presença em ${ano}.`);
+  for (const url of links) {
+    const arquivo = decodeURIComponent(url.split('/').pop());
+    const buf = await baixarComCache(url, `data/bruto/historico/presenca/${ano}/${arquivo}`);
+    let sessoes = 0;
+    for (const itens of await itensDoPdf(buf)) {
+      const r = lerPresenca(itens);
+      if (!r.sessoes.length) continue;
+      sessoes += r.sessoes.length;
+      arquivosPresenca.push({ ano, arquivo, ...r });
+    }
+    if (!sessoes) throw new Error(`PDF de presença sem tabela reconhecida: ${ano}/${arquivo}.`);
+    pdfsPresenca.push({ ano, url });
+  }
+}
+const presenca = resumirPresencas(arquivosPresenca, casar);
+// Votações: os PDFs de 2021 a 2024 têm datas e rótulos com erros de digitação que a leitura automática ainda não resolve
+// (conferido em 11/12/2026); por enquanto a página só aponta para os PDFs oficiais.
+const pdfsVotacoes = ANOS.map((ano) => ({ ano, url: `${CAMARA}/pdf/tramitacao-votacao-dos-projetos/votacao-dos-projetos-${ano}.pdf` }));
+for (const v of vereadores) Object.assign(v, { presenca: presenca.porVereador[v.id] || null });
+const plenario = {
+  presenca: { pagina: PAGINA_PRESENCA, pdfs: pdfsPresenca.length, sessoes: presenca.sessoes, dias: presenca.dias, primeira: presenca.primeira, ultima: presenca.ultima, nomesSemDono: presenca.semDono.reduce((s, x) => s + x.n, 0) },
+  votacoes: { pdfs: pdfsVotacoes },
+};
+
 // 3. O dinheiro: receitas e despesas pagas no TCE-SP, mês a mês.
 async function tce(base, tipo) {
   const porMes = {};
@@ -123,6 +166,7 @@ const saida = {
   governo,
   vereadores,
   camara: { ...resumoCamara, assinaturasSemDono: semDono.reduce((s, x) => s + x.n, 0) },
+  plenario,
   dinheiro: { receitas, despesas, topEmpresas },
 };
 await writeFile(SAIDA, `${JSON.stringify(saida, null, 2)}\n`);
@@ -131,4 +175,6 @@ console.log(`Governo: ${governo.prefeito.nome} (${governo.prefeito.partido}) e $
 for (const v of vereadores) console.log(`  ${v.suplente ? 'suplente' : 'eleito  '} ${v.nome} | ${v.apelido} | ${v.partido} | ${v.propostas.total} propostas`);
 console.log(`Câmara: ${props.length} lidas, ${camara.total} com vereador (${JSON.stringify(camara.porGrupo)}), ${camara.executivo} da Prefeitura.`);
 console.log(`Assinaturas sem dono: ${semDono.map((x) => `${x.nome} (${x.n})`).join('; ') || 'nenhuma'}`);
+console.log(`Presença: ${pdfsPresenca.length} PDFs, ${presenca.sessoes} sessões em ${presenca.dias} dias (${presenca.primeira} a ${presenca.ultima}); sem dono: ${presenca.semDono.map((x) => `${x.nome} (${x.n})`).join('; ') || 'nenhum'}`);
+for (const v of vereadores) console.log(`  ${v.nome}: ${v.presenca ? `P ${v.presenca.P}, A ${v.presenca.A}, AJ ${v.presenca.AJ}, total ${v.presenca.total}` : 'sem marca'}`);
 for (const ano of ANOS) console.log(`  ${ano}: receita ${receitas[ano] ? receitas[ano].total : '—'} em ${receitas[ano] ? receitas[ano].meses : 0} meses; despesa paga ${despesas[ano] ? despesas[ano].total : '—'} em ${despesas[ano] ? despesas[ano].meses : 0} meses`);

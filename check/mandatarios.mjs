@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
-import { resumirMandato, resumirLegislatura } from '../src/regras/mandato.js';
+import { resumirMandato, resumirLegislatura, resumirPresencas } from '../src/regras/mandato.js';
+import { criarCasador } from '../src/regras/nomes.js';
 import { nomeProprio, resumirBens, resumirEleicao, resumirVotos, resultadoProjeto, resultadoNeutro, resultadoVeto, atosDoExecutivo } from '../src/regras/tse.js';
 
 assert.equal(nomeProprio('JOSÉ DA SILVA E SOUZA'), 'José da Silva e Souza');
@@ -46,6 +47,15 @@ const leg = resumirLegislatura([
 assert.deepEqual([leg.total, leg.executivo, leg.porGrupo.melhoria, leg.porGrupo.cobranca, leg.porAno['2022'].total], [2, 1, 1, 1, 1]);
 assert.deepEqual([leg.porVereador.ana.total, leg.porVereador.ana.emCoautoria, leg.porVereador.beto.total, leg.porVereador.beto.cobranca], [1, 1, 2, 1]);
 assert.deepEqual(leg.semDono, [{ nome: 'Fulano de Tal', n: 1 }]);
+
+const casarAntigo = criarCasador([{ id: 'ana', nome: 'Ana Lima', apelido: 'Ana' }, { id: 'beto', nome: 'Roberto Souza', apelido: 'Beto' }]);
+const pres = resumirPresencas([
+  { ano: 2021, arquivo: 'a.pdf', sessoes: ['02/02', '09/02', '16/02'], linhas: [{ nome: 'Ana Lima', marcas: ['P', 'A', null] }, { nome: 'Roberto Souza* –', marcas: [null, 'AJ', null] }, { nome: 'Fulano de Tal', marcas: ['P', null, null] }] },
+  { ano: 2021, arquivo: 'b.pdf', sessoes: ['09/02'], linhas: [{ nome: 'Ana Lima', marcas: ['P'] }] },
+], casarAntigo);
+assert.deepEqual([pres.sessoes, pres.primeira, pres.ultima], [2, '2021-02-02', '2021-02-09']); // 16/02 sem marca e 09/02 repetido em outro arquivo não contam
+assert.deepEqual([pres.porVereador.ana, pres.porVereador.beto], [{ P: 1, A: 1, AJ: 0, total: 2 }, { P: 0, A: 0, AJ: 1, total: 1 }]);
+assert.deepEqual(pres.semDono, [{ nome: 'Fulano de Tal', n: 1 }]);
 
 assert.equal(resultadoProjeto(''), 'sem');
 assert.equal(resultadoProjeto('Emenda rejeitada. Projeto aprovado por unanimidade de votos na 30ª Reunião.'), 'aprovado');
