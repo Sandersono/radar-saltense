@@ -1,9 +1,10 @@
 // Páginas do prefeito e do vice-prefeito e o cartão de bens declarados ao TSE (usado também nas páginas de vereador).
 // pessoas: data/referencia/tse-candidatos.json (gravado por src/ferramentas/tse-candidatos.js).
-import { ANO_INICIO, fichaOficial } from '../config.js';
+import { ANO_INICIO, APEX, fichaOficial } from '../config.js';
 import { esc, normalizar } from '../util/texto.js';
 import { atosDoExecutivo, resultadoNeutro } from '../regras/tse.js';
-import { layout, ENDERECO, dataBR, link, aviso, foto, seloFonte, cartaoNumero, reais, numero, sumario, apelidoHtml, paginaAusente } from './base.js';
+import { GRUPOS } from '../regras/classificar.js';
+import { layout, ENDERECO, dataBR, link, aviso, foto, seloFonte, cartaoNumero, reais, numero, sumario, apelidoHtml, paginaAusente, barraProporcao, GRUPOS_PUBLICOS } from './base.js';
 import { cartaoCampanha } from './campanha.js';
 import { fotoSite } from './util.js';
 
@@ -138,7 +139,34 @@ function secaoPapelVice(p, d) {
 </section>`;
 }
 
+const PORTAL_PROPOSITURAS = `${APEX}?p=742:92`;
+const temMandatoCamara = (m) => Boolean(m && m.total > 0 && m.porGrupo && m.periodo && m.periodo.inicio && m.periodo.fim);
+
+// Mandato anterior na Câmara: data/referencia/vice-vereador.json, gravado por src/ferramentas/vice-vereador.js.
+function secaoMandatoCamara(p, m) {
+  if (!temMandatoCamara(m)) return '';
+  const { inicio, fim } = m.periodo;
+  const e = p.eleicoes.find((x) => x.ano === inicio - 1 && /vereador/i.test(x.cargo || '') && /^se elegeu/.test(resultadoNeutro(x.resultado)));
+  const anos = Object.keys(m.porAno || {}).sort();
+  const linhas = anos.map((a) => `<tr><td data-rotulo="Ano">${esc(a)}</td>${GRUPOS_PUBLICOS.map((g) => `<td data-rotulo="${esc(GRUPOS[g])}">${numero(m.porAno[a][g] || 0)}</td>`).join('')}<td data-rotulo="Total">${numero(m.porAno[a].total || 0)}</td></tr>`).join('');
+  const leis = Array.isArray(m.leis) ? m.leis : [];
+  const extra = (x) => `<span class="nota">${x.autores > 1 ? `com mais ${pl(x.autores - 1, 'autor', 'autores')}; ` : ''}${x.solucao ? `registro na ficha: ${esc(String(x.solucao).trim())}` : 'sem registro de votação na ficha'}</span> `;
+  const grafias = (m.grafias || []).map((g) => `"${esc(g)}"`);
+  return `<section id="vereador" class="secao cartao">
+<h2>Na Câmara, de ${esc(inicio)} a ${esc(fim)}</h2>
+${e ? `<p>Na eleição de ${esc(e.ano)}, ${esc(p.nome)} ${esc(resultadoNeutro(e.resultado))} para vereador de Salto (${link(e.link, `candidatura de ${esc(e.ano)} no TSE`)}).</p>` : ''}
+<p>O portal de proposituras da Câmara registra <strong>${pl(m.total, 'proposta', 'propostas')}</strong> com esse nome entre os autores de ${esc(inicio)} a ${esc(fim)}${m.primeira && m.ultima ? `, da primeira em ${dataBR(m.primeira)} à última em ${dataBR(m.ultima)}` : ''}${m.emCoautoria ? `; ${numero(m.emCoautoria)} com outros autores` : ''}.</p>
+${barraProporcao(GRUPOS_PUBLICOS.map((g) => ({ rotulo: GRUPOS[g], valor: m.porGrupo[g] || 0, classe: `g-${g}` })))}
+${linhas ? `<h3>Ano a ano</h3>
+<table class="tabela-empilha"><thead><tr><th>Ano</th>${GRUPOS_PUBLICOS.map((g) => `<th>${esc(GRUPOS[g])}</th>`).join('')}<th>Total</th></tr></thead><tbody>${linhas}</tbody></table>` : ''}
+${leis.length ? `<details><summary>Propostas de lei, uma a uma <span class="num">${leis.length}</span></summary><ul class="lista">${leis.map((x) => itemProjeto(x, extra(x))).join('')}</ul></details>` : ''}
+<p>${seloFonte(PORTAL_PROPOSITURAS, 'portal de proposituras da Câmara')}</p>
+<p class="nota">${grafias.length ? `Conta as propostas em que o portal escreve o nome como ${grafias.join(' ou ')}.` : ''}${m.foraPorGrafia ? ` Ficaram de fora ${pl(m.foraPorGrafia, 'proposta assinada', 'propostas assinadas')} só com o primeiro nome, que sozinho não identifica a pessoa.` : ''} Os grupos seguem a mesma classificação usada para os vereadores atuais; "propostas de lei" inclui projetos de lei, de resolução, de decreto legislativo e de emenda à Lei Orgânica. O "registro na ficha" é o campo "solução" inteiro, como a Câmara escreveu; o Radar não resume nem classifica esse texto. Presença e votos em plenário desse período não são contados aqui: o Radar acompanha as sessões a partir de ${ANO_INICIO}.${m.coletadoEm ? ` Lido do portal em ${dataBR(String(m.coletadoEm).slice(0, 10))}.` : ''}</p>
+</section>`;
+}
+
 // chave: 'prefeito' ou 'vice'. opcoes.foto: arquivo da foto oficial já recortada para o site (sem ela, saem as iniciais).
+// opcoes.mandatoAnterior: resumo do mandato anterior na Câmara (só o vice tem).
 export function paginaMandatario(chave, d, pessoas = {}, opcoes = {}) {
   const c = CARGOS[chave];
   const p = pessoas[chave];
@@ -151,6 +179,10 @@ export function paginaMandatario(chave, d, pessoas = {}, opcoes = {}) {
   const recente = p.eleicoes.find((e) => e.bens);
   const bensRecentes = recente && recente.bens.itens ? recente : null;
 
+  // Arquivo do mandato anterior com formato inesperado: a seção não sai e o resto da página segue.
+  let secaoCamara = '';
+  if (chave === 'vice') { try { secaoCamara = secaoMandatoCamara(p, opcoes.mandatoAnterior); } catch { secaoCamara = ''; } }
+
   const secoes = chave === 'prefeito'
     ? `${secaoProjetos(projetos)}
 ${secaoVetos(vetos)}
@@ -159,14 +191,17 @@ ${cartaoVotos(p)}
 ${campanha ? `<div id="campanha">${cartaoCampanha(campanha, { titulo: 'Campanha de 2024', sujeito: `${p.nome} recebeu` })}</div>` : ''}
 ${cartaoPatrimonio(p)}`
     : `${secaoPapelVice(p, d)}
+${secaoCamara}
 ${cartaoVotos(p)}
 ${cartaoPatrimonio(p)}`;
+  const camara = secaoCamara ? opcoes.mandatoAnterior : null;
 
   const nDe = (r) => projetos.filter((x) => x.resultado === r).length;
   const numeros = [
     projetos.length && cartaoNumero({ valor: numero(projetos.length), rotulo: `projetos enviados à Câmara desde ${ANO_INICIO}`, href: '#projetos' }),
     projetos.length && cartaoNumero({ valor: numero(nDe('aprovado') + nDe('comissao')), rotulo: `com aprovação na ficha (${numero(nDe('aprovado'))} em plenário, ${numero(nDe('comissao'))} em comissão)`, href: '#projetos' }),
     vetos.length && cartaoNumero({ valor: numero(vetos.length), rotulo: 'projetos com veto votado pela Câmara', href: '#vetos' }),
+    camara && cartaoNumero({ valor: numero(camara.total), rotulo: `propostas na Câmara de ${camara.periodo.inicio} a ${camara.periodo.fim}`, href: '#vereador' }),
     p.votos2024 && Number.isFinite(p.votos2024.votos) && cartaoNumero({ valor: numero(p.votos2024.votos), rotulo: `votos ${p.votos2024.chapa ? 'da chapa ' : ''}em 2024${Number.isFinite(p.votos2024.pct) ? ` (${pctBR(p.votos2024.pct)}% dos válidos)` : ''}`, href: '#votos' }),
     bensRecentes && cartaoNumero({ valor: reais(bensRecentes.bens.total), rotulo: `em bens declarados ao TSE em ${bensRecentes.ano}`, href: '#patrimonio' }),
   ].filter(Boolean);
@@ -191,7 +226,7 @@ ${opcoes.foto ? '<p class="credito">Foto: Prefeitura de Salto</p>' : ''}
 <p class="abertura">${esc(abertura)}</p>
 ${numeros.length ? `<div class="grade-numeros">\n${numeros.join('\n')}\n</div>` : ''}
 </section>
-${sumario(secoes, [['projetos', 'Projetos'], ['vetos', 'Vetos'], ['gestao', 'Gestão'], ['papel', 'O papel do vice'], ['votos', 'Votos em 2024'], ['campanha', 'Campanha'], ['patrimonio', 'Bens declarados']])}
+${sumario(secoes, [['projetos', 'Projetos'], ['vetos', 'Vetos'], ['gestao', 'Gestão'], ['papel', 'O papel do vice'], ['vereador', 'Na Câmara'], ['votos', 'Votos em 2024'], ['campanha', 'Campanha'], ['patrimonio', 'Bens declarados']])}
 ${secoes}
 <nav class="secao" aria-labelledby="t-veja">
 <h2 id="t-veja">Veja também</h2>
@@ -200,7 +235,7 @@ ${secoes}
 
   const descricao = chave === 'prefeito'
     ? `${p.nome}, prefeito de Salto/SP: projetos enviados à Câmara, vetos, promessas, campanha de 2024 e bens declarados ao TSE. Dados oficiais.`
-    : `${p.nome}, vice-prefeito de Salto/SP: candidaturas, resultado nas eleições e bens declarados ao TSE. Dados oficiais.`;
+    : `${p.nome}, vice-prefeito de Salto/SP: ${camara ? `propostas na Câmara de ${camara.periodo.inicio} a ${camara.periodo.fim}, ` : ''}candidaturas, votos e bens declarados ao TSE. Dados oficiais.`;
   return layout({
     titulo: `${p.nome}, ${c.cargo} de Salto/SP`,
     descricao,

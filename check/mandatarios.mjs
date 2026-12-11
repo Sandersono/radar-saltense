@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { resumirMandato } from '../src/regras/mandato.js';
 import { nomeProprio, resumirBens, resumirEleicao, resumirVotos, resultadoProjeto, resultadoNeutro, resultadoVeto, atosDoExecutivo } from '../src/regras/tse.js';
 
 assert.equal(nomeProprio('JOSÉ DA SILVA E SOUZA'), 'José da Silva e Souza');
@@ -24,6 +25,17 @@ assert.ok(!/12345678901|998877|a@b\.c|1970|SECRETA/.test(JSON.stringify(e)));
 const votos = resumirVotos([{ sqcand: '1', vap: '100', pvap: '10,50' }, { sqcand: '2', vap: '300', pvap: '31,50' }, { sqcand: '3', vap: '100', pvap: '10,50' }]);
 assert.deepEqual(votos.get('2'), { votos: 300, pct: 31.5, posicao: 1, candidaturas: 3 });
 assert.deepEqual(votos.get('3'), { votos: 100, pct: 10.5, posicao: 2, candidaturas: 3 });
+
+const mandato = resumirMandato([
+  { id: '1', categoria: 'Indicação', numero: '10', autores: ['Fábio Jorge Rodrigues'], data: '2021-03-01', ementa: 'Tapa-buraco', solucao: '' },
+  { id: '2', categoria: 'Lei Ordinária', numero: '5', autores: ['Fabio Jorge', 'Outra Pessoa'], data: '2022-05-02', ementa: 'Dispõe sobre algo. SOLUÇÃO FINAL: Aprovado', solucao: 'Aprovado' },
+  { id: '3', categoria: 'Requerimento', numero: '7', autores: ['Fabio'], data: '2022-06-01', ementa: 'Pergunta', solucao: '' },
+  { id: '4', categoria: 'Indicação', numero: '11', autores: ['Fabio Jorge Rodrigues'], data: '', ementa: 'Sem data', solucao: '' },
+], ['Fabio Jorge Rodrigues', 'Fabio Jorge']);
+assert.equal(mandato.total, 2);
+assert.deepEqual([mandato.porGrupo.melhoria, mandato.porGrupo.lei, mandato.porGrupo.cobranca], [1, 1, 0]);
+assert.deepEqual([mandato.emCoautoria, mandato.primeira, mandato.ultima, mandato.porAno['2022'].total], [1, '2021-03-01', '2022-05-02', 1]);
+assert.deepEqual(mandato.leis.map((l) => [l.id, l.autores, l.ementa]), [['2', 2, 'Dispõe sobre algo.']]);
 
 assert.equal(resultadoProjeto(''), 'sem');
 assert.equal(resultadoProjeto('Emenda rejeitada. Projeto aprovado por unanimidade de votos na 30ª Reunião.'), 'aprovado');

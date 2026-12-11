@@ -52,6 +52,8 @@ export const ARQUIVO_ENTENDA = 'data/referencia/entenda.json';
 export const ARQUIVO_LASTMOD = 'data/processado/lastmod.json';
 export const ARQUIVO_OFICIAIS = 'data/referencia/bairros-oficiais.json';
 export const ARQUIVO_TSE = 'data/referencia/tse-candidatos.json';
+// Mandato de vereador do vice-prefeito (2021 a 2024), gravado por src/ferramentas/vice-vereador.js.
+export const ARQUIVO_VICE_VEREADOR = 'data/referencia/vice-vereador.json';
 
 async function lerJson(caminho) {
   try { return JSON.parse(await readFile(caminho, 'utf8')); } catch (e) { if (e.code === 'ENOENT') return null; throw e; }
@@ -99,6 +101,9 @@ export async function gerarSite(d, destino, semanasSalvas = null, { lastmod: arq
     if (tse && tse.pessoas) pessoasTse = tse.pessoas;
     else avisar(`TSE: ${ARQUIVO_TSE} não existe; páginas de prefeito e vice e os bens declarados não gerados.`);
   } catch (e) { avisar(`TSE: ${ARQUIVO_TSE} ilegível (${e.message}); páginas de prefeito e vice e os bens declarados não gerados.`); }
+  // Opcional: sem o arquivo, a página do vice sai sem a seção da Câmara.
+  let mandatoVice = null;
+  try { mandatoVice = await lerJson(ARQUIVO_VICE_VEREADOR); } catch (e) { avisar(`Mandato de vereador do vice: ${ARQUIVO_VICE_VEREADOR} ilegível (${e.message}); a seção não sai.`); }
   const temMandatario = (k) => Boolean(pessoasTse[k] && Array.isArray(pessoasTse[k].eleicoes) && pessoasTse[k].eleicoes.length);
 
   // Páginas que não saem nesta rodada somem do rodapé e das listas (links nunca quebram).
@@ -195,7 +200,7 @@ export async function gerarSite(d, destino, semanasSalvas = null, { lastmod: arq
     if (!temMandatario(k)) continue;
     // Foto oficial (site da Prefeitura), recortada como as dos vereadores; sem ela, a página sai com as iniciais.
     const temFoto = await tentar(`Foto de ${c.cargo}`, async () => { await recortarFoto(`data/bruto/${c.foto}`, `${destino}/${fotoSite(c.foto)}`); return true; });
-    await tentar(`Página ${c.caminho}`, () => pagina(c.caminho, paginaMandatario(k, d, pessoasTse, { foto: temFoto ? c.foto : null })));
+    await tentar(`Página ${c.caminho}`, () => pagina(c.caminho, paginaMandatario(k, d, pessoasTse, { foto: temFoto ? c.foto : null, mandatoAnterior: k === 'vice' ? mandatoVice : null })));
   }
   await pagina('obras.html', paginaObras(d));
   await pagina('fontes.html', paginaFontes(d));

@@ -1,0 +1,339 @@
+{
+  "fonte": "https://cmsalto.sisvetor.com.br/ords/cmsalto/f?p=742:92",
+  "coletadoEm": "2026-12-11T11:43:12.230Z",
+  "periodo": {
+    "inicio": 2021,
+    "fim": 2024
+  },
+  "grafias": [
+    "Fabio Jorge Rodrigues",
+    "Fabio Jorge"
+  ],
+  "foraPorGrafia": 3,
+  "total": 736,
+  "porGrupo": {
+    "melhoria": 574,
+    "cobranca": 115,
+    "homenagem": 11,
+    "lei": 31,
+    "outros": 5
+  },
+  "porAno": {
+    "2021": {
+      "total": 125,
+      "melhoria": 70,
+      "cobranca": 43,
+      "homenagem": 1,
+      "lei": 10,
+      "outros": 1
+    },
+    "2022": {
+      "total": 64,
+      "melhoria": 10,
+      "cobranca": 37,
+      "homenagem": 4,
+      "lei": 11,
+      "outros": 2
+    },
+    "2023": {
+      "total": 109,
+      "melhoria": 73,
+      "cobranca": 23,
+      "homenagem": 3,
+      "lei": 8,
+      "outros": 2
+    },
+    "2024": {
+      "total": 438,
+      "melhoria": 421,
+      "cobranca": 12,
+      "homenagem": 3,
+      "lei": 2,
+      "outros": 0
+    }
+  },
+  "emCoautoria": 47,
+  "primeira": "2021-02-09",
+  "ultima": "2024-11-19",
+  "leis": [
+    {
+      "id": "33849",
+      "categoria": "Decreto Legislativo",
+      "numero": "1",
+      "data": "2024-04-17",
+      "ementa": "Modifica a redação e revoga artigos do Decreto Legislativo nº 06 de 23 de novembro de 2022 - Prêmio Câmara de Inovação e Tecnologia.",
+      "solucao": "Projeto de Decreto Legislativo aprovado por unanimidade de votos na reunião ordinária realizada no dia 21.05.2024.",
+      "autores": 3
+    },
+    {
+      "id": "33809",
+      "categoria": "Lei Ordinária",
+      "numero": "37",
+      "data": "2024-04-12",
+      "ementa": "Regulamenta a cessão onerosa de direito à nomeação de eventos e equipamentos públicos municipais na cidade de Salto, e dá outras providências (Naming Rights).",
+      "solucao": "Projeto aprovado por unanimidade de votos na 21ª Reunião Ordinária realizada no dia 25.06.2024. Veto aprovado por maioria de votos, sendo contrário os vereadores Cícero Granjeiro Landim, Antônio Cordeiro dos Santos, Vinicius Saudino de Moraes, Fabio Jorge Rodrigues e José Benedito de Carvalho, na 28ª Reunião Ordinária realizada no dia 13.08.2024.",
+      "autores": 1
+    },
+    {
+      "id": "32551",
+      "categoria": "Lei Ordinária",
+      "numero": "77",
+      "data": "2023-08-08",
+      "ementa": "\"Estatuto Municipal da Pessoa com Deficiência do Município da Estância Turística de Salto\"",
+      "solucao": "EMENDA N°01 AO PL N°77/2023 APROVADO POR UNANIMIDADE DE VOTOS. COM AUSÊNCIA DO VEREADOR ANTÔNIO CORDEIRO DOS SANTOS. VOTAÇÃO EM DESTAQUE DO ARTIGO 15 APROVADO POR MAIORIA DE VOTOS, SENDO CONTRÁRIOS OS VEREADORES GIDEON TAVARES E DANIEL FRAGA MOREIRA BERTANI E COM AUSÊNCIA DO VERADOR ANTÔNIO CORDEIRO DOS SANTOS E FÁBIO JORGE RODRIGUES. PROJETO DE LEI E EMENDA APROVADOS POR UNANIMIDADE DE VOTOS, COM AUSÊNCIA DOS VERADORES ANTÔNIO CORDEIRO DOS SANTOS E GIDEON TAVARES NA REUNIÃO ORDINÁRIA REALIZADA DIA 07/11/2023. Solução Final do Veto: Votação em destaque art. 12 - veto deste artigo aprovado por maioria de votos, sendo contrário o vereador Fábio Jorge Rodrigues. Veto rejeitado por maioria de votos, sendo contrários ao veto os vereadores Cícero Granjeiro Landim, Vinicius Saudino, Antonio Cordeiro dos Santos, Fábio Jorge Rodrigues, Daniel Bertani e Alessandro Dernival da Silva.",
+      "autores": 8
+    },
+    {
+      "id": "32516",
+      "categoria": "Lei Ordinária",
+      "numero": "76",
+      "data": "2023-08-02",
+      "ementa": "\"Dispõe sobre a divulgação da lista de espera para consultas, exames médicos e procedimentos cirúrgicos, e dá outras providências - Lei do Tempo Justo na Saúde\"",
+      "solucao": "Retirado a Pedido do Autor Através do Ofício GAB N°43/2023 - jpvb De 02.08.2023. Arquivado em 09.08.2023.",
+      "autores": 7
+    },
+    {
+      "id": "32121",
+      "categoria": "Resolução",
+      "numero": "1",
+      "data": "2023-05-24",
+      "ementa": "\"Altera a Redação do Parágrafo único do Artigo 20 da Resolução n°03/2008 (que tratando número de membros da Comissão de Justiça e Redação).\"",
+      "solucao": "- Emenda n°01 ao Projeto de Resolução n°01/2023 Rejeitada por Maioria de Votos. Contrário: Cícero Granjeiro Landim, Vinícius Saudino de Moraes, Antônio Cordeiro dos Santos, Fabio Jorge Rodrigues, Daniel Fraga Moreira Bertani e José Benedito de Carvalho \"Macaia\". - Projeto de Resolução n°01/2023 Aprovada por Maioria de Votos. Contrário: Ezequiel de Souza Damasceno e Henrique Balseiros Chamosa Neto",
+      "autores": 8
+    },
+    {
+      "id": "31920",
+      "categoria": "Lei Ordinária",
+      "numero": "48",
+      "data": "2023-04-19",
+      "ementa": "\"Institui, no âmbito do Município de Salto, o mês Maio Furta-cor, dedicado às Ações de conscientização, incentivo ao cuidado e Promoção da Saúde Mental Materna\".",
+      "solucao": "Projeto e Emenda Aprovados por Unanimidade de Votos na Reunião Ordinária Realizada dia 23.05.2023. Ausente: Vereador Vinicius Saudino.",
+      "autores": 1
+    },
+    {
+      "id": "31793",
+      "categoria": "Lei Ordinária",
+      "numero": "37",
+      "data": "2023-04-04",
+      "ementa": "\"Dispõe sobre a execução do hino nacional e do hino do município de Salto nas escolas da rede municipal de ensino e dá outras providências.\"",
+      "solucao": "Solicitado Retirada a Pedido dos Autores na 19° Reunião Ordinária Realizada em 13 de Junho de 2023. Aprovada a Retirada por Maioria de Votos. Contrário: Vereador Gideon Tavares.",
+      "autores": 2
+    },
+    {
+      "id": "31712",
+      "categoria": "Lei Ordinária",
+      "numero": "30",
+      "data": "2023-03-29",
+      "ementa": "\"Dispõe a política \"antibullying\" nas instruções de ensino no Município de Salto.\"",
+      "solucao": "Projeto e Emenda Aprovados por unanimidade de Votos na Reunião Ordinária realizada no dia 10.05.2023",
+      "autores": 1
+    },
+    {
+      "id": "31786",
+      "categoria": "Ementa Lei Orgânica",
+      "numero": "3",
+      "data": "2023-03-29",
+      "ementa": "\" Altera a Lei Orgânica Municipal para adequar o percentual de receita corrente líquida disponível para as emendas impositivas individuais, nos termos do disposto nos §§ 6° e 8° da Constituição do Estado de São Paulo.\"",
+      "solucao": "1° Votação na 15° Reunião Ordinária do Dia 16.05.2023 - Emenda Aprovada por Unanimidade de Votos. Ausente - Vereador Fabio Jorge Rodrigues - Projeto Aprovado por Maioria de Votos. Contrário - Vereador Daniel Fraga Moreira Bertani. Ausente - Vereador Fabio Jorge Rodrigues 2° Votação na 17° Reunião Ordinária do Dia 30.05.2023 - Emenda Aprovada por Unanimidade de Votos. Ausente - Vereador Fabio Jorge Rodrigues - Projeto Aprovado por Maioria de Votos. Contrário - Vereador Daniel Fraga Moreira Bertani. Ausente - Vereador Fabio Jorge Rodrigues",
+      "autores": 6
+    },
+    {
+      "id": "31605",
+      "categoria": "Ementa Lei Orgânica",
+      "numero": "2",
+      "data": "2023-03-27",
+      "ementa": "Altera a Lei Orgânica Municipal para adequar o percentual de receita corrente líquida disponível para as emendas impositivas individuais, nos termos do disposto nos §§ 6° e 8° da Constituição do Estado de São Paulo.",
+      "solucao": "\"Retirado a pedido do autor através do ofício Gab. n° 22/2023 de 28.03.2023.\"",
+      "autores": 6
+    },
+    {
+      "id": "31026",
+      "categoria": "Lei Ordinária",
+      "numero": "104",
+      "data": "2022-12-09",
+      "ementa": "Modifica a redação dos artigos 2º e 3º de Lei Ordinária nº3720/2018 - OBRIGA O PODER PÚBLICO A DIVULGAR LISTA DETALHADA DAS OBRAS PÚBLICAS EM ANDAMENTO NO MUNICÍPIO DA ESTÂNCIA TURÍSTICA DE SALTO E DÁ OUTRAS PROVIDÊNCIAS.(Dispõe sobre tabelas específica de obras públicas em andamento no Município da Estância Turística de Salto.)",
+      "solucao": "PROJETO E EMENDA APROVADOS POR UNANIMIDADE DE VOTOS NA REUNIÃO ORDINÁRIA DO DIA 07.03.2023",
+      "autores": 4
+    },
+    {
+      "id": "31004",
+      "categoria": "Lei Ordinária",
+      "numero": "103",
+      "data": "2022-12-09",
+      "ementa": "Dispõe sobre o plano de metas anual com feedback semestral da Estância Turística de Salto.",
+      "solucao": "Retirado a pedido do autor através do ofício gab nº88/2022 de 21.12.2022. Arquivado em 21.12.2022.",
+      "autores": 3
+    },
+    {
+      "id": "30997",
+      "categoria": "Lei Ordinária",
+      "numero": "100",
+      "data": "2022-12-01",
+      "ementa": "Dispõe sobre o Dia do Nordestino, conforme especifica, dentro da legislação municipal referente a datas comemorativas, eventos e feriados da Estância Turística de Salto - Lei nº3985 de 2022.",
+      "solucao": "Projeto aprovado por unanimidade de votos na Reunião Ordinária do dia 28.02.2023 AUTÓGRAFO Nº 04/2023 - OFÍCIO Nº 60/2023 - PROTOCOLADO EM 01.03.2023",
+      "autores": 3
+    },
+    {
+      "id": "30904",
+      "categoria": "Decreto Legislativo",
+      "numero": "5",
+      "data": "2022-10-24",
+      "ementa": "Institui premiações concedidas às escolas públicas municipais de destaque em diversos indicadores.",
+      "solucao": "Aprovado com emenda por unanimidade de votos em 17.11.2022. Projeto de Decreto Legislativo nº05/2022 - enviado para publicação em 28.11.2022",
+      "autores": 1
+    },
+    {
+      "id": "30739",
+      "categoria": "Lei Ordinária",
+      "numero": "79",
+      "data": "2022-09-29",
+      "ementa": "Ficam revogadas as seguintes Leis Municipais: Lei Ordinária 3771/2019; Lei Ordinária 3524/2015; Lei Ordinária 3424/2015; Lei Ordinária 3274/2014; Lei Ordinária 3148/2012; Lei Ordinária 3127/2012; Lei Ordinária 3038/2010; Lei Ordinária 3022/2010; Lei Ordinária 3020/2010; Lei Ordinária 2975/2009; Lei Ordinária 2968/2009; Lei Ordinária 2948/2009; Lei Ordinária 2928/2009; Lei Ordinária 2923/2008; Lei Ordinária 2844/2007; Lei Ordinária 2840/2007; Lei Ordinária 2603/2004; Lei Ordinária 2599/2004; Lei Ordinária 2578/2004; Lei Ordinária 2532/2004; Lei Ordinária 2590/2004; Lei Ordinária 2560/2004; Lei Ordinária 2561/2004; Lei Ordinária 2481/2003; Lei Ordinária 2447/2002; Lei Ordinária 2426/2002; Lei Ordinária 2407/2002; Lei Ordinária 2305/2001; Lei Ordinária 2292/2001; Lei Ordinária 2332/2001; Lei Ordinária 2192/1999; Lei Ordinária 2005/1997; Lei Ordinária 2041/1997; Lei Ordinária 2027/1997; Lei Ordinária 2005/1997; Lei Ordinária 1923/1996; Lei Ordinária 1899/1996; Lei Ordinária 1890/1995; Lei Ordinária 1801/1994; Lei Ordinária 1783/1994; Lei Ordinária 1743/1993; Lei Ordinária 1699/1993; Lei Ordinária 1454/1991; Lei Ordinária 1261/1988; Lei Ordinária 1152/1986; Lei Ordinária 1151/1986; Lei Ordinária 1047/1980; Lei Ordinária 955/1978; Lei Ordinária 221/1956; Lei Ordinária 241/1956; Lei Ordinária 202/1955; 146/1952; 124/1952. Veto Parcial Inciso XII, XV, XXVIII, XXIX.",
+      "solucao": "Aprovado por maioria de votos em 08.11.2022. Votos contrários: vereadores Gideon, Vinicius e Macaia. Emenda e Subemenda aprovadas por unanimidade de votos. Autógrafo nº63/2022 - Encaminhado ao Executivo através do ofício nº386/2022 - protocolado em 17.,11.2022. Vencimento do autógrafo: 08.12.2022 Veto rejeitado por maioria de votos na reunião ordinária de 14.02.2023 Votos a favor: Kiel, Gideon, Henrique e Macaia. Votos Contrários: Cícero, Saudino, Cordeiro, Fábio Jorge, Daniel Bertani e Alessandro. Encaminhado Autógrafo 63-22 A - Ofício 38-23, protocolado em 15.02.2023.",
+      "autores": 2
+    },
+    {
+      "id": "30645",
+      "categoria": "Lei Ordinária",
+      "numero": "75",
+      "data": "2022-08-19",
+      "ementa": "Dispõe sobre o procedimento para a instalação de infraestrutura de suporte para Estação Transmissora de Radiocomunicação - ETR, nos termos da legislação federal vigente.(Obs: Lei modificada pela lei 4067/23 - acrescenta $4 do art 4º, VII do art. 5º, art. 13A, modifica I do art. 6º, art. 12, art 13 e III, $1, $2 do art. 14).",
+      "solucao": "Aprovado com emenda por unanimidade de votos em reunião ordinária de 11.10.2022. Autógrafo nº59/2022 - Encaminhado através do ofício nº340/2022 - protocolo 18.10.2022. Vencimento autógrafo: 09.11.2022.",
+      "autores": 1
+    },
+    {
+      "id": "30501",
+      "categoria": "Lei Ordinária",
+      "numero": "72",
+      "data": "2022-07-18",
+      "ementa": "Dispõe sobre a presença de \"doulas\" durante o parto nas maternidades situadas no município de Salto e dá outras providências.",
+      "solucao": "Aprovado com emendas por unanimidade de votos em 25.10.2022. Autógrafo nº61/2022 - Encaminhado ao Executivo através do ofício nº363/2022 - protocolado em 01.11.2022. Vencimento autógrafo: 25.11.2022.",
+      "autores": 1
+    },
+    {
+      "id": "30456",
+      "categoria": "Lei Ordinária",
+      "numero": "66",
+      "data": "2022-07-04",
+      "ementa": "Dispõe sobre a prática de nepotismo no âmbito do Poder Legislativo e Poder Executivo de Salto.",
+      "solucao": "Aprovado por unanimidade de votos em reunião ordinária de 16.08.2022. Ausente o vereador Ezequiel de Souza Damasceno, Autógrafo nº50/2022 - encaminhado através do ofício nº275/2022 protocolado em 23.08.2022. Vencimento: 16.09.2022.",
+      "autores": 6
+    },
+    {
+      "id": "30453",
+      "categoria": "Lei Ordinária",
+      "numero": "64",
+      "data": "2022-06-28",
+      "ementa": "Dispõe sobre a coleta de amostras das águas de reservatórios das escolas, creches e unidades de saúde do Município de Salto para análise e dá outras providências.",
+      "solucao": "Aprovado com emenda por unanimidade de votos em reunião ordinária de 30/08/2022. Autógrafo nº51/2022 - Encaminhado através do ofício 290/2022 - Protocolado em 01/09/2022.",
+      "autores": 2
+    },
+    {
+      "id": "30384",
+      "categoria": "Lei Ordinária",
+      "numero": "61",
+      "data": "2022-06-21",
+      "ementa": "Dispõe sobre a identificação das empresas que contratam com o município de Salto, cumpridoras das Leis e Decretos Federais referentes à obrigatoriedade do preenchimento das cotas de aprendizes e deficientes e dá outras providências.",
+      "solucao": "Aprovado por unanimidade de votos em reunião ordinária de 26.07.2022. Ausente o vereador Vinicius Saudino de Moraes. Autógrafo n º48/2022 - encaminhado através do ofício nº244/2022 - protocolado em 29.07.2022.",
+      "autores": 1
+    },
+    {
+      "id": "29736",
+      "categoria": "Lei Ordinária",
+      "numero": "12",
+      "data": "2022-02-07",
+      "ementa": "Altera a lei municipal nº3713 de 13 de dezembro de 2017, que instituiu o Diário Oficial do Município. (Benefícios Tributários).(Obs: alterações feitas: inclui-se o inciso III, no § 3º, do art. 4º da lei nº3713/17 - vide artigo 1 da lei nº3942/22.)(Obs: Esta lei foi complementada pela lei municipal nº3976 de 15 de setembro de 2022.)",
+      "solucao": "Aprovado por unanimidade de votos em reunião extraordinária realizada em 15.03.2022. Encaminhado autógrafo nº11/2022 - Ofício nº65/2022 - Protocolado em 17.03.2022. vencimento autógrafo para publicação : 07.04.2022",
+      "autores": 1
+    },
+    {
+      "id": "29471",
+      "categoria": "Lei Ordinária",
+      "numero": "104",
+      "data": "2021-11-16",
+      "ementa": "Acrescenta o parágrafo 3º no artigo 1º da Lei nº3910/2021, que institui na Estância Turística de Salto a possibilidade e o direito aos munícipes de acesso a meios e formas de pagamento digitais para quitação de débitos de natureza tributária e não tributária.(Obs: Lei sem revogação e sem alteração, no momento.)",
+      "solucao": "Aprovado por unanimidade de votos em 07.12.2021. Encaminhado autógrafo nº76/2021, através do ofício nº495/2021 protocolado em 08.12.2021.",
+      "autores": 1
+    },
+    {
+      "id": "29453",
+      "categoria": "Lei Ordinária",
+      "numero": "101",
+      "data": "2021-11-05",
+      "ementa": "Revoga a lei municipal nº3901/21 - Sistema Estacionamento Rotativo - (Obs: Lei 3901/21 - Altera a lei municipal nº3242 de 05 de dezembro de 2013, a qual dispõe sobre o Sistema de Estacionamento Rotativo nas vias e logradouros público da Estância Turística de Salto e dá outras providências.)",
+      "solucao": "Retirado a pedido dos autores através do ofício nº260/2021 - JB de 16.11.2021.",
+      "autores": 5
+    },
+    {
+      "id": "29120",
+      "categoria": "Lei Ordinária",
+      "numero": "86",
+      "data": "2021-08-24",
+      "ementa": "Institui no município da Estância Turística de Salto a possibilidade e o direito aos munícipes de acesso a meios e formas de pagamento digitais para quitação de débitos de natureza tributária e não tributária, como PIX, demais formas de transferência bancária (por banco) e operações de cartão de débito e crédito.(Obs: Esta lei foi alterada pela lei municipal nº3926/21 - alteração feita: acréscimo do parágrafo 3º no artigo 1º da lei nº3910/21 - vide artigo 1º da lei nº3926/21.)(Obs: Lei sem revogação, no momento.)",
+      "solucao": "Aprovado por unanimidade de votos em reunião ordinária de 14.10.2021. Encaminhado autógrafo nº63/2021 - Ofício ADM nº413/2021 - protocolo 15.10.2021. Veto - rejeitado por unanimidade de votos em 07.12.2021. Encaminhado autógrafo nº63-A/2021, através do ofício nº496/2021 protocolado em 08.12.2021.",
+      "autores": 1
+    },
+    {
+      "id": "28982",
+      "categoria": "Lei Ordinária",
+      "numero": "80",
+      "data": "2021-07-30",
+      "ementa": "Institui a política de transparência em relação ao imposto predial e territorial urbano - IPTU.(Obs: Incluído Decreto Municipal nº1020B, Ano V, de 18 de fevereiro de 2022.) (Obs: Lei sem revogação e sem alteração, no momento.)",
+      "solucao": "Aprovado por unanimidade de votos em reunião ordinária de 21/09/21. Encaminhado o autógrafo nº56/21 - Ofício nº376/21 - Protocolado em 24.09.21 Veto - Rejeitado por maioria de votos em reunião ordinária de 09.11.21. Contrário vereador Gideon. Autógrafo nº55/21-A - Encaminhado através do ofício ADM nº466/21 - Protocolado em 10.11.2021.",
+      "autores": 1
+    },
+    {
+      "id": "28787",
+      "categoria": "Lei Ordinária",
+      "numero": "69",
+      "data": "2021-07-05",
+      "ementa": "Altera a lei nº3713 de 13 de dezembro de 2017, que dispõe sobre a instituição do diário oficial do município.(Obs: Alterações feitas: alteração do artigo 4º e acréscimo do artigo 5-A a lei nº3713/17.)(Obs: Lei sem revogação e sem alteração, no momento.)",
+      "solucao": "Aprovado com emenda por maioria de votos em 10.08.2021. Encaminhado autógrafo nº47/2021 - Ofício ADM nº297/2021 - Protocolo 13.08.2021.",
+      "autores": 1
+    },
+    {
+      "id": "28666",
+      "categoria": "Lei Ordinária",
+      "numero": "57",
+      "data": "2021-06-07",
+      "ementa": "Altera a lei municipal nº3242 de 05 de dezembro de 2013, a qual dispõe sobre o Sistema de Estacionamento Rotativo nas vias e logradouros público da Estância Turística de Salto e dá outras providências.(Obs: Zona Azul.)(Obs: alterações feitas na lei nº3242/13: acréscimo dos parágrafos 4º e 5º ao artigo 1º da lei nº3242/13; altera o artigo 4º da mesma lei; altera o caput e acrescenta as alíneas \"e\" e \"f\" ao artigo 5º da mesma lei; fica suprimida a alínea \"c\" em duplicidade no artigo 5º da mesma lei e altera numeração dos artigos 14, 15, 16, 17, 18 e 19 da mesma lei.)(Obs: ADIN anexa através do acórdão de registro nº 2022.0000427671 do dia 01 de junho de 2022 - julgada procedente.)(Obs: Lei sem revogação e sem alteração, no momento.)",
+      "solucao": "Parecer Contrário - Rejeitado por maioria de votos em 13.07.2021 - Projeto de Lei segue em tramitação. Favor: Edival e Daniel. Contra: Macaia, Alessandro, Michel, Fabio, Ezequiel, Henrique, Vinicius e Gideon. Aprovado por maioria de votos em reunião ordinária de 17.08.2021. Encaminhado autógrafo nº48/2021 - Ofício ADM nº303/2021 - Protocolo 18.08.2021. Votos contrários: Edival, Gideon e Daniel. Veto rejeitado por maioria de votos em reunião ordinária de 28.09.2021. Encaminhado autógrafo 48-a - Ofício ADM nº386/2021 - protocolado em 30.09.2021. Votos favoráveis ao Veto: Vereadores Daniel, Edival e Gideon. Votos contrários ao Veto: Alessandro, Cordeiro, Ezequiel, Fabio, Henrique, José benedito, Vinícius.",
+      "autores": 4
+    },
+    {
+      "id": "28509",
+      "categoria": "Lei Ordinária",
+      "numero": "28",
+      "data": "2021-04-19",
+      "ementa": "Dispõe sobre a manutenção mínima da frota de ônibus do transporte público para atender as orientações sanitárias de distanciamento social durante o enfrentamento da COVID-19.",
+      "solucao": "Retirado a pedido dos autores em 04.05.2021 - art.88 e 99 III do regimento interno - ofício adm nº138/2021 de 04.05.2021.",
+      "autores": 2
+    },
+    {
+      "id": "28532",
+      "categoria": "Lei Ordinária",
+      "numero": "26",
+      "data": "2021-04-15",
+      "ementa": "Dispõe sobre o desconto de 20% nas taxas de inscrições de concursos públicos no município da Estância Turística de Salto, aos candidatos em que constem o nome no Registro Nacional Positivo de Condutores (RNPC) nos termos da Lei Federal 14.071 de 13 de outubro de 2020.(Obs: Lei sem revogação e sem alteração, no momento.)",
+      "solucao": "Aprovado por unanimidade de votos em reunião ordinária de 25.05,2021. Encaminhado autógrafo nº23/2021 - ofício adm nº164/2021 - protocolo em 26.05.2021.",
+      "autores": 3
+    },
+    {
+      "id": "28472",
+      "categoria": "Lei Ordinária",
+      "numero": "23",
+      "data": "2021-04-01",
+      "ementa": "Dispõe sobre sanções do município contra fraudes, ao não cumprimento da ordem na vacinação contra o coronavírus e dá outras providências.(Obs: Lei sem revogação e sem alteração, no momento.)",
+      "solucao": "Aprovado por unanimidade de votos em reunião ordinária de 27.04.21. Autógrafo nº18/2021 - Ofício nº129/2021 - Protocolo em 28.04.2021",
+      "autores": 1
+    },
+    {
+      "id": "28378",
+      "categoria": "Lei Ordinária",
+      "numero": "8",
+      "data": "2021-03-04",
+      "ementa": "Dispõe sobre o reconhecimento da prática da atividade física e do exercício físico ministrados por profissional de educação física, como essenciais para a população do município de Salto em estabelecimentos prestadores de serviços destinados a essa finalidade em tempos de crises ocasionados por moléstias contagiosas ou catástrofes naturais.(Obs: Lei sem revogação e sem alteração, no momento.)",
+      "solucao": "Aprovado por unanimidade de votos em reunião ordinária de 20/04/2021.",
+      "autores": 1
+    }
+  ]
+}
