@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { nomeProprio, resumirBens, resumirEleicao, resultadoProjeto, resultadoNeutro, resultadoVeto, atosDoExecutivo } from '../src/regras/tse.js';
+import { nomeProprio, resumirBens, resumirEleicao, resumirVotos, resultadoProjeto, resultadoNeutro, resultadoVeto, atosDoExecutivo } from '../src/regras/tse.js';
 
 assert.equal(nomeProprio('JOSÉ DA SILVA E SOUZA'), 'José da Silva e Souza');
 
@@ -20,6 +20,10 @@ assert.equal(e.local, 'Salto');
 assert.equal(e.coligacao, 'Salto X');
 assert.equal(e.link, 'https://divulgacandcontas.tse.jus.br/divulga/#/candidato/SUDESTE/SP/2045202024/7/2024/70050');
 assert.ok(!/12345678901|998877|a@b\.c|1970|SECRETA/.test(JSON.stringify(e)));
+
+const votos = resumirVotos([{ sqcand: '1', vap: '100', pvap: '10,50' }, { sqcand: '2', vap: '300', pvap: '31,50' }, { sqcand: '3', vap: '100', pvap: '10,50' }]);
+assert.deepEqual(votos.get('2'), { votos: 300, pct: 31.5, posicao: 1, candidaturas: 3 });
+assert.deepEqual(votos.get('3'), { votos: 100, pct: 10.5, posicao: 2, candidaturas: 3 });
 
 assert.equal(resultadoProjeto(''), 'sem');
 assert.equal(resultadoProjeto('Emenda rejeitada. Projeto aprovado por unanimidade de votos na 30ª Reunião.'), 'aprovado');

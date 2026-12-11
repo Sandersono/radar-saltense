@@ -19,6 +19,28 @@ export const URL_GOVERNO = 'https://salto.sp.gov.br/prefeito/';
 const pl = (n, um, varios) => `${numero(n)} ${n === 1 ? um : varios}`;
 const juntar = (xs) => (xs.length > 1 ? `${xs.slice(0, -1).join(', ')} e ${xs[xs.length - 1]}` : xs[0] || '');
 
+// Resultado de 2024 em Salto no app do TSE: cargo 11 = prefeito, 13 = vereador.
+export const urlResultados = (cargo) => `https://resultados.tse.jus.br/oficial/app/index.html#/eleicao/619/uf/sp/mu/70050/cargo/${cargo === 'vereador' ? 13 : 11}/vis/nominal/resultados`;
+const pctBR = (v) => Number(v).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+// Votos na eleição de 2024 (apuração oficial do TSE). Para o vice, são os votos da chapa.
+export function cartaoVotos(p, { id = 'votos' } = {}) {
+  const v = p && p.votos2024;
+  if (!v || !Number.isFinite(v.votos)) return '';
+  const cargo = v.cargo === 'vereador' ? 'vereador' : 'prefeito';
+  // O total de candidaturas é o das que aparecem na apuração, não o de todos os registros.
+  const posicao = v.posicao && v.candidaturas
+    ? ` ${v.chapa ? 'A chapa teve' : 'Teve'} a ${v.posicao === 1 ? '' : `${numero(v.posicao)}ª `}maior votação entre as ${numero(v.candidaturas)} candidaturas a ${cargo} na apuração do TSE.`
+    : '';
+  // Para vereador o TSE calcula o percentual sobre os votos em candidaturas e em partidos, incluídos os anulados sub judice.
+  const base = cargo === 'vereador' ? 'dos votos em candidaturas e partidos para vereador, pelo cálculo do TSE' : 'dos votos válidos para prefeito';
+  return `<section id="${esc(id)}" class="secao cartao">
+<h2>Votos em 2024</h2>
+<p>${v.chapa ? 'A chapa recebeu' : 'Recebeu'} <strong>${pl(v.votos, 'voto', 'votos')}</strong>${Number.isFinite(v.pct) ? ` (${pctBR(v.pct)}% ${base})` : ''}.${posicao}</p>
+<p>${seloFonte(urlResultados(cargo), 'resultado da eleição de 2024 no TSE')}</p>
+</section>`;
+}
+
 // Bens declarados em cada candidatura. Só tipo e valor: a descrição de cada bem (endereço, placa) fica no TSE.
 export function cartaoPatrimonio(p, { id = 'patrimonio', titulo = 'Bens declarados ao TSE' } = {}) {
   const eleicoes = ((p && p.eleicoes) || []).filter((e) => e && e.bens);
@@ -133,9 +155,11 @@ export function paginaMandatario(chave, d, pessoas = {}, opcoes = {}) {
     ? `${secaoProjetos(projetos)}
 ${secaoVetos(vetos)}
 ${secaoGestao(d)}
+${cartaoVotos(p)}
 ${campanha ? `<div id="campanha">${cartaoCampanha(campanha, { titulo: 'Campanha de 2024', sujeito: `${p.nome} recebeu` })}</div>` : ''}
 ${cartaoPatrimonio(p)}`
     : `${secaoPapelVice(p, d)}
+${cartaoVotos(p)}
 ${cartaoPatrimonio(p)}`;
 
   const nDe = (r) => projetos.filter((x) => x.resultado === r).length;
@@ -143,6 +167,7 @@ ${cartaoPatrimonio(p)}`;
     projetos.length && cartaoNumero({ valor: numero(projetos.length), rotulo: `projetos enviados à Câmara desde ${ANO_INICIO}`, href: '#projetos' }),
     projetos.length && cartaoNumero({ valor: numero(nDe('aprovado') + nDe('comissao')), rotulo: `com aprovação na ficha (${numero(nDe('aprovado'))} em plenário, ${numero(nDe('comissao'))} em comissão)`, href: '#projetos' }),
     vetos.length && cartaoNumero({ valor: numero(vetos.length), rotulo: 'projetos com veto votado pela Câmara', href: '#vetos' }),
+    p.votos2024 && Number.isFinite(p.votos2024.votos) && cartaoNumero({ valor: numero(p.votos2024.votos), rotulo: `votos ${p.votos2024.chapa ? 'da chapa ' : ''}em 2024${Number.isFinite(p.votos2024.pct) ? ` (${pctBR(p.votos2024.pct)}% dos válidos)` : ''}`, href: '#votos' }),
     bensRecentes && cartaoNumero({ valor: reais(bensRecentes.bens.total), rotulo: `em bens declarados ao TSE em ${bensRecentes.ano}`, href: '#patrimonio' }),
   ].filter(Boolean);
 
@@ -166,7 +191,7 @@ ${opcoes.foto ? '<p class="credito">Foto: Prefeitura de Salto</p>' : ''}
 <p class="abertura">${esc(abertura)}</p>
 ${numeros.length ? `<div class="grade-numeros">\n${numeros.join('\n')}\n</div>` : ''}
 </section>
-${sumario(secoes, [['projetos', 'Projetos'], ['vetos', 'Vetos'], ['gestao', 'Gestão'], ['papel', 'O papel do vice'], ['campanha', 'Campanha'], ['patrimonio', 'Bens declarados']])}
+${sumario(secoes, [['projetos', 'Projetos'], ['vetos', 'Vetos'], ['gestao', 'Gestão'], ['papel', 'O papel do vice'], ['votos', 'Votos em 2024'], ['campanha', 'Campanha'], ['patrimonio', 'Bens declarados']])}
 ${secoes}
 <nav class="secao" aria-labelledby="t-veja">
 <h2 id="t-veja">Veja também</h2>

@@ -45,6 +45,13 @@ export function resumirEleicao(j = {}, e = {}) {
   };
 }
 
+// Votos de um cargo na apuração do TSE (lista `cand` do arquivo de resultados): por SQ_CANDIDATO, os votos, o
+// percentual dos votos válidos, a posição pela votação (empate divide a posição) e quantas candidaturas havia.
+export function resumirVotos(cands = []) {
+  const lista = cands.map((c) => ({ sq: String(c.sqcand), votos: Number(c.vap), pct: Number(String(c.pvap).replace(',', '.')) })).filter((c) => Number.isFinite(c.votos));
+  return new Map(lista.map((c) => [c.sq, { votos: c.votos, pct: c.pct, posicao: 1 + lista.filter((o) => o.votos > c.votos).length, candidaturas: lista.length }]));
+}
+
 // Resultado de uma candidatura sem palavra com gênero ("Eleito" vira "se elegeu"). "Concorrendo" não é resultado
 // (candidatura que não chegou à apuração) e sai vazio; texto desconhecido passa como o TSE publica.
 export function resultadoNeutro(texto) {

@@ -1,11 +1,18 @@
 {
   "fonte": "https://divulgacandcontas.tse.jus.br/divulga/",
-  "coletadoEm": "2026-12-11T10:26:13.710Z",
+  "coletadoEm": "2026-12-11T10:54:29.276Z",
   "pessoas": {
     "prefeito": {
       "nome": "José Geraldo Garcia",
       "nomeUrna": "Geraldo Garcia",
       "sq": "250001985008",
+      "votos2024": {
+        "votos": 31843,
+        "pct": 49.25,
+        "posicao": 1,
+        "candidaturas": 4,
+        "cargo": "prefeito"
+      },
       "eleicoes": [
         {
           "ano": 2024,
@@ -220,6 +227,14 @@
       "nome": "Fábio Jorge Rodrigues",
       "nomeUrna": "Prof Fabio Jorge",
       "sq": "250001985009",
+      "votos2024": {
+        "votos": 31843,
+        "pct": 49.25,
+        "posicao": 1,
+        "candidaturas": 4,
+        "cargo": "prefeito",
+        "chapa": true
+      },
       "eleicoes": [
         {
           "ano": 2026,
@@ -315,6 +330,13 @@
       "nome": "Almir de Melo Santos",
       "nomeUrna": "Almir da Adega",
       "sq": "250002207762",
+      "votos2024": {
+        "votos": 1026,
+        "pct": 1.63,
+        "posicao": 10,
+        "candidaturas": 224,
+        "cargo": "vereador"
+      },
       "eleicoes": [
         {
           "ano": 2024,
@@ -346,6 +368,13 @@
       "nome": "Antonio Moreira Sobrinho",
       "nomeUrna": "Antônio Moreira",
       "sq": "250001985485",
+      "votos2024": {
+        "votos": 1399,
+        "pct": 2.22,
+        "posicao": 4,
+        "candidaturas": 224,
+        "cargo": "vereador"
+      },
       "eleicoes": [
         {
           "ano": 2024,
@@ -377,6 +406,13 @@
       "nome": "Arildo Guadagnini",
       "nomeUrna": "Arildo Guadagnini",
       "sq": "250002156072",
+      "votos2024": {
+        "votos": 1167,
+        "pct": 1.85,
+        "posicao": 6,
+        "candidaturas": 224,
+        "cargo": "vereador"
+      },
       "eleicoes": [
         {
           "ano": 2024,
@@ -416,6 +452,13 @@
       "nome": "Clayton Aparecido dos Santos",
       "nomeUrna": "Cleiton Bispo",
       "sq": "250002208134",
+      "votos2024": {
+        "votos": 991,
+        "pct": 1.57,
+        "posicao": 14,
+        "candidaturas": 224,
+        "cargo": "vereador"
+      },
       "eleicoes": [
         {
           "ano": 2024,
@@ -451,6 +494,13 @@
       "nome": "Edemilson Pereira dos Santos",
       "nomeUrna": "Edemilson Santos",
       "sq": "250002062689",
+      "votos2024": {
+        "votos": 1823,
+        "pct": 2.9,
+        "posicao": 3,
+        "candidaturas": 224,
+        "cargo": "vereador"
+      },
       "eleicoes": [
         {
           "ano": 2024,
@@ -553,6 +603,13 @@
       "nome": "Edival Pereira Rosa",
       "nomeUrna": "Edival Preto",
       "sq": "250002210533",
+      "votos2024": {
+        "votos": 1133,
+        "pct": 1.8,
+        "posicao": 7,
+        "candidaturas": 224,
+        "cargo": "vereador"
+      },
       "eleicoes": [
         {
           "ano": 2024,
@@ -686,6 +743,13 @@
       "nome": "Graziela Costa Leite",
       "nomeUrna": "Dra. Grazi",
       "sq": "250002209293",
+      "votos2024": {
+        "votos": 3591,
+        "pct": 5.71,
+        "posicao": 1,
+        "candidaturas": 224,
+        "cargo": "vereador"
+      },
       "eleicoes": [
         {
           "ano": 2026,
@@ -869,6 +933,13 @@
       "nome": "Henrique Balseiros Chamosa Neto",
       "nomeUrna": "Prof Henrique Balseiros",
       "sq": "250001985477",
+      "votos2024": {
+        "votos": 2852,
+        "pct": 4.53,
+        "posicao": 2,
+        "candidaturas": 224,
+        "cargo": "vereador"
+      },
       "eleicoes": [
         {
           "ano": 2024,
@@ -916,6 +987,13 @@
       "nome": "Luzia de Fatima Izidorio Vidal",
       "nomeUrna": "Luzia Vidal",
       "sq": "250002209298",
+      "votos2024": {
+        "votos": 725,
+        "pct": 1.15,
+        "posicao": 23,
+        "candidaturas": 224,
+        "cargo": "vereador"
+      },
       "eleicoes": [
         {
           "ano": 2024,
@@ -1032,6 +1110,13 @@
       "nome": "Michel Oliveira Rodrigues da Silva",
       "nomeUrna": "Chell Oliveira",
       "sq": "250002207276",
+      "votos2024": {
+        "votos": 1236,
+        "pct": 1.96,
+        "posicao": 5,
+        "candidaturas": 224,
+        "cargo": "vereador"
+      },
       "eleicoes": [
         {
           "ano": 2026,
@@ -1094,6 +1179,13 @@
       "nome": "Rogerio dos Santos Filho",
       "nomeUrna": "Dr Rogério Pinheiro",
       "sq": "250002211017",
+      "votos2024": {
+        "votos": 1093,
+        "pct": 1.74,
+        "posicao": 8,
+        "candidaturas": 224,
+        "cargo": "vereador"
+      },
       "eleicoes": [
         {
           "ano": 2024,

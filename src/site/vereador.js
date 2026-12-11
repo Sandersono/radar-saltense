@@ -3,7 +3,7 @@ import { GRUPOS } from '../regras/classificar.js';
 import { esc } from '../util/texto.js';
 import { layout, ENDERECO, CAMARA_JSONLD, SUFIXO, MAX_TITULO, dataBR, link, aviso, foto, seloFonte, barraProporcao, cartaoNumero, reais, numero, GRUPOS_PUBLICOS, AVISO_NOMES, apelidoHtml } from './base.js';
 import { cartaoCampanha } from './campanha.js';
-import { cartaoPatrimonio } from './mandatario.js';
+import { cartaoPatrimonio, cartaoVotos } from './mandatario.js';
 import { cartaoEmendas } from './emendas.js';
 import { URL_RH_CAMARA, mesAno } from './camara.js';
 import { percentual, fotoSite } from './util.js';
@@ -204,6 +204,7 @@ ${aviso(`Leitura do documento oficial de votações, que só cita quem votou con
 ${cartaoSalario(v, d)}
 ${cartaoRespostas(v, d)}
 ${cartaoEmendas(v, d)}
+${cartaoVotos(opcoes.patrimonio)}
 ${cartaoCampanha(d.camara.campanha.candidatos[v.id])}
 ${cartaoPatrimonio(opcoes.patrimonio)}
 ${citados.length ? `<section id="bairros-citados" class="secao cartao">

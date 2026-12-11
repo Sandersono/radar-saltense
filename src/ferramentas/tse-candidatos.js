@@ -3,7 +3,7 @@
 // nascimento e a descrição de cada bem não são gravados. Rodar à mão: node src/ferramentas/tse-candidatos.js
 import { readFile, writeFile } from 'node:fs/promises';
 import { UA } from '../config.js';
-import { resumirEleicao, nomeProprio } from '../regras/tse.js';
+import { resumirEleicao, resumirVotos, nomeProprio } from '../regras/tse.js';
 
 const FONTE = 'https://divulgacandcontas.tse.jus.br/divulga/';
 const API = `${FONTE}rest/v1/candidatura/buscar`;
@@ -21,6 +21,17 @@ async function buscar({ nrAno, sgUe, idEleicao }, id) {
   await pausa(400);
   return r.json();
 }
+
+// Apuração de 2024 em Salto (arquivo de resultados do TSE): 0011 = prefeito, 0013 = vereador.
+const RESULTADOS = (cargo) => `https://resultados.tse.jus.br/oficial/ele2024/619/dados/sp/sp70050-c${cargo}-e000619-u.json`;
+async function votosDoCargo(cargo) {
+  const r = await fetch(RESULTADOS(cargo), { headers: { 'User-Agent': UA, Accept: 'application/json' }, signal: AbortSignal.timeout(60000) });
+  if (!r.ok) throw new Error(`TSE respondeu HTTP ${r.status} para os resultados do cargo ${cargo}.`);
+  const j = await r.json();
+  return resumirVotos(j.carg[0].agr.flatMap((a) => a.par.flatMap((p) => p.cand)));
+}
+const votosPrefeito = await votosDoCargo('0011');
+const votosVereador = await votosDoCargo('0013');
 
 const campanha = JSON.parse(await readFile('data/referencia/campanha-2024.json', 'utf8'));
 const alvos = { ...FIXOS };
@@ -45,8 +56,12 @@ for (const [chave, sq] of Object.entries(alvos)) {
     }
   }
   eleicoes.sort((a, b) => b.ano - a.ano);
-  pessoas[chave] = { nome: GRAFIAS[chave] || nomeProprio(atual.nomeCompleto), nomeUrna: nomeProprio(atual.nomeUrna), sq, eleicoes };
-  console.log(chave, '|', pessoas[chave].nome, '|', eleicoes.map((e) => `${e.ano} ${e.cargo} ${e.resultado} ${e.bens ? `${e.bens.itens} bens ${e.bens.total}` : 'sem bens'}`).join('; '));
+  // O vice não tem votos próprios: valem os da chapa, que o TSE registra na candidatura a prefeito.
+  const v = chave === 'vice' ? votosPrefeito.get(FIXOS.prefeito) : (chave === 'prefeito' ? votosPrefeito : votosVereador).get(String(sq));
+  if (!v) throw new Error(`${chave}: sem votos de 2024 no arquivo de resultados do TSE.`);
+  const votos2024 = { ...v, cargo: chave in FIXOS ? 'prefeito' : 'vereador', ...(chave === 'vice' ? { chapa: true } : {}) };
+  pessoas[chave] = { nome: GRAFIAS[chave] || nomeProprio(atual.nomeCompleto), nomeUrna: nomeProprio(atual.nomeUrna), sq, votos2024, eleicoes };
+  console.log(chave, '|', pessoas[chave].nome, '|', `${votos2024.votos} votos ${votos2024.pct}% ${votos2024.posicao}º de ${votos2024.candidaturas}`, '|', eleicoes.map((e) => `${e.ano} ${e.cargo} ${e.resultado} ${e.bens ? `${e.bens.itens} bens ${e.bens.total}` : 'sem bens'}`).join('; '));
 }
 
 await writeFile('data/referencia/tse-candidatos.json', `${JSON.stringify({ fonte: FONTE, coletadoEm: new Date().toISOString(), pessoas }, null, 2)}\n`);
