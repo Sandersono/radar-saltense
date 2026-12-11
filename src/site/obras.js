@@ -102,6 +102,7 @@ ${completo ? `<details><summary>ver descrição completa</summary><p>${esc(o.obj
 <p class="obra-situacao">${esc(situacao(o))}</p>
 <dl class="obra-dados">${linhas.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${v}</dd>`).join('')}</dl>
 ${notas.length ? `<p class="nota">${esc(notas.join(' '))}</p>` : ''}
+${o.nota ? `<p class="nota">${esc(o.nota.texto)} ${o.nota.fontes.map((f) => seloFonte(f.url, f.rotulo)).join(' ')}</p>` : ''}
 ${o.promessas.length ? `<p class="obra-promessas">${o.promessas.map((n) => `<a class="tag" href="promessas.html#${esc(idPromessa(n))}">Promessa ${esc(n)}</a>`).join(' ')}</p>` : ''}
 <p class="obra-links">${links.join(' ')}</p>
 </li>`;
@@ -127,7 +128,7 @@ function secaoFontes(f) {
 <li><strong>Painel de Obras do TCE-SP:</strong> a situação (no prazo, atrasada, paralisada) das obras que a Prefeitura declarou ao Tribunal. O painel é atualizado duas vezes por ano e não traz obras abaixo de R$ 96.050.${f.tceDataBase ? ` Data-base: ${esc(f.tceDataBase)}.` : ''} ${seloFonte(URL_TCE, 'Painel de Obras (TCE-SP)')}</li>
 <li><strong>Consulta de Obras Paralisadas:</strong> página da Prefeitura com as obras que ela mesma declara paralisadas.${f.paralisadasModificado ? ` Página atualizada em ${esc(diaBR(f.paralisadasModificado))}.` : ''} ${seloFonte(f.paralisadasLink || URL_PARALISADAS, 'página da Prefeitura')}</li>
 </ul>
-<p class="nota">"Paralisada", "atrasada" e "no prazo" são palavras das fontes, sempre com o nome de quem disse. A ligação entre uma obra e uma promessa do plano de governo é conferida à mão. Empresas aparecem pelo nome; contratado pessoa física aparece só como "pessoa física".</p>
+<p class="nota">"Paralisada", "atrasada" e "no prazo" são palavras das fontes, sempre com o nome de quem disse. A ligação entre uma obra e uma promessa do plano de governo é conferida à mão. Nota escrita à mão em um cartão traz o link da fonte de onde saiu. Empresas aparecem pelo nome; contratado pessoa física aparece só como "pessoa física".</p>
 </section>`;
 }
 

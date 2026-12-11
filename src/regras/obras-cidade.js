@@ -301,6 +301,16 @@ export function mesclarFontesObras(a, b) {
 const RE_PNCP = /^\d{14}-[12]-\d{6}\/\d{4}$/;
 const RE_OBRASGOV = /^\d+\.\d{2}-\d{2}$/;
 const RE_ID = /^[a-z0-9]+(-[a-z0-9]+)*$/;
+// Obra que só existe no Painel de Obras do TCE-SP (contrato de antes de 2025): CNPJ da empresa e ano do contrato.
+const RE_TCE = /^\d{14}-\d{4}$/;
+// Nota escrita à mão para o cartão da obra: só entra com texto e pelo menos uma fonte (endereço https e rótulo).
+const fonteDeNota = (f) => Boolean(f && typeof f === 'object' && /^https:\/\//.test(f.url || '') && typeof f.rotulo === 'string' && f.rotulo.trim());
+const notaDaLigacao = (l) => {
+  const n = l && l.nota;
+  if (!n || typeof n !== 'object' || typeof n.texto !== 'string' || !n.texto.trim() || /[—–]/.test(n.texto)) return null;
+  if (!Array.isArray(n.fontes) || !n.fontes.length || !n.fontes.every(fonteDeNota)) return null;
+  return { texto: n.texto.trim(), fontes: n.fontes.map((f) => ({ url: f.url, rotulo: f.rotulo.trim() })) };
+};
 export const numerosDePromessas = (ref) => new Set(((ref && Array.isArray(ref.areas)) ? ref.areas : [])
   .flatMap((a) => (a && Array.isArray(a.itens) ? a.itens : [])).filter((it) => it && typeof it === 'object').map((it) => String(it.numero)));
 
@@ -315,7 +325,7 @@ export function validarLigacoes(ref, numerosPromessa) {
     if (!RE_ID.test(l.id || '')) problemas.push(`${nome}: id inválido (só letras minúsculas, números e hífen)`);
     else if (ids.has(l.id)) problemas.push(`${nome}: id repetido`);
     ids.add(l.id);
-    for (const [campo, re] of [['pncp', RE_PNCP], ['obrasgov', RE_OBRASGOV]]) {
+    for (const [campo, re] of [['pncp', RE_PNCP], ['obrasgov', RE_OBRASGOV], ['tce', RE_TCE]]) {
       if (l[campo] === undefined) continue;
       if (!Array.isArray(l[campo])) { problemas.push(`${nome}: "${campo}" precisa ser uma lista`); continue; }
       for (const x of l[campo]) {
@@ -326,8 +336,13 @@ export function validarLigacoes(ref, numerosPromessa) {
     }
     if (!Array.isArray(l.promessas)) problemas.push(`${nome}: "promessas" precisa ser uma lista`);
     else for (const n of l.promessas) if (!numerosPromessa.has(String(n))) problemas.push(`${nome}: a promessa ${n} não existe em promessas.json`);
-    const temFonte = (Array.isArray(l.pncp) && l.pncp.length) || (Array.isArray(l.obrasgov) && l.obrasgov.length);
-    if (!temFonte && !(typeof l.pendente === 'string' && l.pendente.trim())) problemas.push(`${nome}: sem PNCP, sem Obrasgov e sem "pendente"`);
+    const temFonte = (Array.isArray(l.pncp) && l.pncp.length) || (Array.isArray(l.obrasgov) && l.obrasgov.length) || (Array.isArray(l.tce) && l.tce.length);
+    if (!temFonte && !(typeof l.pendente === 'string' && l.pendente.trim())) problemas.push(`${nome}: sem PNCP, sem Obrasgov, sem TCE e sem "pendente"`);
+    if (l.nota !== undefined) {
+      const n = l.nota || {};
+      if (typeof n.texto !== 'string' || !n.texto.trim() || /[—–]/.test(n.texto)) problemas.push(`${nome}: "nota" precisa de "texto" (sem travessão)`);
+      if (!Array.isArray(n.fontes) || !n.fontes.length || !n.fontes.every(fonteDeNota)) problemas.push(`${nome}: "nota" precisa de "fontes", cada uma com "url" (https) e "rotulo"`);
+    }
     if (l.buscar !== undefined) {
       if (typeof l.buscar !== 'string' || !l.buscar.trim()) problemas.push(`${nome}: "buscar" precisa ser um texto não vazio`);
       else try { new RegExp(l.buscar, 'i'); } catch { problemas.push(`${nome}: "buscar" não é uma expressão válida`); }
@@ -368,6 +383,10 @@ export function montarObras({ pncp, obrasgov, paralisadas, tce, tceDataBase, lig
   const porFonte = new Map();
   for (const l of ligs) for (const x of [...(Array.isArray(l.pncp) ? l.pncp : []), ...(Array.isArray(l.obrasgov) ? l.obrasgov : [])]) if (!porFonte.has(x)) porFonte.set(x, l);
   const ligDe = (ids) => ids.map((x) => porFonte.get(x)).find(Boolean) || null;
+  // Ligação por "tce": vale para a obra que entra sozinha pelo Painel do TCE-SP (sem par no PNCP).
+  const porTce = new Map();
+  for (const l of ligs) for (const x of (Array.isArray(l.tce) ? l.tce : [])) if (!porTce.has(x)) porTce.set(x, l);
+  const tceLigados = new Set();
 
   const contratacoes = Object.values((pncp && pncp.contratacoes) || {}).filter((c) => ORGAOS[c.cnpj]);
   const unicos = semContratosRepetidos(Object.values((pncp && pncp.contratos) || {}).filter((c) => ORGAOS[c.cnpj] && c.tipo !== 'Empenho'));
@@ -440,7 +459,11 @@ export function montarObras({ pncp, obrasgov, paralisadas, tce, tceDataBase, lig
   const junta = juntarTce(obras, tceLista);
   obras = junta.obras;
   for (const t of junta.sobra) {
+    const chaveTce = `${t.cnpj || 'sem-cnpj'}-${t.ano || 'sem-ano'}`;
+    const ligTce = porTce.get(chaveTce) || null;
+    if (ligTce) tceLigados.add(chaveTce);
     obras.push(nova({
+      ligacao: ligTce,
       ...comObjeto(t.objeto), orgao: orgaoDoTce(t.contratante || ''), empresa: /f[ií]sica/i.test(t.contratado || '') ? 'pessoa física' : t.cnpj ? t.contratado : null,
       fornecedorCnpj: t.cnpj || null, anoContrato: t.ano, valor: t.valor, tipoValor: 'contrato',
       tce: { situacao: t.situacao, paralisada: Boolean(t.paralisada) }, idBase: `tce-${t.cnpj || 'sem-cnpj'}-${t.ano || 'sem-ano'}`,
@@ -480,8 +503,9 @@ export function montarObras({ pncp, obrasgov, paralisadas, tce, tceDataBase, lig
     o.execucao = exec ? { id: exec.id, pct: exec.pct, em: exec.pctEm } : null;
     const promessas = o.ligacao && Array.isArray(o.ligacao.promessas) ? o.ligacao.promessas.map(String).filter((n) => numerosPromessa.has(n)) : [];
     const { idBase, ligacao, ...resto } = o;
+    const nota = notaDaLigacao(ligacao);
     lista.push({
-      ...resto, id, grupo, ligacao: ligacao ? ligacao.id : null, promessas,
+      ...resto, id, grupo, ligacao: ligacao ? ligacao.id : null, promessas, ...(nota ? { nota } : {}),
       vigente: Boolean(o.contrato) && (!o.fimVigencia || o.fimVigencia >= hoje),
       propostasAbertas: Boolean(o.licitacao && o.licitacao.encerramento && o.licitacao.encerramento >= hoje),
     });
@@ -495,6 +519,7 @@ export function montarObras({ pncp, obrasgov, paralisadas, tce, tceDataBase, lig
     const faltam = [
       ...(pncp ? (Array.isArray(l.pncp) ? l.pncp : []).filter((x) => !conhecidos.has(x)) : []),
       ...(obrasgov ? (Array.isArray(l.obrasgov) ? l.obrasgov : []).filter((x) => !conhecidosOg.has(x)) : []),
+      ...(tce ? (Array.isArray(l.tce) ? l.tce : []).filter((x) => !tceLigados.has(x)).map((x) => `${x} (obra só do Painel do TCE-SP)`) : []),
     ];
     if (faltam.length) manutencao.push(`Obras: a ligação "${l.id}" cita ${faltam.join(', ')}, que não ${faltam.length === 1 ? 'apareceu' : 'apareceram'} na coleta; confira data/referencia/obras-ligacoes.json.`);
   }

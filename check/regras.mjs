@@ -94,6 +94,17 @@ import { extrairLocais, tiposPedido } from '../src/regras/local.js';
   assert.deepEqual(tiposPedido('Solicitando informações sobre o formato do edital'), []);
   assert.equal(extrairLocais('na Rua Dr. Barros Júnior, no Centro')[0].nome, 'Rua Dr Barros Júnior');
   assert.equal(extrairLocais('Avenida Prof. Fulano de Tal')[0].nome, 'Avenida Prof Fulano de Tal');
+  // Fim do nome da rua: o resto da frase fica de fora, e a rua que vem depois volta a ser lida.
+  const ruas = (t) => extrairLocais(t).filter((l) => l.tipo === 'rua').map((l) => l.nome);
+  assert.deepEqual(ruas('melhorias na Rua Japão que interliga o Jardim das Nações ao Centro'), ['Rua Japão']);
+  assert.deepEqual(ruas('limpeza da Rua Japão e a retirada de lixo e móveis abandonados'), ['Rua Japão']);
+  assert.deepEqual(ruas('no trecho que liga a Rua Japão ao Bairro Barnabé'), ['Rua Japão']);
+  assert.deepEqual(ruas('entre a Rua Japão e o Parque Rocha Moutonnée'), ['Rua Japão']);
+  assert.deepEqual(ruas('no cruzamento da Avenida Nações Unidas com a Rua Japão'), ['Avenida Nações Unidas', 'Rua Japão']);
+  assert.deepEqual(ruas('na Rua 7 de setembro, no Centro'), ['Rua 7 de setembro']);
+  assert.deepEqual(ruas('na Rua Luis de Brito e Almeida, no Bairro X'), ['Rua Luis de Brito e Almeida']);
+  assert.deepEqual(ruas('nas Avenidas Nove de Julho e dos Migrantes'), ['Avenida Nove de Julho', 'Avenida dos Migrantes']);
+  assert.deepEqual(ruas('na Praça do bairro'), []);
   console.log('ok: local');
 }
 

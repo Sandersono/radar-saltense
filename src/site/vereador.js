@@ -8,6 +8,7 @@ import { cartaoEmendas } from './emendas.js';
 import { URL_RH_CAMARA, mesAno } from './camara.js';
 import { percentual, fotoSite } from './util.js';
 import { amostraBoa } from '../regras/respostas.js';
+import { fraseDivergencia, rotuloRegistro } from '../regras/presenca-divergencias.js';
 
 const ROTULO_MARCA = { P: 'presente', A: 'falta', AJ: 'falta justificada', vazio: 'sem registro' };
 
@@ -138,12 +139,21 @@ export function pessoaJsonLd(v) {
 }
 
 // opcoes.bairros: bairros com página; opcoes.cartao: há prévia própria (marca/og/vereador-<id>.png).
+// opcoes.divergenciasPresenca: sessões em que outro registro oficial diz outra coisa que a lista (de todos os vereadores);
+// opcoes.sessoesSemLista: reuniões com ata publicada e fora das listas. Os dois só avisam: a contagem segue a lista.
 export function paginaVereador(v, d, opcoes = {}) {
   const slugsVotacao = opcoes.slugsVotacao || new Map();
   const props = d.proposituras.filter((p) => p.vereadores.includes(v.id));
   const pres = d.presenca[v.id];
+  const divergem = (opcoes.divergenciasPresenca || []).filter((x) => x.vereador === v.id);
+  const diasDivergentes = new Set(divergem.map((x) => x.data));
+  const avisosDivergem = divergem.map((x) => aviso(`<strong>Registros oficiais divergem na sessão de ${dataBR(x.data)}:</strong> ${esc(fraseDivergencia(x))}. A contagem segue a lista. ${x.url ? seloFonte(x.url, rotuloRegistro(x)) : ''}`)).join('\n');
+  const foraDaLista = (opcoes.sessoesSemLista || []).flatMap((g) => g.sessoes);
+  const notaFora = foraDaLista.length
+    ? `<p class="nota">${foraDaLista.length === 1 ? 'Uma reunião com ata publicada não está nas listas de presença lidas pelo site e fica' : `${foraDaLista.length} reuniões com ata publicada não estão nas listas de presença lidas pelo site e ficam`} fora desta conta, para todos os vereadores: ${foraDaLista.map((s) => dataBR(s.data)).join(', ')}. <a href="../fontes.html#presenca">Veja o motivo e as atas</a>.</p>`
+    : '';
   const sessoes = [...pres.sessoes].reverse().map((s) =>
-    `<tr><td>${dataBR(s.data)}</td><td class="m-${s.marca || 'vazio'}">${s.marca || '—'}</td><td>${link(s.url, 'PDF')}</td></tr>`).join('');
+    `<tr><td>${dataBR(s.data)}</td><td class="m-${s.marca || 'vazio'}">${s.marca || '—'}${diasDivergentes.has(s.data) ? ' <span class="nota">registros divergem</span>' : ''}</td><td>${link(s.url, 'PDF')}</td></tr>`).join('');
   const bolinhas = pres.sessoes.map((s) => {
     const marca = s.marca || 'vazio';
     const texto = `${dataBR(s.data)}: ${ROTULO_MARCA[marca]}`;
@@ -181,12 +191,14 @@ ${cartaoNumero({ valor: String(totalPropostas), rotulo: `propostas desde ${ANO_I
 ${cartaoNumero({ valor: String(v.votosContra), rotulo: 'vezes votou contra' })}
 </div>
 </section>
-<section class="secao cartao">
+<section class="secao cartao" id="presenca">
 <h2>Presença</h2>
 <ul class="bolinhas" aria-label="Presença sessão por sessão, da mais antiga para a mais nova">${bolinhas}</ul>
 <ul class="legenda"><li><span class="ponto b-P" aria-hidden="true"></span>presente</li><li><span class="ponto b-A" aria-hidden="true"></span>falta</li><li><span class="ponto b-AJ" aria-hidden="true"></span>falta justificada</li><li><span class="ponto b-vazio" aria-hidden="true"></span>sem registro</li></ul>
 <p><strong>${pres.P}</strong> presenças, <strong>${pres.A}</strong> faltas e <strong>${pres.AJ}</strong> ausências justificadas, em ${pres.sessoes.length} sessões registradas.</p>
+${avisosDivergem}
 ${aviso(`As sessões extraordinárias aparecem junto com as ordinárias. Célula vazia no PDF não conta como falta.${veja}`)}
+${notaFora}
 <details><summary>Sessão por sessão</summary><table class="tabela-sessoes"><thead><tr><th>Data</th><th>Registro</th><th>Fonte</th></tr></thead><tbody>${sessoes}</tbody></table></details>
 </section>
 <section class="secao cartao">

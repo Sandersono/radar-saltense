@@ -1,0 +1,15 @@
+{
+  "observacao": "Votações em que a ata da sessão diz outra coisa que o documento de votações. O robô não lê atas: cada entrada foi conferida à mão na ata publicada pela Câmara (camarasalto.sp.gov.br/sessoes/atas-das-sessoes). Só entra o que diverge de fato, pela leitura literal dos dois registros: a frase da ata precisa ter o próprio projeto como sujeito e dizer outra coisa que o documento. Registros que se completam não entram (exemplo: PL 81/2025, em que o documento lista seis votos contrários com o presidente entre eles e a ata registra cinco mais o voto de desempate do presidente). 'rotulo' e 'data' precisam ser os do documento de votações; 'documento' completa a frase \"o documento de votações registra ...\", 'ficha' (opcional) completa \"a ficha do projeto no portal da Câmara registra ...\" e 'ata' completa \"a ata da <sessao>, de <data>, registra ...\". A página da votação mostra o aviso \"Registros oficiais divergem\", com o link da ata, e não fecha o placar. Sem travessão nos textos.",
+  "divergencias": [
+    {
+      "rotulo": "Projeto de Lei nº 98/2025",
+      "data": "2026-04-14",
+      "sessao": "11ª Reunião Ordinária",
+      "documento": "aprovação por maioria de votos, com três votos contrários",
+      "ficha": "a Emenda Modificativa nº 01 aprovada por unanimidade de votos e o projeto aprovado por maioria de votos, com os mesmos três votos contrários",
+      "ata": "a emenda aprovada por unanimidade de votos e, em outra frase, o projeto \"aprovado com emenda por unanimidade de votos\", sem citar voto contrário",
+      "url": "https://www.camarasalto.sp.gov.br/pdf/atas-das-sessoes/2026/ordinaria/Ata%20da%2011%20Reunio%20Ordinria%20-%2014-04-2026.pdf",
+      "conferidaEm": "2026-12-11"
+    }
+  ]
+}

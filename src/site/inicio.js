@@ -69,7 +69,20 @@ export function itensRepetidos(lista) {
   return { html, extras: Math.max(0, Math.min(30, lista.length) - 10) };
 }
 
-export function paginaInicial(d) {
+// Perto de "Quem mais faltou": a conta segue a lista de presença, e aqui fica dito onde outro registro oficial
+// (ata ou documento de votações) diz outra coisa. Só os nomes e as datas; o detalhe e o link ficam na página de cada um.
+function notaPresenca(d, divergencias) {
+  if (!divergencias.length) return '';
+  const itens = d.vereadores.map((v) => {
+    const datas = [...new Set(divergencias.filter((x) => x.vereador === v.id).map((x) => x.data))].sort();
+    return datas.length ? `<a href="vereador/${esc(v.id)}.html#presenca">${esc(v.nome)}</a> (${datas.map(dataBR).join(' e ')})` : '';
+  }).filter(Boolean);
+  if (!itens.length) return '';
+  return `<p class="nota">"Presença" e "Faltas" seguem a lista de presença publicada pela Câmara. Em algumas sessões, outro registro oficial (a ata ou o documento de votações) diz outra coisa sobre a presença de: ${itens.join('; ')}. A contagem não muda; o que cada registro diz está na página de cada um. <a href="fontes.html#presenca">Veja a regra</a>.</p>`;
+}
+
+// ctx.divergenciasPresenca: sessões em que outro registro oficial diz outra coisa que a lista de presença.
+export function paginaInicial(d, ctx = {}) {
   const n = d.vereadores.length;
   const salario = SALARIO
     ? `<p class="destaque">Salário pago aos ${n} vereadores desde a posse: <strong id="contador-salario" data-mensal="${SALARIO.valorMensal * n}" data-inicio="${ANO_INICIO}-01-01">—</strong><br><small>Estimativa: ${n} salários de R$ ${SALARIO.valorMensal.toLocaleString('pt-BR')} por mês desde 1º de janeiro de ${ANO_INICIO}. ${link(SALARIO.fonte, 'fonte oficial')}</small></p>`
@@ -119,6 +132,7 @@ ${aviso(AVISO_NOMES)}
 <select id="filtro-partido" aria-label="Filtrar por partido"><option value="">Todos os partidos</option>${partidos.map((p) => `<option>${esc(p)}</option>`).join('')}</select>
 </div>
 <div class="ordens" role="group" aria-label="Ordenar vereadores">${ORDENS.map(([k, r], i) => `<button type="button" class="chip" data-ordem="${k}" aria-pressed="${i === 0}">${r}</button>`).join('')}</div>
+${notaPresenca(d, ctx.divergenciasPresenca || [])}
 <ul id="lista-vereadores" class="cartoes">
 ${d.vereadores.map(cartaoVereador).join('\n')}
 </ul>

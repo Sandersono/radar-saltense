@@ -116,6 +116,13 @@ const ruaProp = (i, ...ruas) => ({ id: String(i), data: `2026-01-0${i}`, grupo: 
 const dRep = { proposituras: [ruaProp(1, 'Rua A Um', 'Rua B Dois'), ruaProp(2, 'Rua A Um e o')], obras: { lista: [] },
   repetidos: [{ rua: 'Rua A Um', tipo: 'buraco', pedidos: [] }, { rua: 'Rua B Dois', tipo: 'buraco', pedidos: [] }] };
 assert.deepEqual(resumoBairro(montarBairros(dRep.proposituras)[0], dRep).repetidos.map((r) => r.rua), ['Rua A Um']);
+// Nome curto e nome completo da mesma rua no mesmo bairro contam juntos (proposta com os dois conta uma vez);
+// com dois nomes longos possíveis ou nome curto de uma palavra só, nada é juntado.
+const dJunta = { proposituras: [ruaProp(1, 'Rua Marechal Deodoro'), ruaProp(2, 'Rua Marechal Deodoro da Fonseca'), ruaProp(3, 'Rua Marechal Deodoro', 'Rua Marechal Deodoro da Fonseca'),
+  ruaProp(4, 'Rua Pero Lopes'), ruaProp(5, 'Rua Pero Lopes de Sousa'), ruaProp(6, 'Rua Pero Lopes de Souza'), ruaProp(7, 'Rua Costa'), ruaProp(8, 'Rua Costa do Marfim')], obras: { lista: [] }, repetidos: [] };
+const ruasJuntas = resumoBairro(montarBairros(dJunta.proposituras)[0], dJunta).ruas;
+assert.deepEqual(ruasJuntas[0], { nome: 'Rua Marechal Deodoro da Fonseca', n: 3, inclui: [{ nome: 'Rua Marechal Deodoro', n: 2 }] });
+assert.ok(ruasJuntas.some((r) => r.nome === 'Rua Pero Lopes') && ruasJuntas.some((r) => r.nome === 'Rua Costa'));
 
 // Apelidos: todo destino existe nos nomes vistos (lista real contra os dados reais).
 assert.ok(validarApelidos({ 'santa cruz': 'Jardim Santa Kruz' }, ['Santa Cruz']).length > 0);

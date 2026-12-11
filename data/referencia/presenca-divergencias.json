@@ -1,0 +1,79 @@
+{
+  "observacao": "Presença: casos em que outro registro oficial diz outra coisa. A contagem do site segue sempre a lista de presença; este arquivo só alimenta o aviso \"Registros oficiais divergem\" e a lista de reuniões fora da conta. Em 'divergencias' entra só o que foi lido na ata publicada pela Câmara (o que o documento de votações mostra é achado por regra, em src/regras/presenca-divergencias.js): 'vereador' é o id, 'lista' é a marca da lista de presença (P, A ou AJ) e 'registra' completa a frase \"a ata da <sessao> registra ...\". A entrada só vale enquanto a lista trouxer a mesma marca. Em 'sessoesSemLista' entram reuniões com ata publicada que não estão em nenhuma lista de presença lida pelo site; 'motivo' completa a frase \"<Mês> de <ano>: ...\" e cada reunião sai sozinha quando a data aparecer em uma lista. Só fato lido no site da Câmara, com o link; sem travessão nos textos.",
+  "divergencias": [
+    {
+      "vereador": "arildo-guadagnini",
+      "data": "2025-11-11",
+      "lista": "P",
+      "sessao": "41ª Reunião Ordinária",
+      "registra": "ausência na abertura da reunião e na votação de dois vetos (aos Autógrafos nº 52/2025 e nº 53/2025)",
+      "url": "https://www.camarasalto.sp.gov.br/pdf/atas-das-sessoes/2025/Ordinarias/Ata%20da%2041%20Reunio%20Ordinria%20-%2011-11-2025.pdf",
+      "conferidaEm": "2026-12-11"
+    },
+    {
+      "vereador": "henrique-balseiros-chamosa-neto",
+      "data": "2026-08-18",
+      "lista": "A",
+      "sessao": "29ª Reunião Ordinária",
+      "registra": "presença na abertura da reunião",
+      "url": "https://www.camarasalto.sp.gov.br/pdf/atas-das-sessoes/2026/ordinaria/Ata%20da%2029%20Reunio%20Ordinria%20-%2018-08-2026.pdf",
+      "conferidaEm": "2026-12-11"
+    },
+    {
+      "vereador": "graziela-costa-leite",
+      "data": "2026-09-10",
+      "lista": "A",
+      "sessao": "32ª Reunião Ordinária",
+      "registra": "presença na abertura da reunião",
+      "url": "https://www.camarasalto.sp.gov.br/pdf/atas-das-sessoes/2026/ordinaria/Ata%20da%2032%20Reunio%20Ordinria%20-%2010-09-2026.pdf",
+      "conferidaEm": "2026-12-11"
+    }
+  ],
+  "sessoesSemLista": [
+    {
+      "mes": "2025-08",
+      "motivo": "a lista de presença publicada traz só as reuniões de 05/08 e 12/08",
+      "conferidaEm": "2026-12-11",
+      "sessoes": [
+        {
+          "data": "2025-08-19",
+          "sessao": "29ª Reunião Ordinária",
+          "url": "https://www.camarasalto.sp.gov.br/pdf/atas-das-sessoes/2025/Ordinarias/Ata%20da%2029%20Reunio%20Ordinria%20-%2019-08-2025.pdf"
+        },
+        {
+          "data": "2025-08-26",
+          "sessao": "30ª Reunião Ordinária",
+          "url": "https://www.camarasalto.sp.gov.br/pdf/atas-das-sessoes/2025/Ordinarias/Ata%20da%2030%20Reunio%20Ordinria%20-%2026-08-2025.pdf"
+        }
+      ]
+    },
+    {
+      "mes": "2026-05",
+      "motivo": "a lista de presença publicada traz os nomes de 11 vereadores do mandato de 2021 a 2024 (2 deles têm mandato hoje) e as datas 07/05, 14/05, 19/05 e 26/05, enquanto as atas são das reuniões de 05/05, 12/05, 19/05 e 26/05; por isso o mês inteiro ficou fora da contagem",
+      "lista": "https://www.camarasalto.sp.gov.br/pdf/presenca-dos-vereadores/2026/presenca-reunioes-maio-2026.pdf",
+      "conferidaEm": "2026-12-11",
+      "sessoes": [
+        {
+          "data": "2026-05-05",
+          "sessao": "14ª Reunião Ordinária",
+          "url": "https://www.camarasalto.sp.gov.br/pdf/atas-das-sessoes/2026/ordinaria/Ata%20da%2014%20Reunio%20Ordinria%20-%2005-05-2026.pdf"
+        },
+        {
+          "data": "2026-05-12",
+          "sessao": "15ª Reunião Ordinária",
+          "url": "https://www.camarasalto.sp.gov.br/pdf/atas-das-sessoes/2026/ordinaria/Ata%20da%2015%20Reunio%20Ordinria%20-%2012-05-2026.pdf"
+        },
+        {
+          "data": "2026-05-19",
+          "sessao": "16ª Reunião Ordinária",
+          "url": "https://www.camarasalto.sp.gov.br/pdf/atas-das-sessoes/2026/ordinaria/Ata%20da%2016%20Reunio%20Ordinria%20-%2019-05-26.pdf"
+        },
+        {
+          "data": "2026-05-26",
+          "sessao": "17ª Reunião Ordinária",
+          "url": "https://www.camarasalto.sp.gov.br/pdf/atas-das-sessoes/2026/ordinaria/Ata%20da%2017%20Reunio%20Ordinria%20-%2026-05-2026.pdf"
+        }
+      ]
+    }
+  ]
+}

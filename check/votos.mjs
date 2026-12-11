@@ -251,4 +251,37 @@ assert.ok(pagDiv.includes('Registros oficiais divergem') && pagDiv.includes('Sem
 const listaDiv = paginaVotacoes(dDiv, ctxDiv);
 assert.ok(listaDiv.includes('Registros oficiais divergem') && !listaDiv.includes('1 contra'));
 
+// Ata conferida à mão que diz outra coisa: mesmo aviso, com a sessão, a data e o link da ata; entrada malformada não entra
+const { validarDivergenciasAta, divergenciasDaAta } = await import('../src/regras/votos.js');
+const refAta = { divergencias: [{ rotulo: 'Moção nº 12/2026', data: '2026-05-05', sessao: '14ª Reunião Ordinária', documento: 'aprovação por maioria de votos', ata: 'aprovação por unanimidade de votos', url: 'https://www.camarasalto.sp.gov.br/pdf/ata.pdf', conferidaEm: '2026-12-11' }] };
+assert.deepEqual(validarDivergenciasAta(refAta), []);
+const ataRuim = { divergencias: [{ ...refAta.divergencias[0], url: 'http://outro', ata: 'a — b' }] };
+assert.equal(validarDivergenciasAta(ataRuim).length, 2);
+// "ficha" é opcional: quando vem, a frase da ficha entra entre a do documento e a da ata
+const refFicha = { divergencias: [{ ...refAta.divergencias[0], ficha: 'a emenda aprovada por unanimidade e o projeto por maioria' }] };
+assert.deepEqual(validarDivergenciasAta(refFicha), []);
+assert.ok(paginaVotacao(pjDiv, { ...dDiv, proposituras: [] }, { ...ctxDiv, divergenciasAta: refFicha }).includes('a ficha do projeto no portal da Câmara registra a emenda aprovada por unanimidade e o projeto por maioria; a ata da 14ª Reunião Ordinária'));
+assert.equal(divergenciasDaAta(refAta, pjDiv, pjDiv.eventos[0]).length, 1);
+assert.equal(divergenciasDaAta(refAta, pjDiv, { data: '2026-05-06' }).length, 0);
+assert.equal(divergenciasDaAta(ataRuim, pjDiv, pjDiv.eventos[0]).length, 0);
+const dAta = { ...dDiv, proposituras: [] };
+assert.ok(!paginaVotacao(pjDiv, dAta, ctxDiv).includes('Registros oficiais divergem'));
+const pagAta = paginaVotacao(pjDiv, dAta, { ...ctxDiv, divergenciasAta: refAta });
+assert.ok(pagAta.includes('Registros oficiais divergem') && pagAta.includes('a ata da 14ª Reunião Ordinária, de 05/05/2026, registra aprovação por unanimidade de votos') && pagAta.includes('https://www.camarasalto.sp.gov.br/pdf/ata.pdf'));
+
+// Presença: outro registro oficial diz outra coisa (a contagem segue a lista). Por regra: voto contra em plenário em dia
+// de falta na lista. À mão: só enquanto a lista traz a marca anotada. Reunião com ata e sem lista sai quando a data aparece.
+const { divergenciasPorRegra, divergenciasDePresenca, sessoesSemLista, validarPresencaDivergencias, fraseDivergencia } = await import('../src/regras/presenca-divergencias.js');
+const presD = { ana: { sessoes: [{ data: '2026-08-11', marca: 'A' }, { data: '2026-08-18', marca: 'A' }] }, bia: { sessoes: [{ data: '2026-08-11', marca: 'P' }, { data: '2026-08-18', marca: 'P' }] } };
+const votD = [{ rotulo: 'Veto X', eventos: [{ data: '2026-08-11', resultado: 'Veto rejeitado', contra: ['ana', 'bia'], url: 'https://pdf' }, { data: '2026-08-18', resultado: 'Aprovado na comissão', contra: ['ana'] }] }];
+assert.deepEqual(divergenciasPorRegra(votD, presD).map((x) => `${x.vereador} ${x.data} ${x.lista}`), ['ana 2026-08-11 A']);
+const entradaAta = { vereador: 'ana', data: '2026-08-18', lista: 'A', sessao: '29ª Reunião Ordinária', registra: 'presença na abertura da reunião', url: 'https://www.camarasalto.sp.gov.br/pdf/ata.pdf', conferidaEm: '2026-12-11' };
+const refPres = { divergencias: [entradaAta, { ...entradaAta, vereador: 'bia' }], sessoesSemLista: [{ mes: '2026-05', motivo: 'a lista saiu com outros nomes', conferidaEm: '2026-12-11', sessoes: [{ data: '2026-05-05', sessao: '14ª Reunião Ordinária', url: 'https://www.camarasalto.sp.gov.br/pdf/a.pdf' }, { data: '2026-08-11', sessao: '28ª Reunião Ordinária', url: 'https://www.camarasalto.sp.gov.br/pdf/b.pdf' }] }] };
+assert.deepEqual(validarPresencaDivergencias(refPres, ['ana', 'bia']), []);
+assert.equal(validarPresencaDivergencias(refPres, ['ana']).length, 1);
+const todasDiv = divergenciasDePresenca(refPres, { presenca: presD, votacoes: votD });
+assert.deepEqual(todasDiv.map((x) => `${x.vereador} ${x.data} ${x.registro}`), ['ana 2026-08-11 votacoes', 'ana 2026-08-18 ata']);
+assert.equal(fraseDivergencia(todasDiv[1]), 'a lista de presença marca falta; a ata da 29ª Reunião Ordinária registra presença na abertura da reunião');
+assert.deepEqual(sessoesSemLista(refPres, presD)[0].sessoes.map((s) => s.data), ['2026-05-05']);
+
 console.log('ok: votos');

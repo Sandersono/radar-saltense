@@ -150,6 +150,28 @@ export function limparRua(nome) {
 // Contagem por chave, do maior para o menor (empate: ordem alfabética do rótulo).
 const ranking = (mapa, n) => [...mapa.values()].sort((a, b) => b.n - a.n || a.rotulo.localeCompare(b.rotulo, 'pt-BR')).slice(0, n);
 
+// Nome curto e nome completo da mesma rua dentro de um bairro ("Rua Marechal Deodoro" e "Rua Marechal Deodoro da
+// Fonseca"): quando o nome curto tem pelo menos duas palavras depois do tipo e os pedidos do bairro trazem um único nome
+// mais longo que o continua com "de", "da", "do", "dos" ou "das", os dois contam juntos, com o nome completo, e a
+// página diz quantos vieram da grafia curta (`inclui`). Com dois nomes longos possíveis ("Pero Lopes de Sousa" e
+// "de Souza") ou nome curto de uma palavra só ("Rua Costa" e "Rua Costa do Marfim"), nada é juntado.
+// Regra geral, sem lista de ruas. `curtas` guarda as chaves juntadas (continuam valendo para os pedidos repetidos).
+export function juntarRuasCurtas(ruas) {
+  for (const curta of [...ruas.keys()]) {
+    if (!ruas.has(curta) || curta.split(' ').length < 3) continue;
+    const longas = [...ruas.keys()].filter((k) => k.startsWith(`${curta} `) && /^(?:de|da|do|dos|das) \S/.test(k.slice(curta.length + 1)));
+    if (longas.length !== 1) continue;
+    const a = ruas.get(curta);
+    const b = ruas.get(longas[0]);
+    for (const p of a.props) b.props.add(p);
+    b.n = b.props.size;
+    b.inclui = [...(b.inclui || []), { nome: a.rotulo, n: a.n }];
+    b.curtas = [...(b.curtas || []), curta, ...(a.curtas || [])];
+    ruas.delete(curta);
+  }
+  return ruas;
+}
+
 // Tudo o que a página de um bairro mostra, a partir das propostas dele. Sem HTML.
 // todos: a lista completa de montarBairros (para não confundir "Barnabé" com "Residencial Barnabé" nas obras).
 export function resumoBairro(bairro, d, todos = []) {
@@ -176,21 +198,24 @@ export function resumoBairro(bairro, d, todos = []) {
       const k = normalizar(nome);
       if (!k || vistas.has(k)) continue;
       vistas.add(k);
-      if (!ruas.has(k)) ruas.set(k, { chave: k, rotulo: nome, n: 0, grafias: new Map() });
+      if (!ruas.has(k)) ruas.set(k, { chave: k, rotulo: nome, n: 0, grafias: new Map(), props: new Set() });
       const r = ruas.get(k);
       r.n++;
+      r.props.add(p);
       r.grafias.set(nome, (r.grafias.get(nome) || 0) + 1);
     }
   }
   for (const r of ruas.values()) r.rotulo = [...r.grafias].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'pt-BR'))[0][0];
+  juntarRuasCurtas(ruas);
   // Repetido só de rua que aparece junto com o bairro em 2 propostas ou mais (1 vez pode ser só uma lista de lugares).
-  const ruasDoBairro = new Set([...ruas.values()].filter((r) => r.n >= 2).map((r) => r.chave));
+  // A grafia curta juntada ao nome completo continua valendo: "O problema que não some" separa as duas grafias.
+  const ruasDoBairro = new Set([...ruas.values()].filter((r) => r.n >= 2).flatMap((r) => [r.chave, ...(r.curtas || [])]));
   return {
     total: props.length,
     porGrupo,
     vereadores: ranking(vereadores, 5),
     tipos: ranking(tipos, 8),
-    ruas: ranking(ruas, 10).map(({ rotulo, n }) => ({ nome: rotulo, n })),
+    ruas: ranking(ruas, 10).map(({ rotulo, n, inclui }) => ({ nome: rotulo, n, ...(inclui ? { inclui } : {}) })),
     repetidos: (d.repetidos || []).filter((r) => ruasDoBairro.has(normalizar(limparRua(r.rua)))),
     recentes: [...props].sort((a, b) => String(b.data || '').localeCompare(String(a.data || '')) || String(b.id).localeCompare(String(a.id))).slice(0, 15),
     obras: ((d.obras && d.obras.lista) || []).filter((o) => procura.some(([nome, maiores]) => obraCitaBairro(`${o.titulo || ''} ${o.objeto || ''}`, nome, maiores))),

@@ -1,5 +1,5 @@
 {
-  "observacao": "Ligações conferidas à mão (pesquisa de 17/11/2026, .superpowers/pesquisa/obras-fontes.md). O robô só lê este arquivo. Cada item é uma obra: 'pncp' lista números de controle do PNCP (contratação -1- ou contrato -2-), 'obrasgov' lista ids do Obrasgov.br, 'promessas' lista números de data/referencia/promessas.json. Item sem PNCP e sem Obrasgov precisa de 'pendente' (motivo) e não aparece no site. 'id' vira a âncora em obras.html#id.",
+  "observacao": "Ligações conferidas à mão (pesquisa de 17/11/2026, .superpowers/pesquisa/obras-fontes.md). O robô só lê este arquivo. Cada item é uma obra: 'pncp' lista números de controle do PNCP (contratação -1- ou contrato -2-), 'obrasgov' lista ids do Obrasgov.br, 'promessas' lista números de data/referencia/promessas.json. Item sem PNCP, sem Obrasgov e sem TCE precisa de 'pendente' (motivo) e não aparece no site. 'id' vira a âncora em obras.html#id. 'tce' (opcional) lista obras que só existem no Painel de Obras do TCE-SP, no formato CNPJ da empresa, hífen, ano do contrato. 'nota' (opcional) é um texto curto que aparece no cartão da obra, sempre com 'fontes' (url https e rotulo): só fato lido na fonte, sem travessão.",
   "ligacoes": [
     {
       "id": "creche-constelacoes",
@@ -123,6 +123,27 @@
         "59650.35-77"
       ],
       "promessas": []
+    },
+    {
+      "id": "tce-15049409000170-2024",
+      "nome": "Infraestrutura complementar do sistema produtor de água Pedra Branca (contrato de 2024 no Painel de Obras do TCE-SP)",
+      "tce": [
+        "15049409000170-2024"
+      ],
+      "promessas": [],
+      "nota": {
+        "texto": "O SAAE chama a estação de ETA Barnabé (Pedra Branca) e informa que ela opera desde julho de 2026. Há outros contratos da ETA Barnabé nesta lista; as fontes não dizem se cobrem os mesmos serviços deste contrato.",
+        "fontes": [
+          {
+            "url": "https://saaesalto.sp.gov.br/2026/01/06/agua-comite-de-acoes-hidricas-faz-balanco-de-medidas-emergenciais-do-final-de-ano-e-projeta-obras/",
+            "rotulo": "SAAE, notícia de 06/01/2026"
+          },
+          {
+            "url": "https://saaesalto.sp.gov.br/2026/11/18/saae-apresenta-prestacao-de-contas-na-camara-e-anuncia-obras-para-2027/",
+            "rotulo": "SAAE, notícia de 18/11/2026"
+          }
+        ]
+      }
     }
   ]
 }
