@@ -27,6 +27,8 @@ ${d.origem ? '<li><strong>De onde vem e para onde vai o dinheiro:</strong> <a hr
 <li><strong>Custo da Câmara:</strong> <a href="https://cmsalto.sisvetor.com.br/ords/cmsalto/f?p=839:8">folha de pagamento no portal da Transparência da Câmara</a> (só totais por grupo e o salário de cada vereador) e os <a href="https://www.camarasalto.sp.gov.br/contas-publicas/category/619-despesas-viagens-vereadores-servidores">PDFs de diárias e viagens</a>.</li>
 <li><strong>Respostas a requerimentos:</strong> anexo "Resposta Requerimento" na ficha oficial de cada requerimento, no <a href="https://cmsalto.sisvetor.com.br/ords/cmsalto/f?p=742:92">portal de proposituras</a>. O robô confere até 150 fichas por dia.</li>
 <li><strong>Campanha de 2024:</strong> <a href="https://divulgacandcontas.tse.jus.br/divulga/">prestação de contas no TSE</a> (dados abertos). Só os totais por origem e a quantidade de doadores; os nomes ficam no TSE.</li>
+<li><strong>Bens declarados e candidaturas:</strong> <a href="https://divulgacandcontas.tse.jus.br/divulga/">registro de candidatura no TSE</a> do prefeito, do vice-prefeito e dos vereadores, em cada eleição que o TSE lista. Só o tipo e o valor de cada bem; a descrição fica no TSE. Lido por uma ferramenta rodada à mão.</li>
+<li><strong>Projetos e vetos do Executivo:</strong> <a href="https://cmsalto.sisvetor.com.br/ords/cmsalto/f?p=742:92">portal de proposituras da Câmara</a>: propostas com a Prefeitura como autora e o campo "solução" da ficha oficial, que registra o resultado da votação e dos vetos.</li>
 <li><strong>Nota da gestão (IEGM):</strong> <a href="https://iegm.tce.sp.gov.br/">painel do IEG-M do TCE-SP</a>. Só a faixa (A, B+, B, C+ ou C) de Salto e de cinco cidades vizinhas.</li>
 <li><strong>Obras:</strong> a <a href="obras.html">página de obras</a> junta quatro fontes oficiais: a <a href="https://pncp.gov.br/api/consulta/v1/">API do PNCP</a> (licitações e contratos de obra da Prefeitura, do SAAE e do Consórcio do Ribeirão Piraí), a <a href="https://api-publica.obrasgov.gestao.gov.br/obras/docs">API do Obrasgov.br</a> (obras com dinheiro federal e quanto já foi feito), o <a href="https://paineldeobras.tce.sp.gov.br/">Painel de Obras do TCE-SP</a> (no prazo, atrasada ou paralisada, só para as obras que a Prefeitura declarou ao Tribunal) e a página <a href="https://salto.sp.gov.br/consulta-de-obras-paralisadas/">Consulta de Obras Paralisadas</a> da Prefeitura.</li>
 <li><strong>Compras da Prefeitura:</strong> <a href="https://pncp.gov.br/api/consulta/v1/">API pública do Portal Nacional de Contratações Públicas (PNCP)</a>, órgão CNPJ 46.634.507/0001-06. Só empresas com CNPJ aparecem pelo nome.</li>
@@ -87,6 +89,7 @@ ${nomesHtml}
 <section id="creditos" class="secao cartao">
 <h2>Fotos e fontes</h2>
 <p>Fotos dos vereadores: Câmara Municipal de Salto (site oficial).</p>
+<p>Fotos do prefeito e do vice-prefeito: Prefeitura de Salto (<a href="https://salto.sp.gov.br/prefeito/">página oficial do governo</a>).</p>
 ${d.avisosFotos && d.avisosFotos.length ? `<ul>${d.avisosFotos.map((a) => `<li>${esc(a)}</li>`).join('')}</ul>` : ''}
 <p>Fontes tipográficas: Nunito e Inter, sob a licença SIL Open Font License.</p>
 </section>

@@ -1,6 +1,7 @@
 import { esc } from '../util/texto.js';
 import { FAIXAS_IEGM, DIMENSOES_IEGM, MUNICIPIOS_IEGM } from '../regras/iegm.js';
-import { layout, ORGANIZACAO, ENDERECO, reais, numero, quandoBR, dataBR, seloFonte, aviso, cartaoNumero, sumario } from './base.js';
+import { layout, ORGANIZACAO, ENDERECO, reais, numero, quandoBR, dataBR, seloFonte, aviso, cartaoNumero, sumario, paginaAusente } from './base.js';
+import { CARGOS } from './mandatario.js';
 import { cartaoCampanha } from './campanha.js';
 import { NOMES_MES } from './impostometro.js';
 import { cartaoPromessas } from './promessas.js';
@@ -167,19 +168,32 @@ function atalhos(d, p) {
   return c.length ? `<section class="secao"><div class="grade-numeros">\n${c.join('\n')}\n</div></section>` : '';
 }
 
-export function paginaPrefeitura(d) {
+// Prefeito e vice-prefeito, com link para a página de cada um (só os que saíram nesta geração).
+function secaoQuem(m = {}) {
+  const itens = Object.entries(CARGOS).filter(([k, c]) => m[k] && m[k].nome && !paginaAusente(c.caminho));
+  if (!itens.length) return '';
+  return `<section id="quem" class="secao cartao">
+<h2>Quem governa</h2>
+<ul class="lista lista-compacta">${itens.map(([k, c]) => `<li><a href="${c.caminho}">${esc(m[k].nome)}</a> <span class="num">${c.cargo}</span></li>`).join('')}</ul>
+<p class="nota">Projetos enviados à Câmara, vetos, candidaturas e bens declarados ao TSE.</p>
+</section>`;
+}
+
+// opcoes.mandatarios: pessoas de data/referencia/tse-candidatos.json (prefeito e vice).
+export function paginaPrefeitura(d, opcoes = {}) {
   const p = d.prefeitura || { iegm: null, obras: null, contratos: {}, campanhaPrefeito: null };
   const vazio = !p.iegm && !p.obras && !d.obras && !anosComCompras(p).length
     ? aviso('Os dados da Prefeitura ainda não foram coletados.')
     : '';
-  const secoes = `${cartaoPromessas(d)}
+  const secoes = `${secaoQuem(opcoes.mandatarios)}
+${cartaoPromessas(d)}
 ${secaoNota(p)}
 ${d.obras ? cartaoObras(d) : secaoObras(p)}
 ${secaoCompras(p)}
 ${p.campanhaPrefeito ? `<div id="campanha">${cartaoCampanha(p.campanhaPrefeito, { titulo: 'Campanha do prefeito em 2024', sujeito: `${p.campanhaPrefeito.nome} recebeu` })}</div>` : ''}`;
   const corpo = `<h1>A Prefeitura de Salto</h1>
 <p>As promessas do prefeito, a nota que o Tribunal de Contas dá à gestão, as obras, como a Prefeitura compra e de onde veio o dinheiro da campanha do prefeito.</p>
-${sumario(secoes, [['promessas', 'Promessas'], ['nota', 'Nota do TCE'], ['obras', 'Obras'], ['compras', 'Compras'], ['campanha', 'Campanha']])}
+${sumario(secoes, [['quem', 'Quem governa'], ['promessas', 'Promessas'], ['nota', 'Nota do TCE'], ['obras', 'Obras'], ['compras', 'Compras'], ['campanha', 'Campanha']])}
 ${vazio}
 ${atalhos(d, p)}
 ${secoes}`;

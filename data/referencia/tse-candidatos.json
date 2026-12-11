@@ -1,0 +1,1145 @@
+{
+  "fonte": "https://divulgacandcontas.tse.jus.br/divulga/",
+  "coletadoEm": "2026-12-11T10:26:13.710Z",
+  "pessoas": {
+    "prefeito": {
+      "nome": "José Geraldo Garcia",
+      "nomeUrna": "Geraldo Garcia",
+      "sq": "250001985008",
+      "eleicoes": [
+        {
+          "ano": 2024,
+          "cargo": "Prefeito",
+          "local": "Salto",
+          "partido": "PP",
+          "coligacao": "Salto Tem Jeito",
+          "resultado": "Eleito",
+          "registro": "Deferido com recurso",
+          "link": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/SUDESTE/SP/2045202024/250001985008/2024/70050",
+          "bens": {
+            "total": 1860311.02,
+            "itens": 9,
+            "porTipo": [
+              {
+                "tipo": "VGBL - Vida Gerador de Benefício Livre",
+                "valor": 884679.65
+              },
+              {
+                "tipo": "Construção",
+                "valor": 304527.41
+              },
+              {
+                "tipo": "Dinheiro em espécie - moeda nacional",
+                "valor": 303000
+              },
+              {
+                "tipo": "Outras aplicações e Investimentos",
+                "valor": 179997.87
+              },
+              {
+                "tipo": "Casa",
+                "valor": 97156.09
+              },
+              {
+                "tipo": "Veículo automotor terrestre: caminhão, automóvel, moto, etc.",
+                "valor": 86000
+              },
+              {
+                "tipo": "Quotas ou quinhões de capital",
+                "valor": 4950
+              }
+            ]
+          }
+        },
+        {
+          "ano": 2020,
+          "cargo": "Prefeito",
+          "local": "Salto",
+          "partido": "PP",
+          "coligacao": "Sou Mais Salto",
+          "resultado": "Não eleito",
+          "registro": "Indeferido com recurso",
+          "link": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/SUDESTE/SP/2030402020/250001006085/2020/70050",
+          "bens": {
+            "total": 1643755.52,
+            "itens": 9,
+            "porTipo": [
+              {
+                "tipo": "Outras aplicações e Investimentos",
+                "valor": 777631.19
+              },
+              {
+                "tipo": "Casa",
+                "valor": 595176.46
+              },
+              {
+                "tipo": "Quotas ou quinhões de capital",
+                "valor": 184947.87
+              },
+              {
+                "tipo": "Veículo automotor terrestre: caminhão, automóvel, moto, etc.",
+                "valor": 86000
+              }
+            ]
+          }
+        },
+        {
+          "ano": 2016,
+          "cargo": "Prefeito",
+          "local": "Salto",
+          "partido": "PP",
+          "coligacao": "Retomando O Progresso",
+          "resultado": "Eleito",
+          "registro": "Deferido com recurso",
+          "link": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/SUDESTE/SP/2/250000007680/2016/70050",
+          "bens": {
+            "total": 1313871.7,
+            "itens": 11,
+            "porTipo": [
+              {
+                "tipo": "Casa",
+                "valor": 487676.46
+              },
+              {
+                "tipo": "Outras aplicações e Investimentos",
+                "valor": 465864.03
+              },
+              {
+                "tipo": "Dinheiro em espécie - moeda nacional",
+                "valor": 165000
+              },
+              {
+                "tipo": "Quotas ou quinhões de capital",
+                "valor": 94450
+              },
+              {
+                "tipo": "Veículo automotor terrestre: caminhão, automóvel, moto, etc.",
+                "valor": 86000
+              },
+              {
+                "tipo": "Depósito bancário em conta corrente no País",
+                "valor": 14881.21
+              }
+            ]
+          }
+        },
+        {
+          "ano": 2014,
+          "cargo": "Deputado Federal",
+          "local": "São Paulo",
+          "partido": "PP",
+          "coligacao": "Pmdb-pros-pp-psd",
+          "resultado": "Concorrendo",
+          "registro": "Renúncia",
+          "link": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/SUDESTE/SP/680/250000002161/2014/SP",
+          "bens": {
+            "total": 1451209.7,
+            "itens": 16,
+            "porTipo": [
+              {
+                "tipo": "Outras aplicações e Investimentos",
+                "valor": 541404.97
+              },
+              {
+                "tipo": "Terreno",
+                "valor": 277527.41
+              },
+              {
+                "tipo": "Ações (inclusive as provenientes de linha telefônica)",
+                "valor": 153998.55
+              },
+              {
+                "tipo": "Dinheiro em espécie - moeda nacional",
+                "valor": 125000
+              },
+              {
+                "tipo": "Casa",
+                "valor": 124156.09
+              },
+              {
+                "tipo": "Veículo automotor terrestre: caminhão, automóvel, moto, etc.",
+                "valor": 116000
+              },
+              {
+                "tipo": "Aplicação de renda fixa (CDB, RDB e outros)",
+                "valor": 96125.92
+              },
+              {
+                "tipo": "Caderneta de poupança",
+                "valor": 8474.04
+              },
+              {
+                "tipo": "Quotas ou quinhões de capital",
+                "valor": 5000
+              },
+              {
+                "tipo": "Depósito bancário em conta corrente no País",
+                "valor": 3522.72
+              }
+            ]
+          }
+        },
+        {
+          "ano": 2008,
+          "cargo": "Prefeito",
+          "local": "Salto",
+          "partido": "PDT",
+          "coligacao": "**",
+          "resultado": "Eleito",
+          "registro": "Deferido",
+          "link": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/SUDESTE/SP/14422/5996/2008/70050",
+          "bens": {
+            "total": 449851.54,
+            "itens": 11,
+            "porTipo": [
+              {
+                "tipo": "Outros bens e direitos",
+                "valor": 449851.54
+              }
+            ]
+          }
+        },
+        {
+          "ano": 2004,
+          "cargo": "Prefeito",
+          "local": "Salto",
+          "partido": "PDT",
+          "coligacao": "Juntos Para Reconstruir e Crescer",
+          "resultado": "Eleito",
+          "registro": "Deferido",
+          "link": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/SUDESTE/SP/14431/23/2004/70050",
+          "bens": {
+            "total": 0,
+            "itens": 0,
+            "porTipo": []
+          }
+        }
+      ]
+    },
+    "vice": {
+      "nome": "Fábio Jorge Rodrigues",
+      "nomeUrna": "Prof Fabio Jorge",
+      "sq": "250001985009",
+      "eleicoes": [
+        {
+          "ano": 2026,
+          "cargo": "Deputado Estadual",
+          "local": "São Paulo",
+          "partido": "PODE",
+          "coligacao": "Pode",
+          "resultado": "Suplente",
+          "registro": "Deferido",
+          "link": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/SUDESTE/SP/20322002026/250002545182/2026/SP",
+          "bens": {
+            "total": 17930.95,
+            "itens": 4,
+            "porTipo": [
+              {
+                "tipo": "Outros bens e direitos",
+                "valor": 17930.95
+              }
+            ]
+          }
+        },
+        {
+          "ano": 2024,
+          "cargo": "Vice-prefeito",
+          "local": "Salto",
+          "partido": "UNIÃO",
+          "coligacao": "Salto Tem Jeito",
+          "resultado": "Eleito",
+          "registro": "Deferido",
+          "link": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/SUDESTE/SP/2045202024/250001985009/2024/70050",
+          "bens": {
+            "total": 33054.51,
+            "itens": 3,
+            "porTipo": [
+              {
+                "tipo": "Veículo automotor terrestre: caminhão, automóvel, moto, etc.",
+                "valor": 31226.89
+              },
+              {
+                "tipo": "Outros bens e direitos",
+                "valor": 1827.62
+              }
+            ]
+          }
+        },
+        {
+          "ano": 2020,
+          "cargo": "Vereador",
+          "local": "Salto",
+          "partido": "PSD",
+          "coligacao": "Psd",
+          "resultado": "Eleito por QP",
+          "registro": "Deferido",
+          "link": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/SUDESTE/SP/2030402020/250001036370/2020/70050",
+          "bens": {
+            "total": 38000,
+            "itens": 1,
+            "porTipo": [
+              {
+                "tipo": "Veículo automotor terrestre: caminhão, automóvel, moto, etc.",
+                "valor": 38000
+              }
+            ]
+          }
+        },
+        {
+          "ano": 2016,
+          "cargo": "Vereador",
+          "local": "Salto",
+          "partido": "SD",
+          "coligacao": "Pp/sd",
+          "resultado": "Suplente",
+          "registro": "Deferido",
+          "link": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/SUDESTE/SP/2/250000011750/2016/70050",
+          "bens": {
+            "total": 22500,
+            "itens": 3,
+            "porTipo": [
+              {
+                "tipo": "Veículo automotor terrestre: caminhão, automóvel, moto, etc.",
+                "valor": 17000
+              },
+              {
+                "tipo": "Quotas ou quinhões de capital",
+                "valor": 5500
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "almir-de-melo-santos": {
+      "nome": "Almir de Melo Santos",
+      "nomeUrna": "Almir da Adega",
+      "sq": "250002207762",
+      "eleicoes": [
+        {
+          "ano": 2024,
+          "cargo": "Vereador",
+          "local": "Salto",
+          "partido": "PRD",
+          "coligacao": "Prd",
+          "resultado": "Eleito por QP",
+          "registro": "Deferido",
+          "link": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/SUDESTE/SP/2045202024/250002207762/2024/70050",
+          "bens": {
+            "total": 86566.6,
+            "itens": 4,
+            "porTipo": [
+              {
+                "tipo": "Terreno",
+                "valor": 76566.6
+              },
+              {
+                "tipo": "Outros bens e direitos",
+                "valor": 10000
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "antonio-moreira-sobrinho": {
+      "nome": "Antonio Moreira Sobrinho",
+      "nomeUrna": "Antônio Moreira",
+      "sq": "250001985485",
+      "eleicoes": [
+        {
+          "ano": 2024,
+          "cargo": "Vereador",
+          "local": "Salto",
+          "partido": "PL",
+          "coligacao": "Pl",
+          "resultado": "Eleito por média",
+          "registro": "Deferido",
+          "link": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/SUDESTE/SP/2045202024/250001985485/2024/70050",
+          "bens": {
+            "total": 326000,
+            "itens": 2,
+            "porTipo": [
+              {
+                "tipo": "Casa",
+                "valor": 280000
+              },
+              {
+                "tipo": "Veículo automotor terrestre: caminhão, automóvel, moto, etc.",
+                "valor": 46000
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "arildo-guadagnini": {
+      "nome": "Arildo Guadagnini",
+      "nomeUrna": "Arildo Guadagnini",
+      "sq": "250002156072",
+      "eleicoes": [
+        {
+          "ano": 2024,
+          "cargo": "Vereador",
+          "local": "Salto",
+          "partido": "DC",
+          "coligacao": "Dc",
+          "resultado": "Eleito por QP",
+          "registro": "Deferido",
+          "link": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/SUDESTE/SP/2045202024/250002156072/2024/70050",
+          "bens": {
+            "total": 4158000,
+            "itens": 10,
+            "porTipo": [
+              {
+                "tipo": "Casa",
+                "valor": 2480000
+              },
+              {
+                "tipo": "Quotas ou quinhões de capital",
+                "valor": 1000000
+              },
+              {
+                "tipo": "Outros bens imóveis",
+                "valor": 550000
+              },
+              {
+                "tipo": "Veículo automotor terrestre: caminhão, automóvel, moto, etc.",
+                "valor": 128000
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "clayton-aparecido-dos-santos": {
+      "nome": "Clayton Aparecido dos Santos",
+      "nomeUrna": "Cleiton Bispo",
+      "sq": "250002208134",
+      "eleicoes": [
+        {
+          "ano": 2024,
+          "cargo": "Vereador",
+          "local": "Salto",
+          "partido": "PP",
+          "coligacao": "Pp",
+          "resultado": "Eleito por QP",
+          "registro": "Deferido",
+          "link": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/SUDESTE/SP/2045202024/250002208134/2024/70050",
+          "bens": {
+            "total": 1693000,
+            "itens": 3,
+            "porTipo": [
+              {
+                "tipo": "Casa",
+                "valor": 1600000
+              },
+              {
+                "tipo": "Veículo automotor terrestre: caminhão, automóvel, moto, etc.",
+                "valor": 78000
+              },
+              {
+                "tipo": "Depósito bancário em conta corrente no País",
+                "valor": 15000
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "edemilson-pereira-dos-santos": {
+      "nome": "Edemilson Pereira dos Santos",
+      "nomeUrna": "Edemilson Santos",
+      "sq": "250002062689",
+      "eleicoes": [
+        {
+          "ano": 2024,
+          "cargo": "Vereador",
+          "local": "Salto",
+          "partido": "PODE",
+          "coligacao": "Pode",
+          "resultado": "Eleito por média",
+          "registro": "Deferido",
+          "link": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/SUDESTE/SP/2045202024/250002062689/2024/70050",
+          "bens": {
+            "total": 570000,
+            "itens": 4,
+            "porTipo": [
+              {
+                "tipo": "Casa",
+                "valor": 480000
+              },
+              {
+                "tipo": "Veículo automotor terrestre: caminhão, automóvel, moto, etc.",
+                "valor": 90000
+              }
+            ]
+          }
+        },
+        {
+          "ano": 2020,
+          "cargo": "Vice-prefeito",
+          "local": "Salto",
+          "partido": "PODE",
+          "coligacao": "Renovação Em Dobro",
+          "resultado": "Eleito",
+          "registro": "Deferido",
+          "link": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/SUDESTE/SP/2030402020/250000637680/2020/70050",
+          "bens": {
+            "total": 60500,
+            "itens": 3,
+            "porTipo": [
+              {
+                "tipo": "Veículo automotor terrestre: caminhão, automóvel, moto, etc.",
+                "valor": 38000
+              },
+              {
+                "tipo": "Outras participações societárias",
+                "valor": 22500
+              }
+            ]
+          }
+        },
+        {
+          "ano": 2016,
+          "cargo": "Vereador",
+          "local": "Salto",
+          "partido": "DEM",
+          "coligacao": "Psdb/dem",
+          "resultado": "Eleito por QP",
+          "registro": "Deferido",
+          "link": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/SUDESTE/SP/2/250000015643/2016/70050",
+          "bens": {
+            "total": 52863.06,
+            "itens": 6,
+            "porTipo": [
+              {
+                "tipo": "Veículo automotor terrestre: caminhão, automóvel, moto, etc.",
+                "valor": 47200
+              },
+              {
+                "tipo": "Outras aplicações e Investimentos",
+                "valor": 3948.11
+              },
+              {
+                "tipo": "Quotas ou quinhões de capital",
+                "valor": 1000
+              },
+              {
+                "tipo": "Depósito bancário em conta corrente no País",
+                "valor": 714.95
+              }
+            ]
+          }
+        },
+        {
+          "ano": 2012,
+          "cargo": "Vereador",
+          "local": "Salto",
+          "partido": "DEM",
+          "coligacao": "Pdt/psb/dem",
+          "resultado": "Eleito por média",
+          "registro": "Deferido",
+          "link": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/SUDESTE/SP/1699/250000040500/2012/70050",
+          "bens": {
+            "total": 0,
+            "itens": 0,
+            "porTipo": []
+          }
+        }
+      ]
+    },
+    "edival-pereira-rosa": {
+      "nome": "Edival Pereira Rosa",
+      "nomeUrna": "Edival Preto",
+      "sq": "250002210533",
+      "eleicoes": [
+        {
+          "ano": 2024,
+          "cargo": "Vereador",
+          "local": "Salto",
+          "partido": "UNIÃO",
+          "coligacao": "União",
+          "resultado": "Eleito por média",
+          "registro": "Deferido",
+          "link": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/SUDESTE/SP/2045202024/250002210533/2024/70050",
+          "bens": {
+            "total": 444202.42,
+            "itens": 5,
+            "porTipo": [
+              {
+                "tipo": "Casa",
+                "valor": 302992.42
+              },
+              {
+                "tipo": "Veículo automotor terrestre: caminhão, automóvel, moto, etc.",
+                "valor": 141200
+              },
+              {
+                "tipo": "Depósito bancário em conta corrente no País",
+                "valor": 10
+              }
+            ]
+          }
+        },
+        {
+          "ano": 2020,
+          "cargo": "Vereador",
+          "local": "Salto",
+          "partido": "DEM",
+          "coligacao": "Dem",
+          "resultado": "Eleito por média",
+          "registro": "Deferido",
+          "link": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/SUDESTE/SP/2030402020/250001036734/2020/70050",
+          "bens": {
+            "total": 411023.72,
+            "itens": 3,
+            "porTipo": [
+              {
+                "tipo": "Casa",
+                "valor": 382259.72
+              },
+              {
+                "tipo": "Veículo automotor terrestre: caminhão, automóvel, moto, etc.",
+                "valor": 28764
+              }
+            ]
+          }
+        },
+        {
+          "ano": 2016,
+          "cargo": "Vereador",
+          "local": "Salto",
+          "partido": "PPS",
+          "coligacao": "Pmdb/pps",
+          "resultado": "Não eleito",
+          "registro": "Deferido",
+          "link": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/SUDESTE/SP/2/250000018764/2016/70050",
+          "bens": {
+            "total": 346992.42,
+            "itens": 3,
+            "porTipo": [
+              {
+                "tipo": "Casa",
+                "valor": 302992.42
+              },
+              {
+                "tipo": "Veículo automotor terrestre: caminhão, automóvel, moto, etc.",
+                "valor": 44000
+              }
+            ]
+          }
+        },
+        {
+          "ano": 2012,
+          "cargo": "Vereador",
+          "local": "Salto",
+          "partido": "PPS",
+          "coligacao": "Ptb/pps/pc do B",
+          "resultado": "Eleito por QP",
+          "registro": "Deferido",
+          "link": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/SUDESTE/SP/1699/250000030281/2012/70050",
+          "bens": {
+            "total": 0,
+            "itens": 0,
+            "porTipo": []
+          }
+        },
+        {
+          "ano": 2008,
+          "cargo": "Vereador",
+          "local": "Salto",
+          "partido": "PSDB",
+          "coligacao": "**",
+          "resultado": "Suplente",
+          "registro": "Deferido",
+          "link": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/SUDESTE/SP/14422/32341/2008/70050",
+          "bens": {
+            "total": 115000,
+            "itens": 2,
+            "porTipo": [
+              {
+                "tipo": "Outros bens e direitos",
+                "valor": 115000
+              }
+            ]
+          }
+        },
+        {
+          "ano": 2004,
+          "cargo": "Vereador",
+          "local": "Salto",
+          "partido": "PSB",
+          "coligacao": "Para Salto Seguir Em Frente",
+          "resultado": "Eleito",
+          "registro": "Deferido",
+          "link": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/SUDESTE/SP/14431/85/2004/70050",
+          "bens": {
+            "total": 0,
+            "itens": 0,
+            "porTipo": []
+          }
+        }
+      ]
+    },
+    "graziela-costa-leite": {
+      "nome": "Graziela Costa Leite",
+      "nomeUrna": "Dra. Grazi",
+      "sq": "250002209293",
+      "eleicoes": [
+        {
+          "ano": 2026,
+          "cargo": "Deputado Estadual",
+          "local": "São Paulo",
+          "partido": "PSB",
+          "coligacao": "Psb",
+          "resultado": "Suplente",
+          "registro": "Deferido",
+          "link": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/SUDESTE/SP/20322002026/250002539288/2026/SP",
+          "bens": {
+            "total": 2862379,
+            "itens": 10,
+            "porTipo": [
+              {
+                "tipo": "Prédio residencial",
+                "valor": 1150000
+              },
+              {
+                "tipo": "Outras aplicações e Investimentos",
+                "valor": 650935
+              },
+              {
+                "tipo": "Aplicação de renda fixa (CDB, RDB e outros)",
+                "valor": 374784
+              },
+              {
+                "tipo": "Veículo automotor terrestre: caminhão, automóvel, moto, etc.",
+                "valor": 328854
+              },
+              {
+                "tipo": "Caderneta de poupança",
+                "valor": 320000
+              },
+              {
+                "tipo": "Outras participações societárias",
+                "valor": 30000
+              },
+              {
+                "tipo": "Outros créditos e poupança vinculados",
+                "valor": 7806
+              }
+            ]
+          }
+        },
+        {
+          "ano": 2024,
+          "cargo": "Vereador",
+          "local": "Salto",
+          "partido": "PSB",
+          "coligacao": "Psb",
+          "resultado": "Eleito por QP",
+          "registro": "Deferido",
+          "link": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/SUDESTE/SP/2045202024/250002209293/2024/70050",
+          "bens": {
+            "total": 1153910.18,
+            "itens": 11,
+            "porTipo": [
+              {
+                "tipo": "Casa",
+                "valor": 665000
+              },
+              {
+                "tipo": "Outros bens e direitos",
+                "valor": 285588.5
+              },
+              {
+                "tipo": "Terreno",
+                "valor": 200000
+              },
+              {
+                "tipo": "VGBL - Vida Gerador de Benefício Livre",
+                "valor": 3271.68
+              },
+              {
+                "tipo": "Aplicação de renda fixa (CDB, RDB e outros)",
+                "valor": 50
+              }
+            ]
+          }
+        },
+        {
+          "ano": 2022,
+          "cargo": "Deputado Estadual",
+          "local": "São Paulo",
+          "partido": "PSB",
+          "coligacao": "Psb",
+          "resultado": "Suplente",
+          "registro": "Deferido",
+          "link": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/SUDESTE/SP/2040602022/250001620585/2022/SP",
+          "bens": {
+            "total": 1421943.32,
+            "itens": 11,
+            "porTipo": [
+              {
+                "tipo": "Casa",
+                "valor": 665000
+              },
+              {
+                "tipo": "Quotas ou quinhões de capital",
+                "valor": 250000
+              },
+              {
+                "tipo": "Terreno",
+                "valor": 190000
+              },
+              {
+                "tipo": "Aplicação de renda fixa (CDB, RDB e outros)",
+                "valor": 123000
+              },
+              {
+                "tipo": "Caderneta de poupança",
+                "valor": 95973.45
+              },
+              {
+                "tipo": "Veículo automotor terrestre: caminhão, automóvel, moto, etc.",
+                "valor": 95000
+              },
+              {
+                "tipo": "VGBL - Vida Gerador de Benefício Livre",
+                "valor": 2662.56
+              },
+              {
+                "tipo": "Depósito bancário em conta corrente no País",
+                "valor": 307.31
+              }
+            ]
+          }
+        },
+        {
+          "ano": 2020,
+          "cargo": "Vice-prefeito",
+          "local": "Salto",
+          "partido": "PDT",
+          "coligacao": "Salto Renovando As Esperanças",
+          "resultado": "Não eleito",
+          "registro": "Deferido",
+          "link": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/SUDESTE/SP/2030402020/250000639006/2020/70050",
+          "bens": {
+            "total": 671085.23,
+            "itens": 8,
+            "porTipo": [
+              {
+                "tipo": "Casa",
+                "valor": 330000
+              },
+              {
+                "tipo": "Terreno",
+                "valor": 180000
+              },
+              {
+                "tipo": "Caderneta de poupança",
+                "valor": 61458.96
+              },
+              {
+                "tipo": "Veículo automotor terrestre: caminhão, automóvel, moto, etc.",
+                "valor": 60698
+              },
+              {
+                "tipo": "Aplicação de renda fixa (CDB, RDB e outros)",
+                "valor": 30000
+              },
+              {
+                "tipo": "Depósito bancário em conta corrente no País",
+                "valor": 5705.76
+              },
+              {
+                "tipo": "Outras aplicações e Investimentos",
+                "valor": 1647.47
+              },
+              {
+                "tipo": "VGBL - Vida Gerador de Benefício Livre",
+                "valor": 1575.04
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "henrique-balseiros-chamosa-neto": {
+      "nome": "Henrique Balseiros Chamosa Neto",
+      "nomeUrna": "Prof Henrique Balseiros",
+      "sq": "250001985477",
+      "eleicoes": [
+        {
+          "ano": 2024,
+          "cargo": "Vereador",
+          "local": "Salto",
+          "partido": "PL",
+          "coligacao": "Pl",
+          "resultado": "Eleito por QP",
+          "registro": "Deferido",
+          "link": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/SUDESTE/SP/2045202024/250001985477/2024/70050",
+          "bens": {
+            "total": 140000,
+            "itens": 1,
+            "porTipo": [
+              {
+                "tipo": "Terreno",
+                "valor": 140000
+              }
+            ]
+          }
+        },
+        {
+          "ano": 2020,
+          "cargo": "Vereador",
+          "local": "Salto",
+          "partido": "PL",
+          "coligacao": "Pl",
+          "resultado": "Eleito por QP",
+          "registro": "Deferido",
+          "link": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/SUDESTE/SP/2030402020/250000638626/2020/70050",
+          "bens": {
+            "total": 37000,
+            "itens": 1,
+            "porTipo": [
+              {
+                "tipo": "Outros créditos e poupança vinculados",
+                "valor": 37000
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "luzia-de-fatima-izidorio-vidal": {
+      "nome": "Luzia de Fatima Izidorio Vidal",
+      "nomeUrna": "Luzia Vidal",
+      "sq": "250002209298",
+      "eleicoes": [
+        {
+          "ano": 2024,
+          "cargo": "Vereador",
+          "local": "Salto",
+          "partido": "PSB",
+          "coligacao": "Psb",
+          "resultado": "Eleito por média",
+          "registro": "Deferido",
+          "link": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/SUDESTE/SP/2045202024/250002209298/2024/70050",
+          "bens": {
+            "total": 0,
+            "itens": 0,
+            "porTipo": []
+          }
+        },
+        {
+          "ano": 2020,
+          "cargo": "Vereador",
+          "local": "Salto",
+          "partido": "SOLIDARIEDADE",
+          "coligacao": "Solidariedade",
+          "resultado": "Suplente",
+          "registro": "Deferido",
+          "link": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/SUDESTE/SP/2030402020/250001200828/2020/70050",
+          "bens": {
+            "total": 590000,
+            "itens": 2,
+            "porTipo": [
+              {
+                "tipo": "Casa",
+                "valor": 550000
+              },
+              {
+                "tipo": "Veículo automotor terrestre: caminhão, automóvel, moto, etc.",
+                "valor": 40000
+              }
+            ]
+          }
+        },
+        {
+          "ano": 2016,
+          "cargo": "Vereador",
+          "local": "Salto",
+          "partido": "PSD",
+          "coligacao": "Pdt/psd/pros",
+          "resultado": "Suplente",
+          "registro": "Deferido",
+          "link": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/SUDESTE/SP/2/250000038480/2016/70050",
+          "bens": {
+            "total": 222163.62,
+            "itens": 7,
+            "porTipo": [
+              {
+                "tipo": "Casa",
+                "valor": 175000
+              },
+              {
+                "tipo": "Veículo automotor terrestre: caminhão, automóvel, moto, etc.",
+                "valor": 25993.46
+              },
+              {
+                "tipo": "Consórcio não contemplado",
+                "valor": 16106.32
+              },
+              {
+                "tipo": "Caderneta de poupança",
+                "valor": 3008.06
+              },
+              {
+                "tipo": "Outras aplicações e Investimentos",
+                "valor": 1454.85
+              },
+              {
+                "tipo": "Depósito bancário em conta corrente no País",
+                "valor": 600.93
+              }
+            ]
+          }
+        },
+        {
+          "ano": 2012,
+          "cargo": "Vereador",
+          "local": "Salto",
+          "partido": "PT",
+          "coligacao": "Pt- Ptn",
+          "resultado": "Eleito por média",
+          "registro": "Deferido",
+          "link": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/SUDESTE/SP/1699/250000020569/2012/70050",
+          "bens": {
+            "total": 0,
+            "itens": 0,
+            "porTipo": []
+          }
+        },
+        {
+          "ano": 2008,
+          "cargo": "Vereador",
+          "local": "Salto",
+          "partido": "PT",
+          "coligacao": "**",
+          "resultado": "Suplente",
+          "registro": "Deferido",
+          "link": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/SUDESTE/SP/14422/9160/2008/70050",
+          "bens": {
+            "total": 0,
+            "itens": 0,
+            "porTipo": []
+          }
+        }
+      ]
+    },
+    "michel-oliveira-rodrigues-da-silva": {
+      "nome": "Michel Oliveira Rodrigues da Silva",
+      "nomeUrna": "Chell Oliveira",
+      "sq": "250002207276",
+      "eleicoes": [
+        {
+          "ano": 2026,
+          "cargo": "Deputado Estadual",
+          "local": "São Paulo",
+          "partido": "PT",
+          "coligacao": "Federação Brasil da Esperança - Fe Brasil(13-pt/65-pc do B/43-pv)",
+          "resultado": "Suplente",
+          "registro": "Deferido",
+          "link": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/SUDESTE/SP/20322002026/250002536834/2026/SP",
+          "bens": {
+            "total": 28663.84,
+            "itens": 1,
+            "porTipo": [
+              {
+                "tipo": "Terreno",
+                "valor": 28663.84
+              }
+            ]
+          }
+        },
+        {
+          "ano": 2024,
+          "cargo": "Vereador",
+          "local": "Salto",
+          "partido": "PT",
+          "coligacao": "Federação Brasil da Esperança - Fe Brasil(13-pt/65-pc do B/43-pv)",
+          "resultado": "Eleito por média",
+          "registro": "Deferido",
+          "link": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/SUDESTE/SP/2045202024/250002207276/2024/70050",
+          "bens": {
+            "total": 0,
+            "itens": 0,
+            "porTipo": []
+          }
+        },
+        {
+          "ano": 2020,
+          "cargo": "Vereador",
+          "local": "Salto",
+          "partido": "PT",
+          "coligacao": "Pt",
+          "resultado": "Suplente",
+          "registro": "Deferido",
+          "link": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/SUDESTE/SP/2030402020/250000678244/2020/70050",
+          "bens": {
+            "total": 29360.89,
+            "itens": 1,
+            "porTipo": [
+              {
+                "tipo": "Terreno",
+                "valor": 29360.89
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "rogerio-dos-santos-filho": {
+      "nome": "Rogerio dos Santos Filho",
+      "nomeUrna": "Dr Rogério Pinheiro",
+      "sq": "250002211017",
+      "eleicoes": [
+        {
+          "ano": 2024,
+          "cargo": "Vereador",
+          "local": "Salto",
+          "partido": "SOLIDARIEDADE",
+          "coligacao": "Solidariedade",
+          "resultado": "Eleito por média",
+          "registro": "Deferido",
+          "link": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/SUDESTE/SP/2045202024/250002211017/2024/70050",
+          "bens": {
+            "total": 85000,
+            "itens": 1,
+            "porTipo": [
+              {
+                "tipo": "Veículo automotor terrestre: caminhão, automóvel, moto, etc.",
+                "valor": 85000
+              }
+            ]
+          }
+        },
+        {
+          "ano": 2020,
+          "cargo": "Vereador",
+          "local": "Salto",
+          "partido": "PL",
+          "coligacao": "Pl",
+          "resultado": "Suplente",
+          "registro": "Deferido",
+          "link": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/SUDESTE/SP/2030402020/250000638619/2020/70050",
+          "bens": {
+            "total": 74000,
+            "itens": 2,
+            "porTipo": [
+              {
+                "tipo": "Veículo automotor terrestre: caminhão, automóvel, moto, etc.",
+                "valor": 71000
+              },
+              {
+                "tipo": "Outros créditos e poupança vinculados",
+                "valor": 3000
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

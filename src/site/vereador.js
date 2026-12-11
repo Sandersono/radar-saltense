@@ -3,6 +3,7 @@ import { GRUPOS } from '../regras/classificar.js';
 import { esc } from '../util/texto.js';
 import { layout, ENDERECO, CAMARA_JSONLD, SUFIXO, MAX_TITULO, dataBR, link, aviso, foto, seloFonte, barraProporcao, cartaoNumero, reais, numero, GRUPOS_PUBLICOS, AVISO_NOMES, apelidoHtml } from './base.js';
 import { cartaoCampanha } from './campanha.js';
+import { cartaoPatrimonio } from './mandatario.js';
 import { cartaoEmendas } from './emendas.js';
 import { URL_RH_CAMARA, mesAno } from './camara.js';
 import { percentual, fotoSite } from './util.js';
@@ -204,6 +205,7 @@ ${cartaoSalario(v, d)}
 ${cartaoRespostas(v, d)}
 ${cartaoEmendas(v, d)}
 ${cartaoCampanha(d.camara.campanha.candidatos[v.id])}
+${cartaoPatrimonio(opcoes.patrimonio)}
 ${citados.length ? `<section id="bairros-citados" class="secao cartao">
 <h2>Bairros mais citados por ${esc(v.nome)}</h2>
 <ol class="lista lista-compacta">${citados.map(({ b, n }) => `<li><a href="../bairro/${esc(b.slug)}.html">${esc(b.nome)}</a> <span class="num">${numero(n)} ${n === 1 ? 'proposta' : 'propostas'}</span></li>`).join('')}</ol>

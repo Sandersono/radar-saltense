@@ -60,7 +60,7 @@ export function vistoriar(paginas, arquivos, dados = []) {
   for (const { caminho, html } of paginas) {
     if (!/class="perfil[ "]/.test(html)) continue;
     if (!/<p class="abertura">[^<]{40,}<\/p>/.test(html)) avisos.push(`${caminho}: página de perfil sem a frase de abertura.`);
-    else if (!/<p class="abertura">[^<]* é vereadora? de Salto\/SP\./.test(html)) avisos.push(`${caminho}: página de perfil sem o cargo na frase de abertura (o endereço oficial na Câmara mudou de formato?).`);
+    else if (caminho.startsWith('vereador/') && !/<p class="abertura">[^<]* é vereadora? de Salto\/SP\./.test(html)) avisos.push(`${caminho}: página de perfil sem o cargo na frase de abertura (o endereço oficial na Câmara mudou de formato?).`);
   }
   for (const { caminho, html } of paginas) {
     const texto = textoVisivel(html);

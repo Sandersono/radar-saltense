@@ -80,6 +80,8 @@ export const manifesto = () => `${JSON.stringify({
 export const PAGINAS_LLMS = [
   ['camara.html', 'Câmara', 'Custo da Câmara (folha e salários), requerimentos respondidos, emendas dos vereadores e campanhas de 2024.'],
   ['prefeitura.html', 'Prefeitura', 'Promessas do plano de governo, obras, compras no PNCP e a nota do TCE-SP (IEGM).'],
+  ['prefeito.html', 'Prefeito', 'Projetos que a Prefeitura enviou à Câmara, vetos votados, campanha de 2024, candidaturas e bens declarados ao TSE.'],
+  ['vice-prefeito.html', 'Vice-prefeito', 'Candidaturas, resultado nas eleições e bens declarados ao TSE.'],
   ['obras.html', 'Obras', 'Obras da Prefeitura e do SAAE: licitações, contratos, obras federais e paralisadas, com a fonte de cada situação.'],
   ['impostometro.html', 'Impostos', 'Quanto Salto arrecada no ano, mês a mês, pelos dados do TCE-SP.'],
   ['gastos.html', 'Gastos', 'Raio-X dos gastos: por órgão, por área e as empresas que mais receberam.'],

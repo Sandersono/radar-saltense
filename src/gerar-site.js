@@ -11,6 +11,7 @@ import { paginaGastos } from './site/gastos.js';
 import { paginaOrigem } from './site/origem.js';
 import { paginaCamara } from './site/camara.js';
 import { paginaPrefeitura } from './site/prefeitura.js';
+import { paginaMandatario, CARGOS } from './site/mandatario.js';
 import { paginaFontes } from './site/fontes.js';
 import { paginaSemana, paginaSemanaArquivo, semanaVazia } from './site/semana.js';
 import { atualizarSemanas, hojeSP } from './regras/semana.js';
@@ -50,6 +51,7 @@ const FONTES = [
 export const ARQUIVO_ENTENDA = 'data/referencia/entenda.json';
 export const ARQUIVO_LASTMOD = 'data/processado/lastmod.json';
 export const ARQUIVO_OFICIAIS = 'data/referencia/bairros-oficiais.json';
+export const ARQUIVO_TSE = 'data/referencia/tse-candidatos.json';
 
 async function lerJson(caminho) {
   try { return JSON.parse(await readFile(caminho, 'utf8')); } catch (e) { if (e.code === 'ENOENT') return null; throw e; }
@@ -89,10 +91,21 @@ export async function gerarSite(d, destino, semanasSalvas = null, { lastmod: arq
     faq = (Array.isArray(entenda.faq) ? entenda.faq : []).filter((q, i) => errosFaq(q, i, ok).length === 0);
   }
 
+  // Candidaturas e bens declarados ao TSE (arquivo gravado pela ferramenta tse-candidatos). Sem ele, as páginas de
+  // prefeito e vice e o cartão de bens dos vereadores ficam de fora.
+  let pessoasTse = {};
+  try {
+    const tse = await lerJson(ARQUIVO_TSE);
+    if (tse && tse.pessoas) pessoasTse = tse.pessoas;
+    else avisar(`TSE: ${ARQUIVO_TSE} não existe; páginas de prefeito e vice e os bens declarados não gerados.`);
+  } catch (e) { avisar(`TSE: ${ARQUIVO_TSE} ilegível (${e.message}); páginas de prefeito e vice e os bens declarados não gerados.`); }
+  const temMandatario = (k) => Boolean(pessoasTse[k] && Array.isArray(pessoasTse[k].eleicoes) && pessoasTse[k].eleicoes.length);
+
   // Páginas que não saem nesta rodada somem do rodapé e das listas (links nunca quebram).
   const ausentes = [
     !d.promessas && 'promessas.html', !d.receitas && 'impostometro.html', !d.origem && 'origem.html', !d.gastos && 'gastos.html',
     !artigos.length && 'entenda.html', !faq.length && 'perguntas-frequentes.html',
+    ...Object.entries(CARGOS).map(([k, c]) => !temMandatario(k) && c.caminho),
   ].filter(Boolean);
   const existentes = new Set(artigos.map((a) => `entenda/${a.slug}.html`));
   definirPaginasAusentes(ausentes);
@@ -173,11 +186,17 @@ export async function gerarSite(d, destino, semanasSalvas = null, { lastmod: arq
   if (faltamExplicar.length) avisar(`Votações sem explicação (${faltamExplicar.length}): ${faltamExplicar.slice(0, 15).join('; ')}${faltamExplicar.length > 15 ? '…' : ''}. Escrever em data/referencia/votacoes-explicadas.json (OPERACAO.md).`);
 
   await pagina('index.html', paginaInicial(d));
-  for (const v of d.vereadores) await pagina(`vereador/${v.id}.html`, paginaVereador(v, d, { bairros, cartao: cartoes.has(v.id), slugsVotacao }));
+  for (const v of d.vereadores) await pagina(`vereador/${v.id}.html`, paginaVereador(v, d, { bairros, cartao: cartoes.has(v.id), slugsVotacao, patrimonio: pessoasTse[v.id] }));
   await pagina('votacoes.html', paginaVotacoes(d, ctxVotacoes));
   for (const pj of d.votacoes.filter((p) => p.eventos && p.eventos.length)) await tentar(`Votação ${pj.rotulo}`, () => pagina(`votacao/${slugsVotacao.get(pj)}.html`, paginaVotacao(pj, d, ctxVotacoes)));
   await pagina('camara.html', paginaCamara(d));
-  await pagina('prefeitura.html', paginaPrefeitura(d));
+  await pagina('prefeitura.html', paginaPrefeitura(d, { mandatarios: pessoasTse }));
+  for (const [k, c] of Object.entries(CARGOS)) {
+    if (!temMandatario(k)) continue;
+    // Foto oficial (site da Prefeitura), recortada como as dos vereadores; sem ela, a página sai com as iniciais.
+    const temFoto = await tentar(`Foto de ${c.cargo}`, async () => { await recortarFoto(`data/bruto/${c.foto}`, `${destino}/${fotoSite(c.foto)}`); return true; });
+    await tentar(`Página ${c.caminho}`, () => pagina(c.caminho, paginaMandatario(k, d, pessoasTse, { foto: temFoto ? c.foto : null })));
+  }
   await pagina('obras.html', paginaObras(d));
   await pagina('fontes.html', paginaFontes(d));
   await pagina('semana.html', paginaSemana(d, ENDERECO, semanas, linksBairros));
