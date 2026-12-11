@@ -65,7 +65,7 @@ ${barras(grupos, total)}
 ${frase ? `<p>${esc(frase)}</p>` : ''}
 ${aviso('Cada vereador tem 1 assessor parlamentar. O portal não diz qual assessor é de qual vereador.')}
 <details><summary>Mês a mês</summary><ul class="barras">${linhas.join('')}</ul></details>
-<p class="nota">Valor bruto: o que a Câmara paga antes dos descontos. Meses que o portal não publicou, ou publicou incompletos, ficam de fora das somas.</p>
+<p class="nota">Valor bruto: o que a Câmara paga antes dos descontos. Meses que o portal não publicou, ou publicou incompletos, ficam de fora das somas. Os meses já conferidos no portal, com a data de cada conferência, estão em <a href="fontes.html#faltam">Dados que faltam na fonte</a>.</p>
 <p>${seloFonte(URL_RH_CAMARA, 'folha no portal da Câmara')} ${seloFonte(URL_VIAGENS, 'diárias e viagens (PDFs)')}</p>
 </section>`;
 }

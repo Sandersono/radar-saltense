@@ -1,0 +1,56 @@
+{
+  "lacunas": [
+    {
+      "serie": "folha-camara",
+      "orgao": "Câmara Municipal de Salto",
+      "mes": "2025-09",
+      "tipo": "incompleto",
+      "origem": "fonte",
+      "primeiroRegistro": "2026-11-16",
+      "conferidaEm": "2026-12-11",
+      "evidencia": "https://cmsalto.sisvetor.com.br/ords/cmsalto/f?p=839:8",
+      "consulta": "Recursos Humanos, ano 2025, mês 09 - Setembro, tipo Geral, Pesquisar, Detalhar",
+      "oQueAFonteMostra": "O portal lista 5 pagamentos, todos do tipo de folha \"Férias\". A folha mensal (tipo \"Pagamento\") não aparece e não há nenhum vereador na lista.",
+      "resolvidaEm": null
+    },
+    {
+      "serie": "folha-camara",
+      "orgao": "Câmara Municipal de Salto",
+      "mes": "2025-10",
+      "tipo": "sem dado",
+      "origem": "fonte",
+      "primeiroRegistro": "2026-11-16",
+      "conferidaEm": "2026-12-11",
+      "evidencia": "https://cmsalto.sisvetor.com.br/ords/cmsalto/f?p=839:8",
+      "consulta": "Recursos Humanos, ano 2025, mês 10 - Outubro, tipo Geral e tipo Secretaria, Pesquisar",
+      "oQueAFonteMostra": "O portal responde \"dados não encontrados\" na consulta por tipo Geral e por tipo Secretaria.",
+      "resolvidaEm": null
+    },
+    {
+      "serie": "folha-camara",
+      "orgao": "Câmara Municipal de Salto",
+      "mes": "2026-02",
+      "tipo": "incompleto",
+      "origem": "fonte",
+      "primeiroRegistro": "2026-11-16",
+      "conferidaEm": "2026-12-11",
+      "evidencia": "https://cmsalto.sisvetor.com.br/ords/cmsalto/f?p=839:8",
+      "consulta": "Recursos Humanos, ano 2026, mês 02 - Fevereiro, tipo Geral, Pesquisar, Detalhar",
+      "oQueAFonteMostra": "O portal lista 36 pagamentos: 34 do tipo de folha \"Primeira Parcela 13\" e 2 do tipo \"Férias\". A folha mensal (tipo \"Pagamento\") não aparece e não há nenhum vereador na lista.",
+      "resolvidaEm": null
+    },
+    {
+      "serie": "folha-camara",
+      "orgao": "Câmara Municipal de Salto",
+      "mes": "2026-09",
+      "tipo": "sem dado",
+      "origem": "fonte",
+      "primeiroRegistro": "2026-11-16",
+      "conferidaEm": "2026-12-11",
+      "evidencia": "https://cmsalto.sisvetor.com.br/ords/cmsalto/f?p=839:8",
+      "consulta": "Recursos Humanos, ano 2026, mês 09 - Setembro, tipo Geral, Pesquisar",
+      "oQueAFonteMostra": "O portal responde \"dados não encontrados\" na consulta por tipo Geral.",
+      "resolvidaEm": null
+    }
+  ]
+}

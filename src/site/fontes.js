@@ -1,8 +1,25 @@
 import { AUTOR, SALARIO, ANO_INICIO } from '../config.js';
 import { esc } from '../util/texto.js';
-import { layout, link, aviso } from './base.js';
+import { layout, link, aviso, seloFonte, dataBR } from './base.js';
+import { NOMES_MES } from './impostometro.js';
+import { SERIES } from '../regras/lacunas.js';
 
-export function paginaFontes(d) {
+// Dados que faltam na fonte: só o que foi conferido na página oficial (data/processado/lacunas.json).
+function secaoFaltam(lacunas) {
+  const itens = lacunas.map((l) => {
+    const [ano, mes] = l.mes.split('-').map(Number);
+    const s = SERIES[l.serie];
+    return `<li><strong>${esc(s.nome)}, ${esc(NOMES_MES[mes - 1])} de ${ano}</strong> (${esc(s.orgao)}). ${esc(l.oQueAFonteMostra)} Primeiro registro da falta: ${esc(dataBR(l.primeiroRegistro))}. Conferido na fonte em ${esc(dataBR(l.conferidaEm))}. ${seloFonte(l.evidencia, 'página oficial consultada')}</li>`;
+  });
+  return `<section id="faltam" class="secao cartao">
+<h2>Dados que faltam na fonte</h2>
+<p>Meses em que o órgão não publicou o dado, ou publicou só uma parte. Só entra aqui o que já foi conferido na página oficial, na data indicada. O robô volta a ler esses meses e, quando o órgão publica, o item sai desta lista.</p>
+${itens.length ? `<ul>${itens.join('')}</ul>
+<p class="nota">"Primeiro registro" é o dia em que o robô do Radar leu a fonte e anotou a falta pela primeira vez. O dado pode faltar desde antes.</p>` : '<p>Nenhum item conferido na fonte até agora.</p>'}
+</section>`;
+}
+
+export function paginaFontes(d, { lacunas = [] } = {}) {
   const avisos = d.avisos && d.avisos.length
     ? `<ul>${d.avisos.map((a) => `<li>${esc(a)}</li>`).join('')}</ul>`
     : '<p>Nenhum aviso.</p>';
@@ -14,7 +31,7 @@ export function paginaFontes(d) {
     : '<p>Nenhum.</p>';
   const corpo = `<h1>De onde vêm os números</h1>
 <p>Tudo sai de fontes oficiais e o robô refaz o site todo dia de madrugada. Os poucos dados fixos ficam registrados com a fonte: população (IBGE), campanha de 2024 (TSE), a base de 2024 do Raio-X e as grafias de nomes conferidas à mão.</p>
-<nav class="sumario" aria-label="Nesta página"><a class="chip" href="#fontes">Fontes</a><a class="chip" href="#regras">A regra das propostas</a><a class="chip" href="#ruas">Ruas e bairros</a><a class="chip" href="#presenca">Presença</a><a class="chip" href="#votacoes">Votações</a><a class="chip" href="#avisos">Avisos</a><a class="chip" href="#privacidade">Privacidade</a><a class="chip" href="#creditos">Fotos e fontes</a></nav>
+<nav class="sumario" aria-label="Nesta página"><a class="chip" href="#fontes">Fontes</a><a class="chip" href="#regras">A regra das propostas</a><a class="chip" href="#ruas">Ruas e bairros</a><a class="chip" href="#presenca">Presença</a><a class="chip" href="#votacoes">Votações</a><a class="chip" href="#avisos">Avisos</a><a class="chip" href="#faltam">Dados que faltam</a><a class="chip" href="#privacidade">Privacidade</a><a class="chip" href="#creditos">Fotos e fontes</a></nav>
 <section id="fontes" class="secao cartao">
 <h2>Fontes</h2>
 <ul>
@@ -79,6 +96,7 @@ ${avisos}
 <p>Estes nomes aparecem nos PDFs de votação, mas não bateram com exatamente um vereador (grafias diferentes ou vereador fora da tabela de presença do mês). O site não atribui esses votos a ninguém.</p>
 ${nomesHtml}
 </section>
+${secaoFaltam(lacunas)}
 <section id="privacidade" class="secao cartao">
 <h2>Privacidade e audiência</h2>
 <p>Para saber se o site está ajudando, contamos as visitas de duas formas:</p>
