@@ -29,6 +29,7 @@ import { hashConteudo, registrarLastmod, diaDe, serializarLastmod } from './regr
 import { ENDERECO, isoSP, definirPaginasAusentes } from './site/base.js';
 import { sitemapXml, robotsTxt } from './site/medicao.js';
 import { conjuntosDeDados, paginaDados, llmsTxt, securityTxt, manifesto, paginaExiste } from './site/dados-abertos.js';
+import { validarLacunas, lacunasPublicas } from './regras/lacunas.js';
 
 // Foto quadrada pequena (240 px, WebP), sem cortar a cabeça.
 async function recortarFoto(entrada, saida) {
@@ -57,6 +58,8 @@ export const ARQUIVO_TSE = 'data/referencia/tse-candidatos.json';
 export const ARQUIVO_VICE_VEREADOR = 'data/referencia/vice-vereador.json';
 // Raio-X de mandatos encerrados, gravado por src/ferramentas/mandato-anterior.js.
 export const ARQUIVOS_MANDATOS = { 'mandato-2021-2024.html': 'data/referencia/mandato-2021-2024.json' };
+// Dados que faltam na fonte (src/regras/lacunas.js): datas gravadas pelo robô, conferência preenchida à mão.
+export const ARQUIVO_LACUNAS = 'data/processado/lacunas.json';
 
 async function lerJson(caminho) {
   try { return JSON.parse(await readFile(caminho, 'utf8')); } catch (e) { if (e.code === 'ENOENT') return null; throw e; }
@@ -107,6 +110,15 @@ export async function gerarSite(d, destino, semanasSalvas = null, { lastmod: arq
   // Opcional: sem o arquivo, a página do vice sai sem a seção da Câmara.
   let mandatoVice = null;
   try { mandatoVice = await lerJson(ARQUIVO_VICE_VEREADOR); } catch (e) { avisar(`Mandato de vereador do vice: ${ARQUIVO_VICE_VEREADOR} ilegível (${e.message}); a seção não sai.`); }
+  // Dados que faltam na fonte: só entra no site o que foi conferido na fonte. Sem o arquivo, a seção sai vazia.
+  let lacunas = [];
+  try {
+    const registro = await lerJson(ARQUIVO_LACUNAS);
+    if (registro) {
+      for (const e of validarLacunas(registro)) avisar(`Dados que faltam (${ARQUIVO_LACUNAS}): ${e}`);
+      lacunas = lacunasPublicas(registro);
+    }
+  } catch (e) { avisar(`Dados que faltam: ${ARQUIVO_LACUNAS} ilegível (${e.message}); a seção sai vazia.`); }
   const temMandatario = (k) => Boolean(pessoasTse[k] && Array.isArray(pessoasTse[k].eleicoes) && pessoasTse[k].eleicoes.length);
   // Mandatos encerrados: sem o arquivo (ou com ele ilegível), a página não sai e os links somem.
   const mandatosAnteriores = {};
@@ -217,7 +229,7 @@ export async function gerarSite(d, destino, semanasSalvas = null, { lastmod: arq
   }
   for (const [caminho, m] of Object.entries(mandatosAnteriores)) await tentar(`Página ${caminho}`, () => pagina(caminho, paginaMandatoAnterior(m, d)));
   await pagina('obras.html', paginaObras(d));
-  await pagina('fontes.html', paginaFontes(d));
+  await pagina('fontes.html', paginaFontes(d, { lacunas }));
   await pagina('semana.html', paginaSemana(d, ENDERECO, semanas, linksBairros));
   const segundas = Object.keys(semanas).sort();
   for (const [i, s] of segundas.entries()) {

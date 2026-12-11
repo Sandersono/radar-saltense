@@ -25,8 +25,10 @@ import { mesclarFolha } from './regras/folha.js';
 import { filaRespostas } from './regras/respostas.js';
 import { anoMesBR, mensagemErro } from './util/texto.js';
 import { nomesPdf, pdfsNovos } from './regras/emendas.js';
+import { mesesEntre } from './regras/lacunas.js';
 
 const ORCAMENTO_RESPOSTAS = 150;
+const MAX_FOLHA_EM_ABERTO = 6; // meses antigos da folha relidos por dia
 const PRAZO_CONTRATOS_MS = 6 * 60 * 1000;
 const PRAZO_PENTAHO_MS = 3 * 60 * 1000;
 const PRAZO_RECEITAS_MS = 4 * 60 * 1000;
@@ -56,19 +58,34 @@ async function fonteTce(nome, coletar, avisos) {
 
 // Fonte secundária: se falhar, o robô segue com o último dado salvo e deixa um aviso (spec, seção 2).
 async function folhaDaCamara(vereadores, hoje, salvo, avisos) {
-  try {
-    const mesAnterior = hoje.mes === 1 ? `${hoje.ano - 1}-12` : `${hoje.ano}-${doisDigitos(hoje.mes - 1)}`;
-    const novos = await coletarFolha([mesAnterior, `${hoje.ano}-${doisDigitos(hoje.mes)}`], vereadores);
+  const mesAnterior = hoje.mes === 1 ? `${hoje.ano - 1}-12` : `${hoje.ano}-${doisDigitos(hoje.mes - 1)}`;
+  const ler = async (meses, base) => {
+    const novos = await coletarFolha(meses, vereadores);
     for (const [mes, r] of Object.entries(novos)) {
       if (!r) continue;
       if (r.grupos.vereadores.pessoas === 0) r.parcial = true; // o portal publicou a folha incompleta
-      const antigo = salvo[mes];
+      const antigo = base[mes];
       if (r.parcial && antigo && !antigo.parcial) delete novos[mes]; // não troca um mês completo por um incompleto
     }
-    return mesclarFolha(salvo, novos);
+    return mesclarFolha(base, novos);
+  };
+  let folha;
+  try {
+    folha = await ler([mesAnterior, `${hoje.ano}-${doisDigitos(hoje.mes)}`], salvo);
   } catch (e) {
     avisos.push(`Folha da Câmara: ${primeiraLinha(e.message)}; mantido o último dado salvo.`);
     return salvo;
+  }
+  // Meses antigos que o portal não publicou ou publicou incompletos: o robô olha de novo, porque a Câmara pode
+  // publicar depois (sem isso o site continuaria dizendo que o mês falta). Falha aqui não desfaz a leitura acima.
+  // Se passarem do limite, ficam os mais novos.
+  const emAberto = mesesEntre(`${ANO_INICIO}-01`, mesAnterior).filter((m) => m !== mesAnterior && (!folha[m] || folha[m].parcial)).slice(-MAX_FOLHA_EM_ABERTO);
+  if (!emAberto.length) return folha;
+  try {
+    return await ler(emAberto, folha);
+  } catch (e) {
+    avisos.push(`Folha da Câmara (meses antigos em aberto): ${primeiraLinha(e.message)}; ficam para a próxima atualização.`);
+    return folha;
   }
 }
 

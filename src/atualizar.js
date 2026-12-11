@@ -13,6 +13,7 @@ import { mesclarIegm, mesclarContratos, escolherObras } from './regras/prefeitur
 import { mesclarFontesObras } from './regras/obras-cidade.js';
 import { mesclarOrigem } from './regras/origem.js';
 import { hojeSP, marcos, semanaComHistorico, atualizarSemanas, serializarSemanas } from './regras/semana.js';
+import { detectarLacunas, conciliarLacunas, relatorioLacunas, registroLegivel } from './regras/lacunas.js';
 
 const usarCache = process.argv.includes('--usar-cache');
 const coleta = usarCache ? JSON.parse(await readFile('data/bruto/coleta.json', 'utf8')) : await coletarTudo();
@@ -77,9 +78,26 @@ try {
   dados.avisosManutencao.push(`Arquivo semanal não foi atualizado: ${e.message}`);
 }
 
+// Dados que faltam na fonte: compara as séries mensais com o registro salvo (as datas são do robô; a conferência é feita à mão).
+// Erro aqui não trava o robô; registro ilegível nunca é sobrescrito.
+const ARQ_LACUNAS = 'data/processado/lacunas.json';
+const diaHoje = hojeSP(dados.meta.atualizadoEm);
+let lacunas = null;
+try {
+  let salvas = { lacunas: [] };
+  try { salvas = JSON.parse(await readFile(ARQ_LACUNAS, 'utf8')); } catch (e) { if (e.code !== 'ENOENT') throw e; }
+  if (!registroLegivel(salvas)) throw new Error('formato inesperado (falta a lista "lacunas" ou há item sem serie, mes ou primeiroRegistro); o arquivo ficou como está');
+  const conciliado = conciliarLacunas(salvas, detectarLacunas(dados, diaHoje), diaHoje);
+  lacunas = conciliado.registro;
+  dados.avisosManutencao.push(...conciliado.avisos);
+} catch (e) {
+  dados.avisosManutencao.push(`Registro de dados que faltam (${ARQ_LACUNAS}) não foi atualizado: ${e.message}`);
+}
+
 const problemas = conferir(dados, anterior, VEREADORES_ESPERADOS);
 const aumentos = aumentosDespesas(dados.meta, anterior);
 await writeFile('conferencia.md', relatorio(dados, problemas, aumentos));
+if (lacunas) await appendFile('conferencia.md', relatorioLacunas(lacunas, diaHoje));
 if (problemas.length) {
   console.error(`NÃO PUBLICADO. O site continua na última versão boa.\n- ${problemas.join('\n- ')}`);
   process.exit(1);
@@ -97,6 +115,7 @@ if (coleta.obras) await writeFile('data/processado/obras.json', json(coleta.obra
 if (Object.keys(coleta.contratos).length) await writeFile('data/processado/contratos.json', json(coleta.contratos));
 if (Object.keys(coleta.origem.anos).length) await writeFile('data/processado/origem.json', json(coleta.origem));
 if (Object.values(coleta.obrasFontes).some(Boolean)) await writeFile('data/processado/obras-fontes.json', json(coleta.obrasFontes));
+if (lacunas) await writeFile(ARQ_LACUNAS, json(lacunas));
 const gerado = await gerarSite(dados, 'dist', semanas);
 // Avisos do gerador (ex.: bairro novo sem nome fixo) também vão para a manutenção e para a sentinela.
 if (gerado && gerado.manutencao && gerado.manutencao.length) {
