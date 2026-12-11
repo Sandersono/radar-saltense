@@ -10,8 +10,16 @@ const mesBR = (chave) => `${NOMES_MES[Number(chave.slice(5, 7)) - 1]} de ${chave
 const periodo = (a) => (!a.ultimoMes ? 'sem pagamento publicado ainda' : a.mesesPublicados === 12 ? 'ano fechado' : `até ${mesBR(a.ultimoMes)}`);
 const anosOrdenados = (g) => Object.keys(g.anos).sort();
 
-const listaEmpresas = (lista) => (lista.length
-  ? `<ol class="lista lista-empresas">${lista.map((e) => `<li><strong>${esc(e.nome)}</strong> <span class="nota">CNPJ <span class="cnpj">${esc(formatarCnpj(e.cnpj))}</span></span><br><span class="valor-linha">${reais(e.total)}</span> ${link(linkTce(e.cnpj), 'ver no TCE-SP')}</li>`).join('')}</ol>`
+// Quem pagou a cada empresa (Prefeitura, Câmara ou SAAE), somado desde o primeiro ano do site: os dados guardados
+// trazem essa divisão só no total do período, não ano a ano. Por isso a linha diz o período que soma.
+const linhaOrgaos = (porOrgao, desde) => {
+  const partes = Object.entries(porOrgao || {}).filter(([, v]) => v > 0);
+  return partes.length ? `<br><span class="nota">Pago desde ${esc(desde)}, por órgão: ${partes.map(([k, v]) => `${esc(ORGAOS[k] || k)} ${reais(v)}`).join('; ')}</span>` : '';
+};
+
+// divisao: função (cnpj) => linha "pago desde..., por órgão" (só na lista de quem mais recebeu).
+const listaEmpresas = (lista, divisao = null) => (lista.length
+  ? `<ol class="lista lista-empresas">${lista.map((e) => `<li><strong>${esc(e.nome)}</strong> <span class="nota">CNPJ <span class="cnpj">${esc(formatarCnpj(e.cnpj))}</span></span><br><span class="valor-linha">${reais(e.total)}</span> ${link(linkTce(e.cnpj), 'ver no TCE-SP')}${divisao ? divisao(e.cnpj) : ''}</li>`).join('')}</ol>`
   : '<p>Nenhuma.</p>');
 
 // As 10 da "Concentração": nome, valor e fatia de cada uma no total pago a empresas e entidades (CNPJ e link na lista acima).
@@ -25,7 +33,8 @@ const dezMaiores = (a) => {
 
 const pessoasFisicas = (a) => `<p>Pessoas físicas: ${reais(a.pessoasFisicas.total)} para ${numero(a.pessoasFisicas.quantidade)} pessoas. Os nomes de pessoas físicas não aparecem aqui. Para conferir, use a consulta oficial por credor: ${link(LINKS_CREDOR.prefeitura, 'Portal da Transparência da Prefeitura (Despesa Detalhada por Credor)')}, escolhendo a instituição e o ano, ou ${link(LINKS_CREDOR.tce, 'TCE-SP, Despesas por Fornecedor')}.</p>`;
 
-function blocoAno(ano, a, comOrigem) {
+// divisao: { desde, de: (cnpj) => html } ou null (sem a divisão por órgão guardada).
+function blocoAno(ano, a, comOrigem, divisao = null) {
   const orgaos = Object.entries(a.porOrgao).filter(([, v]) => v > 0).map(([k, v]) => [ORGAOS[k], v]);
   const grupos = Object.entries(a.porGrupo).map(([k, v]) => [GRUPOS_GASTO[k], v]);
   const areas = a.areas
@@ -50,7 +59,8 @@ ${comOrigem ? '<p><a href="origem.html#destino">Por fonte de recurso (não por e
 </section>
 <section class="secao cartao">
 <h3>Empresas e entidades que mais receberam</h3>
-${listaEmpresas(a.topEmpresas)}
+${divisao ? `<p class="nota">O valor em destaque é o que a Prefeitura, a Câmara e o SAAE pagaram, somados, em ${ano}. A linha "pago desde ${esc(divisao.desde)}, por órgão" soma todo o período, porque o site ainda não guarda essa divisão ano a ano.</p>` : ''}
+${listaEmpresas(a.topEmpresas, divisao && divisao.de)}
 </section>
 <section class="secao cartao">
 <h3>Pontos de atenção</h3>
@@ -78,6 +88,8 @@ export function paginaGastos(d) {
   const anos = anosOrdenados(g);
   const seletor = `<div class="anos" role="group" aria-label="Escolher o ano">${anos.map((ano, i) => `<button type="button" class="chip" data-ano-botao="${ano}" aria-pressed="${i === anos.length - 1}">${ano}</button>`).join('')}</div>`;
   const ultimos = anos.map((ano) => `${ano}: ${esc(periodo(g.anos[ano]))}`).join('; ');
+  const porCnpj = new Map((g.empresas || []).map((e) => [e.cnpj, e.porOrgao]));
+  const divisao = porCnpj.size && anos.length ? { desde: anos[0], de: (cnpj) => linhaOrgaos(porCnpj.get(cnpj), anos[0]) } : null;
   const sic = anos.filter((ano) => g.anos[ano].areas).map((ano) => `${ano}: até ${NOMES_MES[g.anos[ano].areas.bimestre * 2 - 1]}`).join('; ') || 'nenhum';
   const corpo = `<h1>Raio-X dos gastos</h1>
 ${avisoTce(d, 'despesas')}
@@ -85,7 +97,7 @@ ${avisoTce(d, 'despesas')}
 <nav class="sumario" aria-label="Nesta página"><a class="chip" href="#por-ano">Por ano</a><a class="chip" href="#novas">Ponto de atenção</a><a class="chip" href="#busca-empresas">Buscar empresa</a><a class="chip" href="#fontes-gastos">Fontes</a></nav>
 <div id="por-ano">
 ${seletor}
-${anos.map((ano) => blocoAno(ano, g.anos[ano], Boolean(d.origem))).join('\n')}
+${anos.map((ano) => blocoAno(ano, g.anos[ano], Boolean(d.origem), divisao)).join('\n')}
 </div>
 <section id="novas" class="secao cartao" aria-labelledby="t-novas">
 <h2 id="t-novas">Ponto de atenção do mandato: novas com valor alto</h2>
@@ -111,5 +123,5 @@ ${g.novas.length ? `<ol class="lista lista-empresas">${g.novas.map((e) => `<li><
 <li>Para conferir nomes de quem recebeu: ${link(LINKS_CREDOR.prefeitura, 'Portal da Transparência da Prefeitura')} e ${link(LINKS_CREDOR.tce, 'TCE-SP, Despesas por Fornecedor')}.</li>
 </ul>
 </section>`;
-  return layout({ titulo: 'Raio-X dos gastos da Prefeitura de Salto/SP', trilha: [{ nome: 'Prefeitura', caminho: 'prefeitura.html' }, { nome: 'Raio-X dos gastos', caminho: 'gastos.html' }], mostrarAtualizado: true, descricao: 'Para onde vai o dinheiro da Prefeitura de Salto/SP: gastos por área e por mês e as empresas que mais receberam, com dados do TCE-SP.', caminho: 'gastos.html', corpo, atualizadoEm: d.meta.atualizadoEm });
+  return layout({ titulo: 'Gastos da Prefeitura, da Câmara e do SAAE de Salto/SP', trilha: [{ nome: 'Prefeitura', caminho: 'prefeitura.html' }, { nome: 'Raio-X dos gastos', caminho: 'gastos.html' }], mostrarAtualizado: true, descricao: 'Quanto a Prefeitura, a Câmara e o SAAE de Salto/SP pagaram: gastos por órgão, por área e por mês e as empresas que mais receberam, com dados do TCE-SP.', caminho: 'gastos.html', corpo, atualizadoEm: d.meta.atualizadoEm });
 }

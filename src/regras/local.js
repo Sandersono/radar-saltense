@@ -103,14 +103,60 @@ const TITULO_ABREVIADO = /\b(?:dr|dra|prof|profa|pe|cel|gal|eng|des|ver|sto|sta|
 const maiuscula =(c) => !!c && c !== c.toLowerCase();
 const digito = (c) => /\d/.test(c || '');
 
+// Onde termina o nome da rua dentro do trecho lido (em caracteres). Nome de rua é feito de palavras que começam com
+// maiúscula ou número. "de", "da", "do", "dos", "das" e "e" só continuam o nome quando a palavra seguinte também é de
+// nome (e, depois de "e", não é outra via: "Rua A e Avenida B"). Qualquer outra palavra em minúscula é da frase, não do
+// nome ("que", "com", "ao", "para", "e a", "e o"...), e encerra o nome ali. Regra geral: nenhuma lista de ruas.
+// Duas grafias em minúscula ficam: mês depois da partícula ("Rua 7 de setembro") e a última palavra do trecho depois
+// da partícula ("Avenida dos trabalhadores").
+const PARTICULAS = new Set(['de', 'da', 'do', 'dos', 'das', 'di', 'del', 'von', 'van']);
+const MESES = new Set(['janeiro', 'fevereiro', 'marco', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro']);
+const ASPAS_FIM = /[”"’'»]+$/;
+const deNome = (p) => maiuscula(p[0]) || digito(p[0]);
+const soMinusculas = (p) => /^\p{Ll}+$/u.test(p);
+const outraVia = (p) => semAcento(p).replace(/\.$/, '') in PREFIXO_RUA;
+// plural: o trecho veio de "Ruas"/"Avenidas" ("Avenidas Nove de Julho e dos Migrantes": o "e" separa dois nomes).
+export function fimDoNomeDeRua(trecho, plural = false) {
+  const palavras = [...String(trecho ?? '').matchAll(/\S+/g)];
+  const limpa = (i) => (palavras[i] ? palavras[i][0].replace(ASPAS_FIM, '') : '');
+  let fim = 0;
+  for (let i = 0; i < palavras.length; i++) {
+    const inteira = palavras[i][0];
+    const p = limpa(i);
+    const baixa = semAcento(p);
+    const prox = limpa(i + 1);
+    const anterior = i > 0 ? semAcento(palavras[i - 1][0]) : '';
+    const ultima = i === palavras.length - 1;
+    const nomeAdiante = (q) => deNome(q) && !outraVia(q);
+    let aceita;
+    if (!p) aceita = false;
+    else if (deNome(p) || /^[ªº]+$/.test(p)) aceita = true; // "Prof ª Ana"
+    else if (baixa === 'e') aceita = nomeAdiante(prox) || (plural && PARTICULAS.has(semAcento(prox)) && nomeAdiante(limpa(i + 2)));
+    else if (PARTICULAS.has(baixa)) aceita = nomeAdiante(prox) || MESES.has(semAcento(prox)) || (i + 2 === palavras.length && soMinusculas(prox));
+    else aceita = PARTICULAS.has(anterior) && (MESES.has(baixa) || (ultima && soMinusculas(p)));
+    if (!aceita) break;
+    fim = palavras[i].index + p.length;
+    if (p !== inteira) break; // aspas fechadas: o nome acabou
+  }
+  return fim;
+}
+
 // tracos: posições logo depois de " - " que segue um nome lido (o nome seguinte é lido como item de lista).
-function coletar(re, prefixos, tipo, original, base, achados, tracos = []) {
-  for (const m of base.matchAll(re)) {
+// cortar: função que diz onde o nome termina dentro do trecho lido; o que sobra volta a ser lido ("Rua A com a Rua B").
+function coletar(re, prefixos, tipo, original, base, achados, tracos = [], cortar = null) {
+  re.lastIndex = 0;
+  for (let m = re.exec(base); m; m = re.exec(base)) {
     const ini = m.index;
     const fim = ini + m[0].length;
     const t = base.slice(fim).match(TRACO);
     if (t) tracos.push(fim + t[0].length);
-    const nomeOriginal = original.slice(fim - m[2].length, fim).trim();
+    const iniNome = fim - m[2].length;
+    let trecho = original.slice(iniNome, fim);
+    if (cortar) {
+      const n = cortar(trecho, m[1] === 'ruas' || m[1] === 'avenidas');
+      if (n < trecho.length) { trecho = trecho.slice(0, n); re.lastIndex = iniNome + n; }
+    }
+    const nomeOriginal = trecho.trim();
     // Aceita se o prefixo está em maiúscula ("Rua", "Jardim") ou se o nome começa com maiúscula ou número.
     if (!maiuscula(original[ini]) && !maiuscula(nomeOriginal[0]) && !digito(nomeOriginal[0])) continue;
     const plural = m[1] === 'ruas' || m[1] === 'avenidas';
@@ -132,7 +178,7 @@ export function extrairLocais(ementa, conhecidos = padrao()) {
   const original = semPontoDeTitulo(String(ementa ?? ''));
   const base = semPontoDeTitulo(semAcento(original));
   const achados = [];
-  coletar(RUA, PREFIXO_RUA, 'rua', original, base, achados);
+  coletar(RUA, PREFIXO_RUA, 'rua', original, base, achados, [], fimDoNomeDeRua);
   const tracos = [];
   coletar(BAIRRO, PREFIXO_BAIRRO, 'bairro', original, base, achados, tracos);
   const c = base.search(CENTRO);

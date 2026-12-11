@@ -4,7 +4,8 @@ import { geometriaRecorte, fotoSite } from './site/util.js';
 import { paginaInicial } from './site/inicio.js';
 import { paginaVereador } from './site/vereador.js';
 import { paginaVotacoes, paginaVotacao } from './site/votacoes.js';
-import { slugsDosProjetos } from './regras/votos.js';
+import { slugsDosProjetos, validarDivergenciasAta, divergenciasDaAtaSemPar } from './regras/votos.js';
+import { validarPresencaDivergencias, divergenciasDePresenca, divergenciasVencidas, sessoesSemLista } from './regras/presenca-divergencias.js';
 import { validarExplicacoes, semExplicacao } from './regras/explicacoes.js';
 import { paginaImpostometro } from './site/impostometro.js';
 import { paginaGastos } from './site/gastos.js';
@@ -60,6 +61,9 @@ export const ARQUIVO_VICE_VEREADOR = 'data/referencia/vice-vereador.json';
 export const ARQUIVOS_MANDATOS = { 'mandato-2021-2024.html': 'data/referencia/mandato-2021-2024.json' };
 // Dados que faltam na fonte (src/regras/lacunas.js): datas gravadas pelo robô, conferência preenchida à mão.
 export const ARQUIVO_LACUNAS = 'data/processado/lacunas.json';
+// Registros oficiais que dizem outra coisa, conferidos à mão nas atas da Câmara (o robô não lê atas).
+export const ARQUIVO_PRESENCA_DIVERGENCIAS = 'data/referencia/presenca-divergencias.json';
+export const ARQUIVO_VOTACOES_DIVERGENCIAS = 'data/referencia/votacoes-divergencias.json';
 
 async function lerJson(caminho) {
   try { return JSON.parse(await readFile(caminho, 'utf8')); } catch (e) { if (e.code === 'ENOENT') return null; throw e; }
@@ -211,12 +215,34 @@ export async function gerarSite(d, destino, semanasSalvas = null, { lastmod: arq
   try { mesa = JSON.parse(await readFile('data/referencia/camara-mesa.json', 'utf8')); }
   catch (e) { avisar(`Mesa da Câmara: arquivo não lido (${e.message}); o presidente conta como os demais vereadores.`); }
   const slugsVotacao = slugsDosProjetos(d.votacoes);
-  const ctxVotacoes = { explicacoes, mesa, slugs: slugsVotacao };
+  // Atas conferidas à mão que dizem outra coisa que o documento de votações. Sem o arquivo, as páginas saem sem esse aviso.
+  let divergenciasAta = null;
+  try {
+    divergenciasAta = await lerJson(ARQUIVO_VOTACOES_DIVERGENCIAS);
+    if (divergenciasAta) {
+      for (const e of validarDivergenciasAta(divergenciasAta)) avisar(`Votações e atas (${ARQUIVO_VOTACOES_DIVERGENCIAS}): ${e}`);
+      for (const x of divergenciasDaAtaSemPar(divergenciasAta, d.votacoes)) avisar(`Votações e atas: "${x.rotulo}" em ${x.data} não bate com nenhuma votação; confira ${ARQUIVO_VOTACOES_DIVERGENCIAS}.`);
+    }
+  } catch (e) { divergenciasAta = null; avisar(`Votações e atas: ${ARQUIVO_VOTACOES_DIVERGENCIAS} não lido (${e.message}); as páginas saem sem esse aviso.`); }
+  const ctxVotacoes = { explicacoes, mesa, slugs: slugsVotacao, divergenciasAta };
+  // Presença: sessões em que a ata (conferida à mão) ou o documento de votações (por regra) diz outra coisa que a
+  // lista, e reuniões com ata publicada que não estão em nenhuma lista. A contagem não muda: o site só avisa.
+  let divergenciasPresenca = [];
+  let sessoesForaDaLista = [];
+  try {
+    const refPresenca = await lerJson(ARQUIVO_PRESENCA_DIVERGENCIAS);
+    if (refPresenca) {
+      for (const e of validarPresencaDivergencias(refPresenca, d.vereadores.map((v) => v.id))) avisar(`Presença e atas (${ARQUIVO_PRESENCA_DIVERGENCIAS}): ${e}`);
+      for (const x of divergenciasVencidas(refPresenca, d)) avisar(`Presença e atas: a lista de presença de ${x.data} não traz mais a marca "${x.lista}" para ${x.vereador}; a entrada pode sair de ${ARQUIVO_PRESENCA_DIVERGENCIAS}.`);
+    }
+    divergenciasPresenca = divergenciasDePresenca(refPresenca, d);
+    sessoesForaDaLista = sessoesSemLista(refPresenca, d.presenca);
+  } catch (e) { avisar(`Presença e atas: ${ARQUIVO_PRESENCA_DIVERGENCIAS} não lido (${e.message}); o site sai sem esses avisos.`); }
   const faltamExplicar = semExplicacao(explicacoes, d.votacoes.filter((p) => p.eventos && p.eventos.length));
   if (faltamExplicar.length) avisar(`Votações sem explicação (${faltamExplicar.length}): ${faltamExplicar.slice(0, 15).join('; ')}${faltamExplicar.length > 15 ? '…' : ''}. Escrever em data/referencia/votacoes-explicadas.json (OPERACAO.md).`);
 
-  await pagina('index.html', paginaInicial(d));
-  for (const v of d.vereadores) await pagina(`vereador/${v.id}.html`, paginaVereador(v, d, { bairros, cartao: cartoes.has(v.id), slugsVotacao, patrimonio: pessoasTse[v.id] }));
+  await pagina('index.html', paginaInicial(d, { divergenciasPresenca }));
+  for (const v of d.vereadores) await pagina(`vereador/${v.id}.html`, paginaVereador(v, d, { bairros, cartao: cartoes.has(v.id), slugsVotacao, patrimonio: pessoasTse[v.id], divergenciasPresenca, sessoesSemLista: sessoesForaDaLista }));
   await pagina('votacoes.html', paginaVotacoes(d, ctxVotacoes));
   for (const pj of d.votacoes.filter((p) => p.eventos && p.eventos.length)) await tentar(`Votação ${pj.rotulo}`, () => pagina(`votacao/${slugsVotacao.get(pj)}.html`, paginaVotacao(pj, d, ctxVotacoes)));
   await pagina('camara.html', paginaCamara(d));
@@ -229,7 +255,7 @@ export async function gerarSite(d, destino, semanasSalvas = null, { lastmod: arq
   }
   for (const [caminho, m] of Object.entries(mandatosAnteriores)) await tentar(`Página ${caminho}`, () => pagina(caminho, paginaMandatoAnterior(m, d)));
   await pagina('obras.html', paginaObras(d));
-  await pagina('fontes.html', paginaFontes(d, { lacunas }));
+  await pagina('fontes.html', paginaFontes(d, { lacunas, divergenciasPresenca, sessoesSemLista: sessoesForaDaLista }));
   await pagina('semana.html', paginaSemana(d, ENDERECO, semanas, linksBairros));
   const segundas = Object.keys(semanas).sort();
   for (const [i, s] of segundas.entries()) {

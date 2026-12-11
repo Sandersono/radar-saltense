@@ -1,6 +1,6 @@
 import { esc, normalizar } from '../util/texto.js';
 import { layout, dataBR, seloFonte, aviso, numero, ENDERECO, ORGANIZACAO } from './base.js';
-import { TIPOS, GRUPOS_VOTACAO, tipoProjeto, votosDoEvento, chaveDaFicha, escolherFicha, fichaDoEvento } from '../regras/votos.js';
+import { TIPOS, GRUPOS_VOTACAO, tipoProjeto, votosDoEvento, chaveDaFicha, escolherFicha, fichaDoEvento, divergenciasDaAta } from '../regras/votos.js';
 import { explicacaoDe, TEMAS } from '../regras/explicacoes.js';
 import { criarCasador } from '../regras/nomes.js';
 import { OUTROS_NOMES, fichaOficial } from '../config.js';
@@ -74,7 +74,10 @@ function votosComFicha(e, pj, d, ctx) {
   const { indice, casar } = fichasDe(d);
   const p = escolherFicha(pj, indice.get(chaveDaFicha(pj)) || []);
   const ficha = p && p.solucao ? { ...fichaDoEvento(pj, e, p.solucao, casar), url: fichaOficial(p.id) } : null;
-  return { ficha, v: votosDoEvento(e, d.presenca, ctx.mesa, { ...opcoesDe(pj), ficha }) };
+  const v = votosDoEvento(e, d.presenca, ctx.mesa, { ...opcoesDe(pj), ficha });
+  // Ata conferida à mão que diz outra coisa (ctx.divergenciasAta): mais uma divergência, e o placar não fecha.
+  for (const x of divergenciasDaAta(ctx.divergenciasAta, pj, e)) v.divergencias.push({ tipo: 'ata', ...x });
+  return { ficha, v };
 }
 
 function notaDivergencias(v, ficha, r, nomes) {
@@ -87,10 +90,13 @@ function notaDivergencias(v, ficha, r, nomes) {
       x.soDocumento.length ? `o documento de votações lista voto contrário de ${nomes(x.soDocumento)}, que a ficha do projeto não cita` : '',
     ].filter(Boolean).join('; ');
     if (x.tipo === 'presenca') return `o documento de votações lista ${nomes(x.ids)} em "${esc(r.contra)}"; a lista de presença da sessão de ${dataBR(v.dataSessao)} marca falta`;
+    if (x.tipo === 'ata') return `o documento de votações registra ${esc(x.documento)};${x.ficha ? ` a ficha do projeto no portal da Câmara registra ${esc(x.ficha)};` : ''} a ata da ${esc(x.sessao)}, de ${dataBR(x.data)}, registra ${esc(x.ata)}`;
     return `a ficha do projeto registra a ausência de ${nomes(x.ids)}; a lista de presença marca presença e o documento de votações não traz o nome entre os ausentes`;
   });
+  const atas = v.divergencias.filter((x) => x.tipo === 'ata');
   return `${aviso(`<strong>Registros oficiais divergem:</strong> ${frases.join('; ')}. O site mostra os registros como estão e não fecha o placar desta votação.`)}
-${ficha && ficha.frase ? `<p class="nota">Na ficha do projeto: "${esc(ficha.frase)}" ${seloFonte(ficha.url, 'ficha no portal da Câmara')}</p>` : ''}`;
+${ficha && ficha.frase ? `<p class="nota">Na ficha do projeto: "${esc(ficha.frase)}" ${seloFonte(ficha.url, 'ficha no portal da Câmara')}</p>` : ''}
+${atas.map((x) => `<p class="nota">Ata lida no site da Câmara em ${dataBR(x.conferidaEm)}. ${seloFonte(x.url, `ata da ${x.sessao}`)}</p>`).join('')}`;
 }
 
 function nomesDe(d, prefixo) {

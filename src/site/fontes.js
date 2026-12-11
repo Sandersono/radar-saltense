@@ -3,6 +3,7 @@ import { esc } from '../util/texto.js';
 import { layout, link, aviso, seloFonte, dataBR } from './base.js';
 import { NOMES_MES } from './impostometro.js';
 import { SERIES } from '../regras/lacunas.js';
+import { fraseDivergencia, rotuloRegistro } from '../regras/presenca-divergencias.js';
 
 // Dados que faltam na fonte: só o que foi conferido na página oficial (data/processado/lacunas.json).
 function secaoFaltam(lacunas) {
@@ -19,7 +20,27 @@ ${itens.length ? `<ul>${itens.join('')}</ul>
 </section>`;
 }
 
-export function paginaFontes(d, { lacunas = [] } = {}) {
+// Presença: sessões em que outro registro oficial diz outra coisa que a lista, e reuniões com ata publicada que
+// ficaram fora das listas. Cada item com o link do registro. Sem itens, o bloco some.
+function blocosPresenca(d, divergencias, semLista) {
+  const nome = new Map(d.vereadores.map((v) => [v.id, v.nome]));
+  const itens = divergencias.map((x) =>
+    `<li>${esc(dataBR(x.data))}, <a href="vereador/${esc(x.vereador)}.html#presenca">${esc(nome.get(x.vereador) || x.vereador)}</a>: ${esc(fraseDivergencia(x))}. ${x.url ? seloFonte(x.url, rotuloRegistro(x)) : ''}</li>`).join('');
+  const grupos = semLista.map((g) => {
+    const [ano, mes] = g.mes.split('-').map(Number);
+    const m = NOMES_MES[mes - 1];
+    const atas = g.sessoes.map((s) => `${esc(s.sessao)}, de ${esc(dataBR(s.data))} ${seloFonte(s.url, 'ata')}`).join('; ');
+    return `<li><strong>${esc(m.charAt(0).toUpperCase() + m.slice(1))} de ${ano}:</strong> ${esc(g.motivo)}. ${g.lista ? `${seloFonte(g.lista, 'lista de presença publicada')} ` : ''}Atas publicadas e fora da conta: ${atas}. Conferido em ${esc(dataBR(g.conferidaEm))}.</li>`;
+  }).join('');
+  return `<h3>Quando outro registro oficial diz outra coisa</h3>
+<p>A contagem segue sempre a lista de presença. Quando outro registro oficial da mesma sessão diz outra coisa, o site não troca a marca: mostra o aviso "Registros oficiais divergem" na página do vereador, com o link do outro registro. Entram dois casos, para qualquer vereador e nos dois sentidos: o documento de votações lista voto contra, em votação de plenário, de quem a lista marca falta em todas as sessões do dia (achado por regra); e a ata da sessão registra presença ou ausência diferente da lista (anotado à mão, depois de ler a ata publicada pela Câmara). O robô não lê as atas; por isso pode haver divergência que ainda não foi anotada.</p>
+${itens ? `<ul>${itens}</ul>` : '<p>Nenhum caso anotado até agora.</p>'}
+${grupos ? `<h3>Reuniões com ata publicada e fora da contagem</h3>
+<p>Estas reuniões têm ata no site da Câmara, mas não estão em nenhuma lista de presença que o site conseguiu ler. Elas não contam para nenhum vereador, nem como presença nem como falta.</p>
+<ul>${grupos}</ul>` : ''}`;
+}
+
+export function paginaFontes(d, { lacunas = [], divergenciasPresenca = [], sessoesSemLista = [] } = {}) {
   const avisos = d.avisos && d.avisos.length
     ? `<ul>${d.avisos.map((a) => `<li>${esc(a)}</li>`).join('')}</ul>`
     : '<p>Nenhum aviso.</p>';
@@ -78,21 +99,24 @@ ${d.origem ? '<li><strong>De onde vem e para onde vai o dinheiro:</strong> <a hr
 <h2>Ruas e bairros</h2>
 <p>O nome da rua e do bairro é lido do próprio texto do pedido. Quando o texto não deixa claro o lugar, o pedido continua no site, mas fica fora da busca por bairro. "O problema que não some" junta pedidos do mesmo tipo (buraco, asfalto, iluminação, limpeza, bueiro, sinalização, poda, lixo) para a mesma rua, a partir de 2 pedidos.</p>
 <p>A página de cada bairro usa o nome que aparece nos documentos da Câmara. Quando o nome está no cadastro oficial da Prefeitura, a página diz; quando o cadastro escreve de outro jeito, a página mostra os dois; quando o nome não está no cadastro, a página diz isso também. A conferência é feita à mão, com a lista oficial.</p>
+<p>O nome da rua vai até a última palavra que é de nome: palavra com inicial maiúscula ou número, e "de", "da", "do", "dos", "das" ou "e" quando o que vem depois também é de nome. O resto da frase fica de fora ("Rua Japão que interliga o bairro" é lido como "Rua Japão"; "Avenida A com a Rua B" vira as duas ruas). Na página de um bairro, quando os pedidos trazem um nome curto e um único nome mais longo que o continua com "de", "da", "do", "dos" ou "das" ("Rua Marechal Deodoro" e "Rua Marechal Deodoro da Fonseca"), os dois contam juntos e a página diz quantos vieram da grafia curta. Na busca e em "O problema que não some", cada grafia continua separada.</p>
 ${aviso('Pedido repetido não prova que a Prefeitura ignorou. Pedido não é obra feita.')}
 </section>
 <section id="presenca" class="secao cartao">
 <h2>Presença</h2>
 <p>Contamos as marcas P, A e AJ dos PDFs oficiais. "Quem mais faltou" conta só as ausências sem justificativa (A). Dado ausente não é falta: célula vazia não conta. As sessões extraordinárias aparecem junto com as ordinárias. Só contam as sessões que estão nos PDFs publicados: quando a Câmara publica um mês incompleto (agosto de 2025, por exemplo, só traz 05/08 e 12/08), as sessões que faltam não contam para nenhum vereador.</p>
+${blocosPresenca(d, divergenciasPresenca, sessoesSemLista)}
 </section>
 <section id="votacoes" class="secao cartao">
 <h2>Votações</h2>
 <p>O PDF oficial informa o resultado e cita, às vezes só pelo primeiro nome, quem votou contra ou faltou. O primeiro nome ou o apelido oficial (o que aparece na página do vereador no site da Câmara) é ligado ao vereador; alguns erros de digitação conferidos à mão também (ex.: “Preo” por “Preto”). Se um nome não bater com exatamente um vereador, ele fica de fora. Um voto só é ligado ao vereador se ele aparece na tabela de presença daquele mês (quando ela existe). "A favor" é deduzido só em votação de plenário com presença registrada no dia: são os vereadores presentes (P no PDF de presença) que não votaram contra nem constam como ausentes na votação. Quem presidiu a sessão aparece à parte, porque o Regimento Interno (art. 11, § 2º) e a Lei Orgânica (art. 25, parágrafo único) dizem que o presidente só vota em empate, em matéria que exige dois terços, na eleição da Mesa e em votação secreta; quando o PDF registra voto de desempate, o voto dele é contado. Quando o PDF diz "rejeitado por unanimidade" sem listar nomes, todos os presentes (menos o presidente) contam como contra. Rejeição sem unanimidade e sem lista de quem votou contra: o site não deduz os votos. Projeto retirado não é votação: ninguém votou a favor ou contra. Em dia com duas sessões, o vereador que tem marcas diferentes nas duas fica fora da dedução. Em veto, "a favor" quer dizer manter o veto e "contra" quer dizer derrubar. Votação de comissão: só os membros votam e o PDF lista apenas contra e ausentes, então o site não deduz o "a favor". Dia sem presença registrada: o site avisa que não dá para acompanhar o voto de todos. A explicação em português simples, quando já existe, é escrita a partir do texto oficial, que aparece logo abaixo.</p>
-<p>Presença na lista não garante presença na hora do voto: o vereador pode ter saído antes da votação, e por isso o "a favor" aparece como "deduzido pela presença". A ficha do projeto no portal de proposituras (campo "solução") é um terceiro registro oficial da mesma votação. Quando o PDF traz um dia sem lista de presença e a frase da ficha sobre aquela votação cita a sessão da véspera ou do dia seguinte, o site usa a data e a presença desse dia e avisa "Data ajustada". Quando os registros não batem (o PDF diz unanimidade e a ficha diz maioria, a ficha cita contrários que o PDF não lista, a ficha registra ausente quem a lista de presença marca presente, ou o PDF lista voto contra de quem a lista marca falta), a página mostra "Registros oficiais divergem", cita a frase da ficha e não fecha o placar; o vereador em dúvida aparece em "Sem voto deduzido". O site não lê as atas das sessões.</p>
+<p>Presença na lista não garante presença na hora do voto: o vereador pode ter saído antes da votação, e por isso o "a favor" aparece como "deduzido pela presença". A ficha do projeto no portal de proposituras (campo "solução") é um terceiro registro oficial da mesma votação. Quando o PDF traz um dia sem lista de presença e a frase da ficha sobre aquela votação cita a sessão da véspera ou do dia seguinte, o site usa a data e a presença desse dia e avisa "Data ajustada". Quando os registros não batem (o PDF diz unanimidade e a ficha diz maioria, a ficha cita contrários que o PDF não lista, a ficha registra ausente quem a lista de presença marca presente, ou o PDF lista voto contra de quem a lista marca falta), a página mostra "Registros oficiais divergem", cita a frase da ficha e não fecha o placar; o vereador em dúvida aparece em "Sem voto deduzido". O robô não lê as atas das sessões. Quando uma ata conferida à mão diz outra coisa que o documento de votações, o caso é anotado com a sessão, a data e o link da ata, e a página da votação mostra o mesmo aviso "Registros oficiais divergem"; pode haver ata com registro diferente que ainda não foi anotada.</p>
 </section>
 <section id="avisos" class="secao cartao">
 <h2>Avisos sobre os dados oficiais</h2>
 <p>Quando um documento oficial traz algo fora do padrão, o site avisa aqui em vez de esconder.</p>
 ${avisos}
+${sessoesSemLista.length || divergenciasPresenca.length ? '<p>As reuniões com ata publicada que ficaram fora da contagem de presença e as sessões em que a ata ou o documento de votações diz outra coisa que a lista estão em <a href="#presenca">Presença</a>.</p>' : ''}
 <h3>Nomes nas votações que não deu para ligar a um vereador</h3>
 <p>Estes nomes aparecem nos PDFs de votação, mas não bateram com exatamente um vereador (grafias diferentes ou vereador fora da tabela de presença do mês). O site não atribui esses votos a ninguém.</p>
 ${nomesHtml}

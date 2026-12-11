@@ -120,6 +120,20 @@ assert.equal(validarLigacoes({ ligacoes: [{ id: 'X Y', pncp: ['2025/646'], prome
 assert.equal(validarLigacoes({ ligacoes: [{ id: 'a', pncp: [], promessas: [] }] }, numeros).length, 1);
 assert.equal(validarLigacoes({ ligacoes: [{ id: 'a', obrasgov: ['1.35-00'], promessas: [] }, { id: 'a', obrasgov: ['1.35-00'], promessas: [] }] }, numeros).length, 2);
 assert.deepEqual(validarLigacoes({}, numeros), ['o arquivo não tem a lista "ligacoes"']);
+// Ligação por "tce" (obra só do Painel do TCE-SP) e nota com fonte: a obra ganha o id da ligação e a nota vai para o cartão.
+{
+  const nota = { texto: 'Nota de teste.', fontes: [{ url: 'https://exemplo.gov.br/noticia', rotulo: 'fonte de teste' }] };
+  const ligTce = { ligacoes: [{ id: 'obra-so-do-tce', tce: ['11111111000111-2024'], promessas: [], nota }] };
+  assert.deepEqual(validarLigacoes(ligTce, numeros), []);
+  assert.equal(validarLigacoes({ ligacoes: [{ id: 'a', tce: ['2024'], promessas: [], nota: { texto: '', fontes: [] } }] }, numeros).length, 3);
+  const linhaTce = { cnpj: '11111111000111', ano: 2024, valor: 500000, situacao: 'Paralisada', paralisada: true, contratado: 'EMPRESA X LTDA', contratante: 'PREFEITURA MUNICIPAL DE SALTO', objeto: 'Construcao de reservatorio' };
+  const comNota = montarObras({ tce: [linhaTce], ligacoes: ligTce, numerosPromessa: numeros, hoje: '2026-12-11' });
+  assert.equal(comNota.lista[0].id, 'obra-so-do-tce');
+  assert.deepEqual(comNota.lista[0].nota, nota);
+  assert.deepEqual(comNota.manutencao, []);
+  assert.equal('nota' in montarObras({ tce: [linhaTce], numerosPromessa: numeros, hoje: '2026-12-11' }).lista[0], false);
+  assert.equal(montarObras({ tce: [], ligacoes: ligTce, numerosPromessa: numeros, hoje: '2026-12-11' }).manutencao.length, 1);
+}
 
 // Fontes: cada uma fica com a coleta mais nova.
 const m = mesclarFontesObras({ pncp: { coletadoEm: '2026-11-17' }, obrasgov: { coletadoEm: '2026-11-10' } }, { pncp: { coletadoEm: '2026-11-16' }, obrasgov: { coletadoEm: '2026-11-17' }, paralisadas: null });

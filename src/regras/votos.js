@@ -201,3 +201,29 @@ export function votosDoEvento(e, presenca, mesa, opcoes = {}) {
   const aFavor = deduzidos.filter((id) => !semDeducao.includes(id));
   return { situacao: 'completa', ...base, contra, aFavor, faltaramSessao, presidiu, semDeducao, dataSessao, dataAjustada: dataSessao !== e.data };
 }
+
+// --- Atas conferidas à mão (data/referencia/votacoes-divergencias.json) ---
+// O robô não lê atas. Quando alguém confere a ata publicada pela Câmara e ela diz outra coisa que o documento de
+// votações, o caso é anotado com o projeto, a data, a sessão, o que cada registro diz e o link da ata.
+// Entrada com problema de formato não entra no site (vira aviso de manutenção).
+const RE_DIA_ATA = /^\d{4}-\d{2}-\d{2}$/;
+const textoDeAta = (t) => typeof t === 'string' && t.trim() !== '' && !/[—–]/.test(t);
+function problemasDaEntradaDeAta(x) {
+  if (!x || typeof x !== 'object') return ['item vazio'];
+  const p = [];
+  for (const campo of ['rotulo', 'sessao', 'documento', 'ata']) if (!textoDeAta(x[campo])) p.push(`"${campo}" vazio ou com travessão`);
+  if (x.ficha !== undefined && !textoDeAta(x.ficha)) p.push('"ficha" vazio ou com travessão'); // opcional: o que a ficha do projeto registra
+  for (const campo of ['data', 'conferidaEm']) if (!RE_DIA_ATA.test(x[campo] || '')) p.push(`"${campo}" fora do formato AAAA-MM-DD`);
+  if (!/^https:\/\/www\.camarasalto\.sp\.gov\.br\//.test(x.url || '')) p.push('"url" precisa ser um endereço do site da Câmara');
+  return p;
+}
+export function validarDivergenciasAta(ref) {
+  if (!ref || !Array.isArray(ref.divergencias)) return ['o arquivo não tem a lista "divergencias"'];
+  return ref.divergencias.flatMap((x, i) => problemasDaEntradaDeAta(x).map((p) => `${(x && x.rotulo) || `item ${i + 1}`}: ${p}`));
+}
+const entradasDeAta = (ref) => (ref && Array.isArray(ref.divergencias) ? ref.divergencias : []).filter((x) => problemasDaEntradaDeAta(x).length === 0);
+// As entradas que falam desta votação: mesmo projeto (rótulo do documento de votações) e mesma data.
+export const divergenciasDaAta = (ref, pj, e) => entradasDeAta(ref).filter((x) => chaveProjeto(x.rotulo) === chaveProjeto(pj.rotulo) && x.data === e.data);
+// Entrada que não bate com nenhuma votação (rótulo ou data mudou na fonte): para o aviso de manutenção.
+export const divergenciasDaAtaSemPar = (ref, votacoes) => entradasDeAta(ref)
+  .filter((x) => !(votacoes || []).some((pj) => (pj.eventos || []).some((e) => chaveProjeto(x.rotulo) === chaveProjeto(pj.rotulo) && x.data === e.data)));

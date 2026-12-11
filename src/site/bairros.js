@@ -69,7 +69,8 @@ export function paginaBairro(b, d, todos = [], oficial = null) {
     return `<li>${nome} <span class="num">${plural(n, 'proposta', 'propostas')}</span></li>`;
   }).join('');
   const tipos = r.tipos.map(({ tipo, n }) => `<li>${esc(TIPOS_NOME[tipo] || tipo)} <span class="num">${numero(n)}</span></li>`).join('');
-  const ruas = r.ruas.map(({ nome, n }) => `<li>${esc(nome)} <span class="num">${numero(n)}</span></li>`).join('');
+  const ruas = r.ruas.map(({ nome, n, inclui }) => `<li>${esc(nome)} <span class="num">${numero(n)}</span>${inclui ? ` <small class="nota">inclui ${inclui.map((x) => `${numero(x.n)} com a grafia "${esc(x.nome)}"`).join(' e ')}</small>` : ''}</li>`).join('');
+  const temJuncao = r.ruas.some((x) => x.inclui);
   const { html: repetidos, extras } = itensRepetidos(r.repetidos);
   const obras = r.obras.map((o) =>
     `<li><a href="../obras.html#${esc(o.id)}">${esc(tituloCurto(o, 110))}</a> <span class="tag">${esc(rotuloObra[o.grupo] || 'Obra')}</span></li>`).join('');
@@ -94,7 +95,7 @@ ${tipos ? `<section id="tipos" class="secao cartao">
 </section>` : ''}
 ${ruas ? `<section id="ruas" class="secao cartao">
 <h2>Ruas mais citadas</h2>
-<p>Ruas que aparecem nos mesmos pedidos que ${esc(b.nome)}.</p>
+<p>Ruas que aparecem nos mesmos pedidos que ${esc(b.nome)}.${temJuncao ? ' Nome curto e nome completo da mesma rua contam juntos. <a href="../fontes.html#ruas">Veja a regra</a>.' : ''}</p>
 <ol class="lista lista-compacta">${ruas}</ol>
 </section>` : ''}
 ${repetidos ? `<section id="repetidos" class="secao">
