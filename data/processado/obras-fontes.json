@@ -904,7 +904,7 @@
         "objeto": "Contratação de empresa especializada para a execução de obra de construção de dois salões na área de lazer do Jardim Santa Ifigênia, situada a rua Gabriel Antunes Maciel, esquina com Rua Antônio Fernando de Abreu, município de Salto/SP, com o fornecimento de mão de obra, materiais e equipamentos necessários para a execução dos serviços, de acordo com os anexos que integram o edital, a cargo da Secretaria de Esportes e Lazer.",
         "modalidadeId": 4,
         "situacao": "Divulgada no PNCP",
-        "homologado": 0,
+        "homologado": 118053.17,
         "estimado": 118053.17,
         "encerramento": "2026-11-25",
         "publicacao": "2026-11-09",
@@ -6790,14 +6790,14 @@
       }
     },
     "completoEm": "2026-11-17T14:23:01.093Z",
-    "atualizadoAte": "2026-12-11T06:06:45.072Z",
-    "coletadoEm": "2026-12-11T06:06:45.072Z",
+    "atualizadoAte": "2026-12-12T06:06:45.608Z",
+    "coletadoEm": "2026-12-12T06:06:45.608Z",
     "comprasPendentes": 0,
     "incompleto": false,
     "erro": null
   },
   "obrasgov": {
-    "dataAtualizacao": "2026-12-10T00:00:00",
+    "dataAtualizacao": "2026-12-11T00:00:00",
     "projetos": {
       "102259.35-04": {
         "id": "102259.35-04",
@@ -7295,6 +7295,25 @@
         "previsto": 1068674.01,
         "sistema": "CIPI",
         "conferidoEm": "2026-12-10T05:05:30.919Z",
+        "execucao": null
+      },
+      "166580.35-23": {
+        "id": "166580.35-23",
+        "nome": "EE Prof. Joseano Costa Pinto - PEDIDO DE INTERVENÇÃO - PI 2026/01822",
+        "situacao": "Cadastrada",
+        "cadastro": "2026-12-10",
+        "fimPrevisto": "2027-01-10",
+        "fimEfetivo": null,
+        "executores": [
+          "60509015000101"
+        ],
+        "repassador": "SAO PAULO SECRETARIA DA EDUCACAO",
+        "fontes": [
+          "Estadual"
+        ],
+        "previsto": 38464.87,
+        "sistema": "CIPI",
+        "conferidoEm": "2026-12-12T06:07:01.208Z",
         "execucao": null
       },
       "2033.35-93": {
@@ -8094,7 +8113,7 @@
         "execucao": null
       }
     },
-    "coletadoEm": "2026-12-11T07:08:05.542Z",
+    "coletadoEm": "2026-12-12T06:07:01.208Z",
     "falhas": 0,
     "esgotado": false,
     "adiados": 0,
@@ -8115,6 +8134,6 @@
         "paralisada": true
       }
     ],
-    "coletadoEm": "2026-12-11T07:08:10.404Z"
+    "coletadoEm": "2026-12-12T06:07:08.115Z"
   }
 }
