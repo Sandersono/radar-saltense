@@ -5630,6 +5630,36 @@
         "valor": 1771129.4,
         "assinatura": "2026-11-13",
         "fimVigencia": "2027-11-23"
+      },
+      "46634507000106-2-001188/2026": {
+        "id": "46634507000106-2-001188/2026",
+        "cnpj": "46634507000106",
+        "compra": "46634507000106-1-000799/2026",
+        "objeto": "- Contratação de licenças de uso da plataforma OrçaFascio, em modelo Software as a Service (SaaS), pelo período de 36 (trinta e seis) meses, contemplando os módulos Orçamento de Obras, Bases Adicionais, OF Medição, Planejamento e Compras, para uso de até 10 (dez) usuários",
+        "categoriaId": 2,
+        "tipo": "Comodato",
+        "numero": "221",
+        "ano": 2026,
+        "fornecedorCnpj": "23484444000145",
+        "empresa": "3F LTDA",
+        "valor": 59346,
+        "assinatura": "2026-11-24",
+        "fimVigencia": "2029-11-25"
+      },
+      "07078236000190-2-000004/2026": {
+        "id": "07078236000190-2-000004/2026",
+        "cnpj": "07078236000190",
+        "compra": "07078236000190-1-000021/2026",
+        "objeto": "CONTRATAÇÃO DE EMPRESA PARA PRESTAÇÃO DE SERVIÇOS TÉCNICOS DE TOPOGRAFIA PARA CONTINUIDADE DO ACOMPANHAMENTO DA OBRA DA BARRAGEM DO RIBEIRÃO PIRAÍ - ETAPA 1.",
+        "categoriaId": 9,
+        "tipo": "Contrato (termo inicial)",
+        "numero": "8",
+        "ano": 2026,
+        "fornecedorCnpj": "43763603000158",
+        "empresa": "ESA TOPOGRAFIA E ENGENHARIA AMBIENTAL LTDA",
+        "valor": 79989.99,
+        "assinatura": "2026-12-11",
+        "fimVigencia": "2027-06-13"
       }
     },
     "compras": {
@@ -6787,17 +6817,24 @@
           "codigo": 19,
           "nome": "Lei 14.133/2021, Art. 75, II"
         }
+      },
+      "46634507000106-1-000799/2026": {
+        "modalidadeId": 9,
+        "amparo": {
+          "codigo": 6,
+          "nome": "Lei 14.133/2021, Art. 74, I"
+        }
       }
     },
     "completoEm": "2026-11-17T14:23:01.093Z",
-    "atualizadoAte": "2026-12-14T06:06:44.640Z",
-    "coletadoEm": "2026-12-14T06:06:44.640Z",
+    "atualizadoAte": "2026-12-15T06:07:45.432Z",
+    "coletadoEm": "2026-12-15T06:07:45.432Z",
     "comprasPendentes": 0,
     "incompleto": false,
     "erro": null
   },
   "obrasgov": {
-    "dataAtualizacao": "2026-12-13T00:00:00",
+    "dataAtualizacao": "2026-12-14T00:00:00",
     "projetos": {
       "102259.35-04": {
         "id": "102259.35-04",
@@ -8113,7 +8150,7 @@
         "execucao": null
       }
     },
-    "coletadoEm": "2026-12-14T06:06:56.284Z",
+    "coletadoEm": "2026-12-15T06:08:05.828Z",
     "falhas": 0,
     "esgotado": false,
     "adiados": 0,
@@ -8134,6 +8171,6 @@
         "paralisada": true
       }
     ],
-    "coletadoEm": "2026-12-14T06:07:01.520Z"
+    "coletadoEm": "2026-12-15T06:08:11.409Z"
   }
 }
