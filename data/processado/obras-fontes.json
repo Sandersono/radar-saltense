@@ -6827,14 +6827,14 @@
       }
     },
     "completoEm": "2026-11-17T14:23:01.093Z",
-    "atualizadoAte": "2026-12-15T06:07:45.432Z",
-    "coletadoEm": "2026-12-15T06:07:45.432Z",
+    "atualizadoAte": "2026-12-15T11:19:09.003Z",
+    "coletadoEm": "2026-12-15T11:19:09.003Z",
     "comprasPendentes": 0,
     "incompleto": false,
     "erro": null
   },
   "obrasgov": {
-    "dataAtualizacao": "2026-12-14T00:00:00",
+    "dataAtualizacao": "2026-12-15T00:00:00",
     "projetos": {
       "102259.35-04": {
         "id": "102259.35-04",
@@ -8150,7 +8150,7 @@
         "execucao": null
       }
     },
-    "coletadoEm": "2026-12-15T06:08:05.828Z",
+    "coletadoEm": "2026-12-15T11:19:30.175Z",
     "falhas": 0,
     "esgotado": false,
     "adiados": 0,
@@ -8171,6 +8171,6 @@
         "paralisada": true
       }
     ],
-    "coletadoEm": "2026-12-15T06:08:11.409Z"
+    "coletadoEm": "2026-12-15T11:19:35.145Z"
   }
 }
