@@ -1,6 +1,6 @@
 import { esc } from '../util/texto.js';
 import { FAIXAS_IEGM, DIMENSOES_IEGM, MUNICIPIOS_IEGM } from '../regras/iegm.js';
-import { layout, ORGANIZACAO, ENDERECO, reais, numero, quandoBR, dataBR, seloFonte, aviso, cartaoNumero, sumario, paginaAusente } from './base.js';
+import { layout, ORGANIZACAO, ENDERECO, reais, numero, quandoBR, dataBR, seloFonte, link, aviso, cartaoNumero, sumario, paginaAusente } from './base.js';
 import { CARGOS } from './mandatario.js';
 import { cartaoCampanha } from './campanha.js';
 import { NOMES_MES } from './impostometro.js';
@@ -61,6 +61,25 @@ ${cartaoNumero({ valor: s.iegm || '—', rotulo: `${s.iegm ? `${significado(s.ie
 <table class="tabela-empilha"><thead><tr><th>Cidade</th><th>Nota geral</th><th>O que significa</th></tr></thead><tbody>${tabela}</tbody></table>
 <p class="nota">O TCE-SP chama o ano-base ${esc(ult)} de "IEG-M ${Number(ult) + 1}"; esse é o nome da edição, não a data em que a nota saiu. A nota mede a gestão em cada área a partir de questionários e dados enviados ao TCE. "Defesa Civil" é a área que o TCE-SP chama de i-Cidade, "Proteção dos Cidadãos (Defesa Civil)": mede o planejamento da cidade para acidentes e desastres.</p>
 <p>${seloFonte(URL_IEGM, 'painel do IEG-M (TCE-SP)')}</p>
+</section>`;
+}
+
+const MAX_LISTA = 8;
+const listaNoticias = (itens) => `<ul class="lista lista-compacta">${itens.slice(0, MAX_LISTA).map((n) => `<li><span class="num">${esc(dataBR(n.data))}</span> ${link(n.url, esc(n.titulo))}</li>`).join('')}</ul>`;
+
+// O que a Prefeitura publica no site dela: só título, dia e link. Nenhum número do Radar sai daqui.
+export function secaoNoticias(p) {
+  const x = p.noticias;
+  if (!x || !x.itens.length) return '';
+  const noticias = x.itens.filter((n) => n.tipo === 'noticia');
+  const licitacoes = x.itens.filter((n) => n.tipo === 'licitacao');
+  return `<section id="noticias" class="secao cartao">
+<h2>O que a Prefeitura publicou</h2>
+${aviso('Estes títulos são da própria Prefeitura: mostram a versão dela, e o Radar não conferiu o conteúdo. Servem para saber o que está acontecendo. Os números do Radar vêm de bases oficiais, como TCE-SP, Tesouro Nacional e PNCP.')}
+${noticias.length ? `<h3>Notícias</h3>\n${listaNoticias(noticias)}` : ''}
+${licitacoes.length ? `<h3>Licitações, concessões e suspensões</h3>\n${listaNoticias(licitacoes)}` : ''}
+<p class="nota">Lista lida em ${esc(quandoBR(x.coletadoEm))}.</p>
+<p>${seloFonte(`${URL_PREFEITURA}noticias/`, 'notícias no site da Prefeitura')}</p>
 </section>`;
 }
 
@@ -191,10 +210,11 @@ ${cartaoPromessas(d)}
 ${secaoNota(p)}
 ${d.obras ? cartaoObras(d) : secaoObras(p)}
 ${secaoCompras(p)}
+${secaoNoticias(p)}
 ${p.campanhaPrefeito ? `<div id="campanha">${cartaoCampanha(p.campanhaPrefeito, { titulo: 'Campanha do prefeito em 2024', sujeito: `${p.campanhaPrefeito.nome} recebeu` })}</div>` : ''}`;
   const corpo = `<h1>A Prefeitura de Salto</h1>
 <p>As promessas do prefeito, a nota que o Tribunal de Contas dá à gestão, as obras, como a Prefeitura compra e de onde veio o dinheiro da campanha do prefeito.</p>
-${sumario(secoes, [['quem', 'Quem governa'], ['promessas', 'Promessas'], ['nota', 'Nota do TCE'], ['obras', 'Obras'], ['compras', 'Compras'], ['campanha', 'Campanha']])}
+${sumario(secoes, [['quem', 'Quem governa'], ['promessas', 'Promessas'], ['nota', 'Nota do TCE'], ['obras', 'Obras'], ['compras', 'Compras'], ['noticias', 'Notícias'], ['campanha', 'Campanha']])}
 ${vazio}
 ${atalhos(d, p)}
 ${secoes}`;

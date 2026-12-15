@@ -11,6 +11,7 @@ import { serializarRespostas } from './regras/respostas.js';
 import { reaproveitarTce, datasTce, idadeTce } from './regras/tce-anterior.js';
 import { mesclarIegm, mesclarContratos, escolherObras } from './regras/prefeitura.js';
 import { mesclarFontesObras } from './regras/obras-cidade.js';
+import { escolherNoticias } from './regras/noticias.js';
 import { mesclarOrigem } from './regras/origem.js';
 import { hojeSP, marcos, semanaComHistorico, atualizarSemanas, serializarSemanas } from './regras/semana.js';
 import { detectarLacunas, conciliarLacunas, relatorioLacunas, registroLegivel } from './regras/lacunas.js';
@@ -42,6 +43,8 @@ if (usarCache) {
 // Nota do TCE, obras e compras: mesma regra (coleta nova vale mais que o disco; cache vale menos).
 const iegmDisco = await doDisco('data/processado/iegm.json');
 coleta.iegm = usarCache ? mesclarIegm(coleta.iegm, iegmDisco) : mesclarIegm(iegmDisco, coleta.iegm);
+const noticiasDisco = await doDisco('data/processado/noticias-prefeitura.json');
+coleta.noticias = usarCache ? escolherNoticias(coleta.noticias, noticiasDisco) : escolherNoticias(noticiasDisco, coleta.noticias);
 const obrasDisco = await doDisco('data/processado/obras.json');
 const obrasSalvas = obrasDisco.obras ? obrasDisco : null;
 coleta.obras = usarCache ? escolherObras(coleta.obras, obrasSalvas) : escolherObras(obrasSalvas, coleta.obras);
@@ -111,6 +114,7 @@ await writeFile('data/processado/respostas.json', serializarRespostas(coleta.res
 if (Object.keys(semanas).length) await writeFile('data/processado/semanas.json', serializarSemanas(semanas));
 const json = (v) => `${JSON.stringify(v, null, 2)}\n`;
 if (coleta.iegm && Object.keys(coleta.iegm.anos).length) await writeFile('data/processado/iegm.json', json(coleta.iegm));
+if (coleta.noticias) await writeFile('data/processado/noticias-prefeitura.json', json(coleta.noticias));
 if (coleta.obras) await writeFile('data/processado/obras.json', json(coleta.obras));
 if (Object.keys(coleta.contratos).length) await writeFile('data/processado/contratos.json', json(coleta.contratos));
 if (Object.keys(coleta.origem.anos).length) await writeFile('data/processado/origem.json', json(coleta.origem));
