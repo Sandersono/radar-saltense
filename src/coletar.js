@@ -16,6 +16,7 @@ import { coletarFolha } from './coleta/folha-camara.js';
 import { coletarRespostas } from './coleta/respostas.js';
 import { coletarIegm, listarAnosIegm } from './coleta/iegm.js';
 import { coletarObras } from './coleta/obras.js';
+import { coletarNoticias } from './coleta/noticias.js';
 import { atualizarContratos } from './coleta/contratos.js';
 import { serializarRegistros } from './regras/contratos.js';
 import { coletarObrasPncp, coletarObrasgov, coletarParalisadas } from './coleta/obras-cidade.js';
@@ -139,6 +140,15 @@ async function iegmDoTce(salvo, avisos) {
   }
 }
 
+async function noticiasDaPrefeitura(salvo, avisos) {
+  try {
+    return await coletarNoticias();
+  } catch (e) {
+    avisos.push(`Notícias da Prefeitura: ${primeiraLinha(e.message)}; mantida a última lista salva.`);
+    return salvo;
+  }
+}
+
 async function obrasDoTce(salvo, avisos) {
   try {
     const novo = await coletarObras({ prazoMs: PRAZO_PENTAHO_MS });
@@ -247,6 +257,7 @@ export async function coletarTudo() {
   const obrasSalvas = await lerJson('data/processado/obras.json', null, avisosFontes);
   const contratosSalvos = await lerJson('data/processado/contratos.json', {}, avisosFontes);
   const iegm = await iegmDoTce(iegmSalvo, avisosFontes);
+  const noticias = await noticiasDaPrefeitura(await lerJson('data/processado/noticias-prefeitura.json', null, avisosFontes), avisosFontes);
   const obras = await obrasDoTce(obrasSalvas, avisosFontes);
   const { contratos, duracaoMs: duracaoPncpMs } = await contratosDoPncp(contratosSalvos, hoje, avisosFontes);
   const ligacoesObras = await lerJson('data/referencia/obras-ligacoes.json', null, avisosFontes);
@@ -255,7 +266,7 @@ export async function coletarTudo() {
   const duracaoObrasMs = Date.now() - inicioObras;
   const folhaCamara = await folhaDaCamara(vereadores.map(({ id, nome, apelido }) => ({ id, nome, apelido })), hoje, folhaSalva, avisosFontes);
   const respostas = await respostasDaCamara(cardsPorAno, respostasSalvas, avisosFontes);
-  const coleta = { vereadores, cardsPorAno, presencas, votacoes, receitas, despesas, siconfi, origem, fontesRecursos, cnpjs2024, fotos, avisosFotos, folhaCamara, respostas, campanha, emendas, promessas, iegm, obras, contratos, duracaoPncpMs, obrasFontes, ligacoesObras, duracaoObrasMs, avisosFontes, avisosManutencao, coletadoEm: new Date().toISOString() };
+  const coleta = { vereadores, cardsPorAno, presencas, votacoes, receitas, despesas, siconfi, origem, fontesRecursos, cnpjs2024, fotos, avisosFotos, folhaCamara, respostas, campanha, emendas, promessas, iegm, noticias, obras, contratos, duracaoPncpMs, obrasFontes, ligacoesObras, duracaoObrasMs, avisosFontes, avisosManutencao, coletadoEm: new Date().toISOString() };
   await salvar('data/bruto/coleta.json', JSON.stringify(coleta));
   return coleta;
 }

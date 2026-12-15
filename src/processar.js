@@ -46,7 +46,7 @@ function montarPromessas(ref, avisos) {
   return { ...dados, resumo: resumoPromessas(dados) };
 }
 
-export function processar({ vereadores, cardsPorAno, presencas, votacoes, receitas, despesas, siconfi, origem, fontesRecursos, cnpjs2024, fotos, avisosFotos, folhaCamara, respostas, campanha, emendas, promessas, iegm, obras, contratos, duracaoPncpMs, obrasFontes, ligacoesObras, duracaoObrasMs, avisosFontes, avisosManutencao, coletadoEm }) {
+export function processar({ vereadores, cardsPorAno, presencas, votacoes, receitas, despesas, siconfi, origem, fontesRecursos, cnpjs2024, fotos, avisosFotos, folhaCamara, respostas, campanha, emendas, promessas, iegm, noticias, obras, contratos, duracaoPncpMs, obrasFontes, ligacoesObras, duracaoObrasMs, avisosFontes, avisosManutencao, coletadoEm }) {
   const casar = criarCasador(vereadores, OUTROS_NOMES);
   const inicio = `${ANO_INICIO}-01-01`;
   const naoAtribuidos = [];
@@ -302,6 +302,7 @@ export function processar({ vereadores, cardsPorAno, presencas, votacoes, receit
     obras: montadas.lista.length || fo.pncp || fo.obrasgov ? { lista: montadas.lista, resumo: montadas.resumo, fontes: montadas.fontes, pendentes: montadas.pendentes } : null,
     prefeitura: {
       iegm: iegm && iegm.anos && Object.keys(iegm.anos).length ? iegm : null,
+      noticias: noticias && noticias.itens ? noticias : null,
       obras: obras && obras.obras ? obras : null,
       contratos: contratos || {},
       campanhaPrefeito: (campanha && campanha.candidatos && campanha.candidatos.prefeito) || null,
