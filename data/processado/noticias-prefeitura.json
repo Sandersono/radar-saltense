@@ -1,6 +1,12 @@
 {
-  "coletadoEm": "2026-12-15T11:19:05.230Z",
+  "coletadoEm": "2026-12-16T06:07:19.944Z",
   "itens": [
+    {
+      "data": "2026-12-15",
+      "titulo": "Edital – Pregão Eletrônico nº 69/2026 – Serviço de Iluminação, Estruturas e Outros para Carnaval e Paixão de Cristo 2027",
+      "url": "https://salto.sp.gov.br/155535-2/",
+      "tipo": "licitacao"
+    },
     {
       "data": "2026-12-14",
       "titulo": "Pela primeira vez, alunos da rede municipal de Salto receberão um kit completo de uniforme escolar em 2027",
@@ -233,12 +239,6 @@
       "data": "2026-11-18",
       "titulo": "Abre e fecha: veja como funcionarão os serviços públicos no 20 de novembro",
       "url": "https://salto.sp.gov.br/abre-e-fecha-veja-como-funcionarao-os-servicos-publicos-no-20-de-novembro/",
-      "tipo": "noticia"
-    },
-    {
-      "data": "2026-11-17",
-      "titulo": "Prefeitura de Salto entrega novos espaços de acolhimento e acessibilidade à população",
-      "url": "https://salto.sp.gov.br/prefeitura-de-salto-entrega-novos-espacos-de-acolhimento-e-acessibilidade-a-populacao/",
       "tipo": "noticia"
     }
   ]

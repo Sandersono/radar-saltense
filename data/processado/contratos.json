@@ -125,7 +125,7 @@
         "4": {
           "nome": "Concorrência eletrônica",
           "quantidade": 20,
-          "valor": 37471979.6
+          "valor": 37590032.77
         },
         "5": {
           "nome": "Concorrência presencial",
@@ -134,17 +134,17 @@
         },
         "6": {
           "nome": "Pregão eletrônico",
-          "quantidade": 88,
-          "valor": 121955189.61
+          "quantidade": 90,
+          "valor": 124532977.35
         },
         "8": {
           "nome": "Dispensa",
-          "quantidade": 636,
+          "quantidade": 638,
           "valor": 1257828.71
         },
         "9": {
           "nome": "Inexigibilidade",
-          "quantidade": 54,
+          "quantidade": 55,
           "valor": 334902.7
         },
         "12": {
@@ -154,31 +154,31 @@
         }
       },
       "total": {
-        "quantidade": 808,
-        "valor": 162481443.68
+        "quantidade": 813,
+        "valor": 165177284.59
       },
       "semDisputa": {
-        "quantidade": 690,
+        "quantidade": 693,
         "valor": 1592731.41,
         "pctQuantidade": 85,
         "pctValor": 1
       },
       "semHomologado": {
-        "quantidade": 612
+        "quantidade": 610
       }
     },
     "contratos": {
-      "quantidade": 913,
-      "valor": 116999018.95,
+      "quantidade": 916,
+      "valor": 117114764.95,
       "porTipo": {
         "Outros": 1,
         "Contrato (termo inicial)": 875,
-        "Comodato": 35,
+        "Comodato": 38,
         "Arrendamento": 2
       },
       "empenhos": {
-        "quantidade": 329,
-        "valor": 2026776.46
+        "quantidade": 331,
+        "valor": 2027032.96
       },
       "top": [
         {
@@ -243,7 +243,7 @@
         }
       ]
     },
-    "coletadoEm": "2026-12-09T06:07:16.966Z",
-    "ate": "2026-12-08"
+    "coletadoEm": "2026-12-16T06:07:23.636Z",
+    "ate": "2026-12-15"
   }
 }

@@ -40,8 +40,8 @@
   "criado": "2026-11-17T21:43:00-03:00"
  },
  "bairro/jardim-america.html": {
-  "hash": "0ec5c50a924bce92",
-  "quando": "2026-12-09T03:17:47-03:00",
+  "hash": "fefe481f83247e03",
+  "quando": "2026-12-16T03:16:28-03:00",
   "criado": "2026-11-17T21:43:00-03:00"
  },
  "bairro/jardim-arco-iris.html": {
@@ -65,8 +65,8 @@
   "criado": "2026-11-17T21:43:00-03:00"
  },
  "bairro/jardim-buru.html": {
-  "hash": "e3482ea9a8f017b3",
-  "quando": "2026-12-12T03:14:25-03:00",
+  "hash": "093da5b1f0e26be8",
+  "quando": "2026-12-16T03:16:28-03:00",
   "criado": "2026-11-17T21:43:00-03:00"
  },
  "bairro/jardim-celani.html": {
@@ -95,8 +95,8 @@
   "criado": "2026-11-17T21:43:00-03:00"
  },
  "bairro/jardim-das-nacoes.html": {
-  "hash": "e7a28697886842e4",
-  "quando": "2026-12-12T03:14:25-03:00",
+  "hash": "bb39992cb3eca7b2",
+  "quando": "2026-12-16T03:16:28-03:00",
   "criado": "2026-11-17T21:43:00-03:00"
  },
  "bairro/jardim-donalisio.html": {
@@ -270,8 +270,8 @@
   "criado": "2026-11-17T21:43:00-03:00"
  },
  "bairro/joao-jabour.html": {
-  "hash": "1ca48ca748fba392",
-  "quando": "2026-12-12T03:14:25-03:00",
+  "hash": "e393405a75b4588d",
+  "quando": "2026-12-16T03:16:28-03:00",
   "criado": "2026-11-17T21:43:00-03:00"
  },
  "bairro/madre-paulina.html": {
@@ -400,8 +400,8 @@
   "criado": "2026-11-17T21:43:00-03:00"
  },
  "bairro/vila-nova.html": {
-  "hash": "9f18215cbd2bffb6",
-  "quando": "2026-12-12T03:14:25-03:00",
+  "hash": "5719825adeda17cc",
+  "quando": "2026-12-16T03:16:28-03:00",
   "criado": "2026-11-17T21:43:00-03:00"
  },
  "bairro/vila-progresso.html": {
@@ -420,13 +420,13 @@
   "criado": "2026-11-17T21:43:00-03:00"
  },
  "bairros.html": {
-  "hash": "d69c9bbb19a742d7",
-  "quando": "2026-12-10T02:13:05-03:00",
+  "hash": "0c0c5c50cd14ae6c",
+  "quando": "2026-12-16T03:16:28-03:00",
   "criado": "2026-11-17T21:43:00-03:00"
  },
  "camara.html": {
-  "hash": "75f7c15e8eee3f2c",
-  "quando": "2026-12-12T03:14:25-03:00",
+  "hash": "29c05bc812a4fb09",
+  "quando": "2026-12-16T03:16:28-03:00",
   "criado": "2026-11-17T21:43:00-03:00"
  },
  "dados.html": {
@@ -505,8 +505,8 @@
   "criado": "2026-11-17T21:43:00-03:00"
  },
  "index.html": {
-  "hash": "bfbdfc84136b4a95",
-  "quando": "2026-12-12T03:14:25-03:00",
+  "hash": "4026b3dce7069af5",
+  "quando": "2026-12-16T03:16:28-03:00",
   "criado": "2026-11-17T21:43:00-03:00"
  },
  "mandato-2021-2024.html": {
@@ -535,8 +535,8 @@
   "criado": "2026-12-12T03:14:25-03:00"
  },
  "prefeitura.html": {
-  "hash": "d9b116c600e50943",
-  "quando": "2026-12-15T08:21:00-03:00",
+  "hash": "c7b975e5984ba5da",
+  "quando": "2026-12-16T03:16:28-03:00",
   "criado": "2026-11-17T21:43:00-03:00"
  },
  "promessas.html": {
@@ -545,8 +545,8 @@
   "criado": "2026-11-17T21:43:00-03:00"
  },
  "semana.html": {
-  "hash": "aeecd3b975090d1f",
-  "quando": "2026-12-15T03:14:05-03:00",
+  "hash": "03004f70e5972de3",
+  "quando": "2026-12-16T03:16:28-03:00",
   "criado": "2026-11-17T21:43:00-03:00"
  },
  "semana/2024-12-30.html": {
@@ -1039,6 +1039,11 @@
   "quando": "2026-12-13T23:59:59-03:00",
   "criado": "2026-12-09T03:17:47-03:00"
  },
+ "semana/2026-12-14.html": {
+  "hash": "2c3f0e2eb75d7bc4",
+  "quando": "2026-12-16T03:16:28-03:00",
+  "criado": "2026-12-16T03:16:28-03:00"
+ },
  "sobre.html": {
   "hash": "e41f45ff1cf1e3cb",
   "quando": "2026-11-18T07:44:24-03:00",
@@ -1050,23 +1055,23 @@
   "criado": "2026-11-17T21:43:00-03:00"
  },
  "vereador/antonio-moreira-sobrinho.html": {
-  "hash": "2e7e5ef7ca4a1a57",
-  "quando": "2026-12-12T03:14:25-03:00",
+  "hash": "d36078986ecfcff9",
+  "quando": "2026-12-16T03:16:28-03:00",
   "criado": "2026-11-17T21:43:00-03:00"
  },
  "vereador/arildo-guadagnini.html": {
-  "hash": "8e301c77c07b861a",
-  "quando": "2026-12-12T03:14:25-03:00",
+  "hash": "024584af39cb92f2",
+  "quando": "2026-12-16T03:16:28-03:00",
   "criado": "2026-11-17T21:43:00-03:00"
  },
  "vereador/clayton-aparecido-dos-santos.html": {
-  "hash": "8245208dcbe7c5f9",
-  "quando": "2026-12-12T03:14:25-03:00",
+  "hash": "f8b367ed77fcca63",
+  "quando": "2026-12-16T03:16:28-03:00",
   "criado": "2026-11-17T21:43:00-03:00"
  },
  "vereador/edemilson-pereira-dos-santos.html": {
-  "hash": "7f465e4d071a93da",
-  "quando": "2026-12-12T03:14:25-03:00",
+  "hash": "090b94e02cb2d3f7",
+  "quando": "2026-12-16T03:16:28-03:00",
   "criado": "2026-11-17T21:43:00-03:00"
  },
  "vereador/edival-pereira-rosa.html": {
@@ -1075,8 +1080,8 @@
   "criado": "2026-11-17T21:43:00-03:00"
  },
  "vereador/graziela-costa-leite.html": {
-  "hash": "2f11e3a3b260bf54",
-  "quando": "2026-12-12T03:14:25-03:00",
+  "hash": "12464307bf2a01af",
+  "quando": "2026-12-16T03:16:28-03:00",
   "criado": "2026-11-17T21:43:00-03:00"
  },
  "vereador/henrique-balseiros-chamosa-neto.html": {
@@ -1085,18 +1090,18 @@
   "criado": "2026-11-17T21:43:00-03:00"
  },
  "vereador/luzia-de-fatima-izidorio-vidal.html": {
-  "hash": "1065010fbdb16921",
-  "quando": "2026-12-12T03:14:25-03:00",
+  "hash": "5b20b6e7ce6b50bd",
+  "quando": "2026-12-16T03:16:28-03:00",
   "criado": "2026-11-17T21:43:00-03:00"
  },
  "vereador/michel-oliveira-rodrigues-da-silva.html": {
-  "hash": "9169b95e7d462476",
-  "quando": "2026-12-12T03:14:25-03:00",
+  "hash": "d40e720bcdebef85",
+  "quando": "2026-12-16T03:16:28-03:00",
   "criado": "2026-11-17T21:43:00-03:00"
  },
  "vereador/rogerio-dos-santos-filho.html": {
-  "hash": "3c02e7f16d1b03de",
-  "quando": "2026-12-12T03:14:25-03:00",
+  "hash": "7c14df50a5d0e665",
+  "quando": "2026-12-16T03:16:28-03:00",
   "criado": "2026-11-17T21:43:00-03:00"
  },
  "vice-prefeito.html": {
