@@ -1,6 +1,30 @@
 {
-  "coletadoEm": "2026-12-16T06:07:19.944Z",
+  "coletadoEm": "2026-12-17T06:07:15.871Z",
   "itens": [
+    {
+      "data": "2026-12-16",
+      "titulo": "Campeonato Regional de Futsal Salto 2026 chega ao fim com mais de 1.700 atletas e 280 partidas disputadas",
+      "url": "https://salto.sp.gov.br/campeonato-regional-de-futsal-salto-2026-chega-ao-fim-com-mais-de-1-700-atletas-e-280-partidas-disputadas/",
+      "tipo": "noticia"
+    },
+    {
+      "data": "2026-12-16",
+      "titulo": "Comunicado de Suspensão – Concorrência Eletrônica n° 12/2026 – Elaboração de Projetos Elétricos para CEMUS IX, X e XV – Republicação",
+      "url": "https://salto.sp.gov.br/comunicado-de-suspensao-concorrencia-eletronica-n-12-2026-elaboracao-de-projetos-eletricos-para-cemus-ix-x-e-xv-republicacao/",
+      "tipo": "licitacao"
+    },
+    {
+      "data": "2026-12-16",
+      "titulo": "Prefeitura realiza entrega de kits natalinos aos servidores municipais",
+      "url": "https://salto.sp.gov.br/prefeitura-realiza-entrega-de-kits-natalinos-aos-servidores-municipais/",
+      "tipo": "noticia"
+    },
+    {
+      "data": "2026-12-16",
+      "titulo": "Edital – Pregão Eletrônico nº 70/2026 – Serviço de Painéis de LED – Paixão de Cristo e Festival de Teatro 2027",
+      "url": "https://salto.sp.gov.br/edital-pregao-eletronico-no-70-2026-servico-de-paineis-de-led-paixao-de-cristo-e-festival-de-teatro-2027-2/",
+      "tipo": "licitacao"
+    },
     {
       "data": "2026-12-15",
       "titulo": "Edital – Pregão Eletrônico nº 69/2026 – Serviço de Iluminação, Estruturas e Outros para Carnaval e Paixão de Cristo 2027",
@@ -96,18 +120,6 @@
       "titulo": "Pavilhão das Artes recebe Feira Natalina de Empreendedores a partir de 11 de dezembro",
       "url": "https://salto.sp.gov.br/pavilhao-das-artes-recebe-feira-natalina-de-empreendedores-a-partir-de-11-de-dezembro/",
       "tipo": "noticia"
-    },
-    {
-      "data": "2026-12-03",
-      "titulo": "Edital – Pregão Eletrônico nº 66/2026 – Aquisição de Eletrônicos e outros Equipamentos",
-      "url": "https://salto.sp.gov.br/edital-pregao-eletronico-no-66-2026-aquisicao-de-eletronicos-e-outros-equipamentos/",
-      "tipo": "licitacao"
-    },
-    {
-      "data": "2026-12-03",
-      "titulo": "Edital – Pregão Eletrônico nº 65/2026 – Aquisição de Mobiliários e outros Materiais Permanentes",
-      "url": "https://salto.sp.gov.br/edital-pregao-eletronico-no-65-2026-aquisicao-de-mobiliarios-e-outros-materiais-permanentes/",
-      "tipo": "licitacao"
     },
     {
       "data": "2026-12-02",
@@ -227,18 +239,6 @@
       "data": "2026-11-18",
       "titulo": "Novembro Azul: unidades de saúde terão horário estendido e outras ações especiais",
       "url": "https://salto.sp.gov.br/novembro-azul-unidades-de-saude-terao-horario-estendido-e-outras-acoes-especiais/",
-      "tipo": "noticia"
-    },
-    {
-      "data": "2026-11-18",
-      "titulo": "Salto Delas Summit reúne empreendedoras em encontro de aprendizado, conexão e inspiração",
-      "url": "https://salto.sp.gov.br/salto-delas-summit-reune-empreendedoras-em-encontro-de-aprendizado-conexao-e-inspiracao/",
-      "tipo": "noticia"
-    },
-    {
-      "data": "2026-11-18",
-      "titulo": "Abre e fecha: veja como funcionarão os serviços públicos no 20 de novembro",
-      "url": "https://salto.sp.gov.br/abre-e-fecha-veja-como-funcionarao-os-servicos-publicos-no-20-de-novembro/",
       "tipo": "noticia"
     }
   ]
