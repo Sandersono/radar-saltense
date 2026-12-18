@@ -1,6 +1,12 @@
 {
-  "coletadoEm": "2026-12-17T06:07:15.871Z",
+  "coletadoEm": "2026-12-18T06:05:51.516Z",
   "itens": [
+    {
+      "data": "2026-12-17",
+      "titulo": "Edital – Leilão nº 003/2026 – ALIENAÇÃO DE BEM IMÓVEL DOMINICAL",
+      "url": "https://salto.sp.gov.br/edital-leilao-no-003-2026-alienacao-de-bem-imovel-dominical/",
+      "tipo": "licitacao"
+    },
     {
       "data": "2026-12-16",
       "titulo": "Campeonato Regional de Futsal Salto 2026 chega ao fim com mais de 1.700 atletas e 280 partidas disputadas",
@@ -233,12 +239,6 @@
       "data": "2026-11-19",
       "titulo": "Parada de Natal e Chegada do Papai Noel abrem a programação de Natal em Salto",
       "url": "https://salto.sp.gov.br/parada-de-natal-e-chegada-do-papai-noel-abrem-a-programacao-de-natal-em-salto-2/",
-      "tipo": "noticia"
-    },
-    {
-      "data": "2026-11-18",
-      "titulo": "Novembro Azul: unidades de saúde terão horário estendido e outras ações especiais",
-      "url": "https://salto.sp.gov.br/novembro-azul-unidades-de-saude-terao-horario-estendido-e-outras-acoes-especiais/",
       "tipo": "noticia"
     }
   ]
