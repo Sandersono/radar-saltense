@@ -1,6 +1,12 @@
 {
-  "coletadoEm": "2026-12-18T06:05:51.516Z",
+  "coletadoEm": "2026-12-19T06:05:57.969Z",
   "itens": [
+    {
+      "data": "2026-12-18",
+      "titulo": "Gabinete de Crise se reúne para avaliar ações já realizadas e definir próximos passos",
+      "url": "https://salto.sp.gov.br/gabinete-de-crise-se-reune-para-avaliar-acoes-ja-realizadas-e-definir-proximos-passos/",
+      "tipo": "noticia"
+    },
     {
       "data": "2026-12-17",
       "titulo": "Edital – Leilão nº 003/2026 – ALIENAÇÃO DE BEM IMÓVEL DOMINICAL",
@@ -233,12 +239,6 @@
       "data": "2026-11-19",
       "titulo": "IPTU 2027: contribuintes terão descontos de até 10% para pagamento à vista",
       "url": "https://salto.sp.gov.br/iptu-2027-contribuintes-terao-descontos-de-ate-10-para-pagamento-a-vista/",
-      "tipo": "noticia"
-    },
-    {
-      "data": "2026-11-19",
-      "titulo": "Parada de Natal e Chegada do Papai Noel abrem a programação de Natal em Salto",
-      "url": "https://salto.sp.gov.br/parada-de-natal-e-chegada-do-papai-noel-abrem-a-programacao-de-natal-em-salto-2/",
       "tipo": "noticia"
     }
   ]
