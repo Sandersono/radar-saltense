@@ -7350,7 +7350,7 @@
         ],
         "previsto": 38464.87,
         "sistema": "CIPI",
-        "conferidoEm": "2026-12-12T06:07:01.208Z",
+        "conferidoEm": "2026-12-20T06:06:29.784Z",
         "execucao": null
       },
       "2033.35-93": {
@@ -8150,7 +8150,7 @@
         "execucao": null
       }
     },
-    "coletadoEm": "2026-12-19T06:06:22.958Z",
+    "coletadoEm": "2026-12-20T06:06:29.784Z",
     "falhas": 0,
     "esgotado": false,
     "adiados": 0,
@@ -8171,6 +8171,6 @@
         "paralisada": true
       }
     ],
-    "coletadoEm": "2026-12-19T06:06:27.782Z"
+    "coletadoEm": "2026-12-20T06:06:37.475Z"
   }
 }
