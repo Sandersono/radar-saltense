@@ -919,7 +919,7 @@
         "processo": "2784/2026",
         "objeto": "Contratação de empresa especializada para elaboração de projetos de adequação elétrica, contemplando acréscimo de carga junto à concessionária por meio de PPS Posto de Transformação Particular, projetos dos circuitos elétricos para instalação de aparelhos de ar-condicionado, incluindo infraestrutura, quadro de disjuntores, dimensionamento de cabeamentos e demais adequações necessárias nas unidades de ensino CEMUS IX, X e XV, no município de Salto/SP, em conformidade com as normas técnicas vigent",
         "modalidadeId": 4,
-        "situacao": "Divulgada no PNCP",
+        "situacao": "Suspensa",
         "homologado": 0,
         "estimado": 71153.7,
         "encerramento": "2026-12-17",
@@ -4746,21 +4746,6 @@
         "assinatura": "2026-05-14",
         "fimVigencia": "2031-05-13"
       },
-      "46634507000106-2-000711/2026": {
-        "id": "46634507000106-2-000711/2026",
-        "cnpj": "46634507000106",
-        "compra": "46634507000106-1-000189/2026",
-        "objeto": "Aquisição de equipamentos odontológicos para prótese dentária, classificados que serão destinados para a implantação da reabilitação oral com próteses dentárias na rede pública municipal de saúde de Salto/SP, no âmbito do Programa Brasil Sorridente, conforme especificações técnicas, unidades de fornecimento e quantidades estimadas e demais condições abaixo relacionadas, a cargo da Secretaria de Saúde.",
-        "categoriaId": 2,
-        "tipo": "Contrato (termo inicial)",
-        "numero": "115",
-        "ano": 2026,
-        "fornecedorCnpj": "34412925000161",
-        "empresa": "ATHENA COMERCIO DE PRODUTOS ODONTOLOGICOS MEDICOS E HOSPITALARES - EIRELLI",
-        "valor": 865.24,
-        "assinatura": "2026-05-28",
-        "fimVigencia": "2026-08-26"
-      },
       "46634507000106-2-000719/2026": {
         "id": "46634507000106-2-000719/2026",
         "cnpj": "46634507000106",
@@ -5060,51 +5045,6 @@
         "valor": 1200,
         "assinatura": "2026-09-30",
         "fimVigencia": "2026-10-08"
-      },
-      "46634507000106-2-000907/2026": {
-        "id": "46634507000106-2-000907/2026",
-        "cnpj": "46634507000106",
-        "compra": "46634507000106-1-000189/2026",
-        "objeto": "Aquisição de equipamentos odontológicos para prótese dentária, classificados que serão destinados para a implantação da reabilitação oral com próteses dentárias na rede pública municipal de saúde de Salto/SP, no âmbito do Programa Brasil Sorridente, conforme especificações técnicas, unidades de fornecimento e quantidades estimadas e demais condições abaixo relacionadas, a cargo da Secretaria de Saúde.",
-        "categoriaId": 2,
-        "tipo": "Contrato (termo inicial)",
-        "numero": "116",
-        "ano": 2026,
-        "fornecedorCnpj": "06189855000199",
-        "empresa": "MEDSYSTEM EQUIPAMENTOS MEDICOS EIRELI",
-        "valor": 2833.26,
-        "assinatura": "2026-05-28",
-        "fimVigencia": "2026-08-26"
-      },
-      "46634507000106-2-000908/2026": {
-        "id": "46634507000106-2-000908/2026",
-        "cnpj": "46634507000106",
-        "compra": "46634507000106-1-000189/2026",
-        "objeto": "Aquisição de equipamentos odontológicos para prótese dentária, classificados que serão destinados para a implantação da reabilitação oral com próteses dentárias na rede pública municipal de saúde de Salto/SP, no âmbito do Programa Brasil Sorridente, conforme especificações técnicas, unidades de fornecimento e quantidades estimadas e demais condições abaixo relacionadas, a cargo da Secretaria de Saúde.",
-        "categoriaId": 2,
-        "tipo": "Contrato (termo inicial)",
-        "numero": "117",
-        "ano": 2026,
-        "fornecedorCnpj": "53600991000100",
-        "empresa": "RECHE SERVICOS DE ESCRITORIO E COMERCIO EM GERAL LTDA",
-        "valor": 8750,
-        "assinatura": "2026-05-28",
-        "fimVigencia": "2026-08-26"
-      },
-      "46634507000106-2-000909/2026": {
-        "id": "46634507000106-2-000909/2026",
-        "cnpj": "46634507000106",
-        "compra": "46634507000106-1-000189/2026",
-        "objeto": "Aquisição de equipamentos odontológicos para prótese dentária, classificados que serão destinados para a implantação da reabilitação oral com próteses dentárias na rede pública municipal de saúde de Salto/SP, no âmbito do Programa Brasil Sorridente, conforme especificações técnicas, unidades de fornecimento e quantidades estimadas e demais condições abaixo relacionadas, a cargo da Secretaria de Saúde.",
-        "categoriaId": 2,
-        "tipo": "Contrato (termo inicial)",
-        "numero": "118",
-        "ano": 2026,
-        "fornecedorCnpj": "29312896000126",
-        "empresa": "BHDENTAL COMERCIAL EIRELI",
-        "valor": 5960,
-        "assinatura": "2026-05-28",
-        "fimVigencia": "2026-08-26"
       },
       "46634507000106-2-000915/2026": {
         "id": "46634507000106-2-000915/2026",
@@ -5555,21 +5495,6 @@
         "valor": 1715.1,
         "assinatura": "2026-11-23",
         "fimVigencia": "2026-12-01"
-      },
-      "07078236000190-2-000004/2024": {
-        "id": "07078236000190-2-000004/2024",
-        "cnpj": "07078236000190",
-        "compra": "07078236000190-1-000009/2024",
-        "objeto": "CONTRATAÇÃO DE EMPRESA PARA PRESTAÇÃO DE SERVIÇOS DE CONSULTORIA, ASSESSORIA E GERENCIAMENTO NA ÁREA DE ENGENHARIA",
-        "categoriaId": 9,
-        "tipo": "Contrato (termo inicial)",
-        "numero": "8",
-        "ano": 2024,
-        "fornecedorCnpj": "57073619000143",
-        "empresa": "MRD ENGENHARIA E GERENCIAMENTO LTDA",
-        "valor": 143418,
-        "assinatura": "2024-10-09",
-        "fimVigencia": "2025-10-08"
       },
       "11065186000183-2-000083/2026": {
         "id": "11065186000183-2-000083/2026",
@@ -6826,9 +6751,9 @@
         }
       }
     },
-    "completoEm": "2026-11-17T14:23:01.093Z",
-    "atualizadoAte": "2026-12-17T06:07:19.089Z",
-    "coletadoEm": "2026-12-17T06:07:19.089Z",
+    "completoEm": "2026-12-21T06:06:58.413Z",
+    "atualizadoAte": "2026-12-21T06:06:58.413Z",
+    "coletadoEm": "2026-12-21T06:06:58.413Z",
     "comprasPendentes": 0,
     "incompleto": false,
     "erro": null
@@ -8150,7 +8075,7 @@
         "execucao": null
       }
     },
-    "coletadoEm": "2026-12-20T06:06:29.784Z",
+    "coletadoEm": "2026-12-21T06:12:53.888Z",
     "falhas": 0,
     "esgotado": false,
     "adiados": 0,
@@ -8171,6 +8096,6 @@
         "paralisada": true
       }
     ],
-    "coletadoEm": "2026-12-20T06:06:37.475Z"
+    "coletadoEm": "2026-12-21T06:12:58.666Z"
   }
 }
