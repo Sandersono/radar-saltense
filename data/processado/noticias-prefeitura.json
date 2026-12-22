@@ -1,6 +1,24 @@
 {
-  "coletadoEm": "2026-12-21T06:06:55.155Z",
+  "coletadoEm": "2026-12-22T06:07:15.187Z",
   "itens": [
+    {
+      "data": "2026-12-21",
+      "titulo": "Secretaria de Obras realiza manutenção nas estradas rurais de Salto",
+      "url": "https://salto.sp.gov.br/secretaria-de-obras-realiza-manutencao-nas-estradas-rurais-de-salto/",
+      "tipo": "noticia"
+    },
+    {
+      "data": "2026-12-21",
+      "titulo": "Edital – Leilão Eletrônico nº 04/2026 – Alienação de Imóvel Industrial",
+      "url": "https://salto.sp.gov.br/edital-leilao-eletronico-no-04-2026-alienacao-de-imovel-industrial/",
+      "tipo": "licitacao"
+    },
+    {
+      "data": "2026-12-21",
+      "titulo": "Prefeitura de Salto realiza leilão eletrônico de imóvel no Distrito Industrial",
+      "url": "https://salto.sp.gov.br/prefeitura-de-salto-realiza-leilao-eletronico-de-imovel-no-distrito-industrial/",
+      "tipo": "noticia"
+    },
     {
       "data": "2026-12-18",
       "titulo": "Gabinete de Crise se reúne para avaliar ações já realizadas e definir próximos passos",
@@ -117,7 +135,7 @@
     },
     {
       "data": "2026-12-07",
-      "titulo": "Pregão Eletrônico nº 67/2026 – Locação de Máquinas e Prestação de Serviços",
+      "titulo": "Comunicado de Suspensão – Pregão Eletrônico nº 67/2026 – Locação de Máquinas e Prestação de Serviços",
       "url": "https://salto.sp.gov.br/pregao-eletronico-no-67-2026-locacao-de-maquinas-e-prestacao-de-servicos/",
       "tipo": "licitacao"
     },
@@ -221,24 +239,6 @@
       "data": "2026-11-23",
       "titulo": "Semana Maria de Lourdes Guarda celebrou os 100 anos da venerável saltense com programação especial em Salto",
       "url": "https://salto.sp.gov.br/semana-maria-de-lourdes-guarda-celebrou-os-100-anos-da-veneravel-saltense-com-programacao-especial-em-salto/",
-      "tipo": "noticia"
-    },
-    {
-      "data": "2026-11-23",
-      "titulo": "Prefeitura de Salto abre matrículas para EJA e inscrições para Curso Técnico em Contabilidade",
-      "url": "https://salto.sp.gov.br/prefeitura-de-salto-abre-matriculas-para-eja-e-inscricoes-para-curso-tecnico-em-contabilidade/",
-      "tipo": "noticia"
-    },
-    {
-      "data": "2026-11-19",
-      "titulo": "Carreta Saúde da Mulher oferecerá atendimentos especializados em Salto",
-      "url": "https://salto.sp.gov.br/carreta-saude-da-mulher-oferecera-atendimentos-especializados-em-salto/",
-      "tipo": "noticia"
-    },
-    {
-      "data": "2026-11-19",
-      "titulo": "IPTU 2027: contribuintes terão descontos de até 10% para pagamento à vista",
-      "url": "https://salto.sp.gov.br/iptu-2027-contribuintes-terao-descontos-de-ate-10-para-pagamento-a-vista/",
       "tipo": "noticia"
     }
   ]

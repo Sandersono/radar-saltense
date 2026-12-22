@@ -1,7 +1,7 @@
 {
-  "atualizadoEm": "2026-12-21T06:18:42.401Z",
+  "atualizadoEm": "2026-12-22T06:13:35.767Z",
   "duracaoPncpMs": null,
-  "duracaoObrasMs": 364991,
+  "duracaoObrasMs": 23357,
   "totalProposituras": 6469,
   "semLocal": 943,
   "receitasMensais": {
@@ -71,11 +71,12 @@
     "2026-07": 456322.28,
     "2026-08": 478689.31,
     "2026-10": 465555.62,
-    "2026-11": 556189.37
+    "2026-11": 556189.37,
+    "2026-12": 919763.17
   },
   "tceColetadoEm": {
-    "receitas": "2026-12-21T06:18:42.401Z",
-    "despesas": "2026-12-21T06:18:42.401Z"
+    "receitas": "2026-12-22T06:13:35.767Z",
+    "despesas": "2026-12-22T06:13:35.767Z"
   },
   "marcosAnteriores": {
     "receitas": "2026-10",
@@ -90,5 +91,10 @@
       "03802330000199|2023|Contratacao de pessoa juridica para execucao de servicos de construcao remanesce": "Em execução - no prazo"
     }
   },
-  "novidadesRecentes": []
+  "novidadesRecentes": [
+    {
+      "data": "2026-12-22",
+      "texto": "A Câmara publicou a folha de 12/2026."
+    }
+  ]
 }
