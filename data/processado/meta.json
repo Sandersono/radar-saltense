@@ -1,7 +1,7 @@
 {
-  "atualizadoEm": "2026-12-22T06:13:35.767Z",
+  "atualizadoEm": "2026-12-23T06:14:03.392Z",
   "duracaoPncpMs": null,
-  "duracaoObrasMs": 23357,
+  "duracaoObrasMs": 87864,
   "totalProposituras": 6469,
   "semLocal": 943,
   "receitasMensais": {
@@ -81,7 +81,7 @@
   "marcosAnteriores": {
     "receitas": "2026-10",
     "gastos": "2026-10",
-    "folha": "2026-11",
+    "folha": "2026-12",
     "iegm": "2024",
     "obras": {
       "15049409000170|2024|Contratacao de empresa especializada na execucao de servicos de implantacao da i": "Paralisada",

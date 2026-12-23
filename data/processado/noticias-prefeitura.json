@@ -1,6 +1,24 @@
 {
-  "coletadoEm": "2026-12-22T06:07:15.187Z",
+  "coletadoEm": "2026-12-23T06:06:03.507Z",
   "itens": [
+    {
+      "data": "2026-12-22",
+      "titulo": "Comunicado de Suspensão – Pregão Eletrônico nº 68/2026 – Aquisição e Instalação de Solução de Videomonitoramento",
+      "url": "https://salto.sp.gov.br/comunicado-de-suspensao-pregao-eletronico-no-68-2026-aquisicao-e-instalacao-de-solucao-de-videomonitoramento/",
+      "tipo": "licitacao"
+    },
+    {
+      "data": "2026-12-22",
+      "titulo": "Gabinete de Crise reúne poder público e entidades para alinhar ações de emergência",
+      "url": "https://salto.sp.gov.br/gabinete-de-crise-reune-poder-publico-e-entidades-para-alinhar-acoes-de-emergencia/",
+      "tipo": "noticia"
+    },
+    {
+      "data": "2026-12-22",
+      "titulo": "Edital – Pregão Eletrônico nº 17/2026 – Limpeza Escolar – Republicação",
+      "url": "https://salto.sp.gov.br/edital-pregao-eletronico-no-17-2026-limpeza-escolar-republicacao/",
+      "tipo": "licitacao"
+    },
     {
       "data": "2026-12-21",
       "titulo": "Secretaria de Obras realiza manutenção nas estradas rurais de Salto",
@@ -96,12 +114,6 @@
       "titulo": "Licenças Ambientais – 2023",
       "url": "https://salto.sp.gov.br/licencas-ambientais-2023/",
       "tipo": "noticia"
-    },
-    {
-      "data": "2026-12-09",
-      "titulo": "Edital – Pregão Eletrônico nº 68/2026 – Aquisição e Instalação de Solução de Videomonitoramento",
-      "url": "https://salto.sp.gov.br/edital-pregao-eletronico-no-68-2026-aquisicao-e-instalacao-de-solucao-de-videomonitoramento/",
-      "tipo": "licitacao"
     },
     {
       "data": "2026-12-09",
@@ -227,18 +239,6 @@
       "data": "2026-11-24",
       "titulo": "Salto recebe instalação de duas sirenes de alerta da Barragem Porto Góes",
       "url": "https://salto.sp.gov.br/salto-recebe-instalacao-de-duas-sirenes-de-alerta-da-barragem-porto-goes/",
-      "tipo": "noticia"
-    },
-    {
-      "data": "2026-11-24",
-      "titulo": "Prefeitura de Salto divulga resultado provisório do Edital de Chamamento Público nº 001/2026 da PNAB",
-      "url": "https://salto.sp.gov.br/prefeitura-de-salto-divulga-resultado-provisorio-do-edital-de-chamamento-publico-no-001-2026-da-pna/",
-      "tipo": "noticia"
-    },
-    {
-      "data": "2026-11-23",
-      "titulo": "Semana Maria de Lourdes Guarda celebrou os 100 anos da venerável saltense com programação especial em Salto",
-      "url": "https://salto.sp.gov.br/semana-maria-de-lourdes-guarda-celebrou-os-100-anos-da-veneravel-saltense-com-programacao-especial-em-salto/",
       "tipo": "noticia"
     }
   ]
