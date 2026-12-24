@@ -1,6 +1,18 @@
 {
-  "coletadoEm": "2026-12-23T06:06:03.507Z",
+  "coletadoEm": "2026-12-24T06:07:00.146Z",
   "itens": [
+    {
+      "data": "2026-12-23",
+      "titulo": "Prefeitura de Salto realiza leilão eletrônico de imóvel industrial no Distrito Industrial",
+      "url": "https://salto.sp.gov.br/prefeitura-de-salto-realiza-leilao-eletronico-de-imovel-industrial-no-distrito-industrial/",
+      "tipo": "noticia"
+    },
+    {
+      "data": "2026-12-23",
+      "titulo": "Abre e fecha: veja como funcionarão os serviços públicos no recesso do final de ano",
+      "url": "https://salto.sp.gov.br/abre-e-fecha-veja-como-funcionarao-os-servicos-publicos-no-recesso-do-final-de-ano/",
+      "tipo": "noticia"
+    },
     {
       "data": "2026-12-22",
       "titulo": "Comunicado de Suspensão – Pregão Eletrônico nº 68/2026 – Aquisição e Instalação de Solução de Videomonitoramento",
@@ -227,18 +239,6 @@
       "data": "2026-11-26",
       "titulo": "Prefeitura alerta sobre comercialização irregular de lotes na região do Buru",
       "url": "https://salto.sp.gov.br/prefeitura-alerta-sobre-comercializacao-irregular-de-lotes-na-regiao-do-buru/",
-      "tipo": "noticia"
-    },
-    {
-      "data": "2026-11-24",
-      "titulo": "Carreta Saúde da Mulher inicia atendimentos em Salto com atendimentos nas áreas de mastologia e ginecologia",
-      "url": "https://salto.sp.gov.br/carreta-da-saude-da-mulher-inicia-atendimentos-em-salto/",
-      "tipo": "noticia"
-    },
-    {
-      "data": "2026-11-24",
-      "titulo": "Salto recebe instalação de duas sirenes de alerta da Barragem Porto Góes",
-      "url": "https://salto.sp.gov.br/salto-recebe-instalacao-de-duas-sirenes-de-alerta-da-barragem-porto-goes/",
       "tipo": "noticia"
     }
   ]

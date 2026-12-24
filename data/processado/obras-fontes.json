@@ -6752,14 +6752,14 @@
       }
     },
     "completoEm": "2026-12-21T06:06:58.413Z",
-    "atualizadoAte": "2026-12-23T06:06:16.003Z",
-    "coletadoEm": "2026-12-23T06:06:16.003Z",
+    "atualizadoAte": "2026-12-24T06:11:41.676Z",
+    "coletadoEm": "2026-12-24T06:11:41.676Z",
     "comprasPendentes": 0,
     "incompleto": false,
     "erro": null
   },
   "obrasgov": {
-    "dataAtualizacao": "2026-12-22T00:00:00",
+    "dataAtualizacao": "2026-12-23T00:00:00",
     "projetos": {
       "102259.35-04": {
         "id": "102259.35-04",
@@ -6777,7 +6777,7 @@
         ],
         "previsto": 497000,
         "sistema": "Transferegov.br",
-        "conferidoEm": "2026-12-17T06:07:33.455Z",
+        "conferidoEm": "2026-12-24T06:12:34.986Z",
         "execucao": null
       },
       "103811.35-77": {
@@ -6796,7 +6796,7 @@
         ],
         "previsto": 984659,
         "sistema": "Transferegov.br",
-        "conferidoEm": "2026-12-17T06:07:33.455Z",
+        "conferidoEm": "2026-12-24T06:12:34.986Z",
         "execucao": null
       },
       "106502.35-99": {
@@ -6815,7 +6815,7 @@
         ],
         "previsto": 5000000,
         "sistema": "Transferegov.br",
-        "conferidoEm": "2026-12-17T06:07:33.455Z",
+        "conferidoEm": "2026-12-24T06:12:34.986Z",
         "execucao": null
       },
       "106527.35-29": {
@@ -6834,7 +6834,7 @@
         ],
         "previsto": 5000000,
         "sistema": "Transferegov.br",
-        "conferidoEm": "2026-12-17T06:07:33.455Z",
+        "conferidoEm": "2026-12-24T06:12:34.986Z",
         "execucao": null
       },
       "110083.35-09": {
@@ -6853,7 +6853,7 @@
         ],
         "previsto": 2500000,
         "sistema": "CIPI",
-        "conferidoEm": "2026-12-17T06:07:33.455Z",
+        "conferidoEm": "2026-12-24T06:12:34.986Z",
         "execucao": {
           "pct": 0,
           "em": "2026-10-21"
@@ -6875,7 +6875,7 @@
         ],
         "previsto": 7807.75,
         "sistema": "CIPI",
-        "conferidoEm": "2026-12-17T06:07:33.455Z",
+        "conferidoEm": "2026-12-24T06:12:34.986Z",
         "execucao": null
       },
       "116548.35-66": {
@@ -6894,7 +6894,7 @@
         ],
         "previsto": 965000,
         "sistema": "CIPI",
-        "conferidoEm": "2026-12-17T06:07:33.455Z",
+        "conferidoEm": "2026-12-24T06:12:34.986Z",
         "execucao": {
           "pct": 0,
           "em": "2026-03-05"
@@ -6916,7 +6916,7 @@
         ],
         "previsto": 1644062.26,
         "sistema": "Transferegov.br",
-        "conferidoEm": "2026-12-17T06:07:33.455Z",
+        "conferidoEm": "2026-12-24T06:12:34.986Z",
         "execucao": null
       },
       "128305.35-05": {
@@ -6935,7 +6935,7 @@
         ],
         "previsto": 88750,
         "sistema": "CIPI",
-        "conferidoEm": "2026-12-17T06:07:33.455Z",
+        "conferidoEm": "2026-12-24T06:12:34.986Z",
         "execucao": null
       },
       "129295.35-03": {
@@ -6954,7 +6954,7 @@
         ],
         "previsto": 603619,
         "sistema": "CIPI",
-        "conferidoEm": "2026-12-17T06:07:33.455Z",
+        "conferidoEm": "2026-12-24T06:12:34.986Z",
         "execucao": null
       },
       "129352.35-19": {
@@ -6973,7 +6973,7 @@
         ],
         "previsto": 4771.77,
         "sistema": "CIPI",
-        "conferidoEm": "2026-12-17T06:07:33.455Z",
+        "conferidoEm": "2026-12-24T06:12:34.986Z",
         "execucao": null
       },
       "129842.35-89": {
@@ -6992,7 +6992,7 @@
         ],
         "previsto": 2189280.5,
         "sistema": "CIPI",
-        "conferidoEm": "2026-12-17T06:07:33.455Z",
+        "conferidoEm": "2026-12-24T06:12:34.986Z",
         "execucao": null
       },
       "132118.35-13": {
@@ -7011,7 +7011,7 @@
         ],
         "previsto": 1896068.73,
         "sistema": "CIPI",
-        "conferidoEm": "2026-12-17T06:07:33.455Z",
+        "conferidoEm": "2026-12-24T06:12:34.986Z",
         "execucao": null
       },
       "133833.35-18": {
@@ -7030,7 +7030,7 @@
         ],
         "previsto": 81150.35,
         "sistema": "CIPI",
-        "conferidoEm": "2026-12-17T06:07:33.455Z",
+        "conferidoEm": "2026-12-24T06:12:34.986Z",
         "execucao": null
       },
       "136556.35-90": {
@@ -7049,7 +7049,7 @@
         ],
         "previsto": 14542.22,
         "sistema": "CIPI",
-        "conferidoEm": "2026-12-17T06:07:33.455Z",
+        "conferidoEm": "2026-12-24T06:12:34.986Z",
         "execucao": null
       },
       "137463.35-10": {
@@ -7068,7 +7068,7 @@
         ],
         "previsto": 23519.34,
         "sistema": "CIPI",
-        "conferidoEm": "2026-12-17T06:07:33.455Z",
+        "conferidoEm": "2026-12-24T06:12:34.986Z",
         "execucao": null
       },
       "153184.35-52": {
@@ -7087,7 +7087,7 @@
         ],
         "previsto": 47371.92,
         "sistema": "SISMOB",
-        "conferidoEm": "2026-12-17T06:07:33.455Z",
+        "conferidoEm": "2026-12-24T06:12:34.986Z",
         "execucao": null
       },
       "153185.35-08": {
@@ -7106,7 +7106,7 @@
         ],
         "previsto": 63543.5,
         "sistema": "SISMOB",
-        "conferidoEm": "2026-12-17T06:07:33.455Z",
+        "conferidoEm": "2026-12-24T06:12:34.986Z",
         "execucao": null
       },
       "153186.35-43": {
@@ -7125,7 +7125,7 @@
         ],
         "previsto": 84173.02,
         "sistema": "SISMOB",
-        "conferidoEm": "2026-12-17T06:07:33.455Z",
+        "conferidoEm": "2026-12-24T06:12:34.986Z",
         "execucao": null
       },
       "162926.35-34": {
@@ -7144,7 +7144,7 @@
         ],
         "previsto": 349550.26,
         "sistema": "SISMOB",
-        "conferidoEm": "2026-12-17T06:07:33.455Z",
+        "conferidoEm": "2026-12-24T06:12:34.986Z",
         "execucao": null
       },
       "162927.35-80": {
@@ -7163,7 +7163,7 @@
         ],
         "previsto": 149986.38,
         "sistema": "SISMOB",
-        "conferidoEm": "2026-12-17T06:07:33.455Z",
+        "conferidoEm": "2026-12-24T06:12:34.986Z",
         "execucao": null
       },
       "162928.35-25": {
@@ -7182,7 +7182,7 @@
         ],
         "previsto": 199993.35,
         "sistema": "SISMOB",
-        "conferidoEm": "2026-12-17T06:07:33.455Z",
+        "conferidoEm": "2026-12-24T06:12:34.986Z",
         "execucao": null
       },
       "162929.35-70": {
@@ -7201,7 +7201,7 @@
         ],
         "previsto": 245486.33,
         "sistema": "SISMOB",
-        "conferidoEm": "2026-12-17T06:07:33.455Z",
+        "conferidoEm": "2026-12-24T06:12:34.986Z",
         "execucao": null
       },
       "164021.35-88": {
@@ -7220,7 +7220,7 @@
         ],
         "previsto": 47432.7,
         "sistema": "CIPI",
-        "conferidoEm": "2026-12-17T06:07:33.455Z",
+        "conferidoEm": "2026-12-24T06:12:34.986Z",
         "execucao": null
       },
       "164280.35-95": {
@@ -7239,7 +7239,7 @@
         ],
         "previsto": 9738.46,
         "sistema": "CIPI",
-        "conferidoEm": "2026-12-17T06:07:33.455Z",
+        "conferidoEm": "2026-12-24T06:12:34.986Z",
         "execucao": null
       },
       "165284.35-45": {
@@ -7256,7 +7256,7 @@
         ],
         "previsto": 1068674.01,
         "sistema": "CIPI",
-        "conferidoEm": "2026-12-17T06:07:33.455Z",
+        "conferidoEm": "2026-12-24T06:12:34.986Z",
         "execucao": null
       },
       "166580.35-23": {
@@ -7292,7 +7292,7 @@
         ],
         "previsto": 12764313.95,
         "sistema": "CIPI",
-        "conferidoEm": "2026-12-17T06:07:33.455Z",
+        "conferidoEm": "2026-12-24T06:12:34.986Z",
         "execucao": null
       },
       "23698.35-02": {
@@ -7309,7 +7309,7 @@
         ],
         "previsto": 2541683.75,
         "sistema": "CIPI",
-        "conferidoEm": "2026-12-17T06:07:33.455Z",
+        "conferidoEm": "2026-12-24T06:12:34.986Z",
         "execucao": {
           "pct": 100,
           "em": "2026-01-28"
@@ -7331,7 +7331,7 @@
         ],
         "previsto": 250000,
         "sistema": "Transferegov.br",
-        "conferidoEm": "2026-12-17T06:07:33.455Z",
+        "conferidoEm": "2026-12-24T06:12:34.986Z",
         "execucao": null
       },
       "31795.35-33": {
@@ -7350,7 +7350,7 @@
         ],
         "previsto": 250000,
         "sistema": "Transferegov.br",
-        "conferidoEm": "2026-12-17T06:07:33.455Z",
+        "conferidoEm": "2026-12-24T06:12:34.986Z",
         "execucao": null
       },
       "32393.35-17": {
@@ -7369,7 +7369,7 @@
         ],
         "previsto": 9122322.34,
         "sistema": "Transferegov.br",
-        "conferidoEm": "2026-12-17T06:07:33.455Z",
+        "conferidoEm": "2026-12-24T06:12:34.986Z",
         "execucao": null
       },
       "328.35-98": {
@@ -7386,7 +7386,7 @@
         ],
         "previsto": 8230000,
         "sistema": "CIPI",
-        "conferidoEm": "2026-12-17T06:07:33.455Z",
+        "conferidoEm": "2026-12-24T06:12:34.986Z",
         "execucao": null
       },
       "35028.43-47": {
@@ -7405,7 +7405,7 @@
         ],
         "previsto": 29356939.21,
         "sistema": "SACI",
-        "conferidoEm": "2026-12-17T06:07:33.455Z",
+        "conferidoEm": "2026-12-24T06:12:34.986Z",
         "execucao": {
           "pct": 100,
           "em": "2026-04-30"
@@ -7427,7 +7427,7 @@
         ],
         "previsto": 5795840.6,
         "sistema": "Transferegov.br",
-        "conferidoEm": "2026-12-17T06:07:33.455Z",
+        "conferidoEm": "2026-12-24T06:12:34.986Z",
         "execucao": {
           "pct": 30.34,
           "em": "2026-12-14"
@@ -7449,7 +7449,7 @@
         ],
         "previsto": 11563306.23,
         "sistema": "Transferegov.br",
-        "conferidoEm": "2026-12-17T06:07:33.455Z",
+        "conferidoEm": "2026-12-24T06:12:34.986Z",
         "execucao": null
       },
       "42457.35-41": {
@@ -7466,7 +7466,7 @@
         ],
         "previsto": 94905,
         "sistema": "CIPI",
-        "conferidoEm": "2026-12-17T06:07:33.455Z",
+        "conferidoEm": "2026-12-24T06:12:34.986Z",
         "execucao": null
       },
       "42553.35-04": {
@@ -7483,7 +7483,7 @@
         ],
         "previsto": 2406942.58,
         "sistema": "CIPI",
-        "conferidoEm": "2026-12-17T06:07:33.455Z",
+        "conferidoEm": "2026-12-24T06:12:34.986Z",
         "execucao": {
           "pct": 100,
           "em": "2026-05-14"
@@ -7505,7 +7505,7 @@
         ],
         "previsto": 7080576.29,
         "sistema": "Transferegov.br",
-        "conferidoEm": "2026-12-17T06:07:33.455Z",
+        "conferidoEm": "2026-12-24T06:12:34.986Z",
         "execucao": null
       },
       "49933.35-36": {
@@ -7524,7 +7524,7 @@
         ],
         "previsto": 5291345,
         "sistema": "SISMOB",
-        "conferidoEm": "2026-12-17T06:07:33.455Z",
+        "conferidoEm": "2026-12-24T06:12:34.986Z",
         "execucao": {
           "pct": 30,
           "em": "2026-06-02"
@@ -7546,7 +7546,7 @@
         ],
         "previsto": 5291345,
         "sistema": "SISMOB",
-        "conferidoEm": "2026-12-17T06:07:33.455Z",
+        "conferidoEm": "2026-12-24T06:12:34.986Z",
         "execucao": {
           "pct": 30,
           "em": "2026-06-02"
@@ -7568,7 +7568,7 @@
         ],
         "previsto": 6018.25,
         "sistema": "CIPI",
-        "conferidoEm": "2026-12-17T06:07:33.455Z",
+        "conferidoEm": "2026-12-24T06:12:34.986Z",
         "execucao": null
       },
       "52865.35-89": {
@@ -7587,7 +7587,7 @@
         ],
         "previsto": 470584.84,
         "sistema": "CIPI",
-        "conferidoEm": "2026-12-17T06:07:33.455Z",
+        "conferidoEm": "2026-12-24T06:12:34.986Z",
         "execucao": null
       },
       "5893.35-55": {
@@ -7604,7 +7604,7 @@
         ],
         "previsto": 1451574.11,
         "sistema": "CIPI",
-        "conferidoEm": "2026-12-17T06:07:33.455Z",
+        "conferidoEm": "2026-12-24T06:12:34.986Z",
         "execucao": null
       },
       "59464.35-03": {
@@ -7623,7 +7623,7 @@
         ],
         "previsto": 290555.31,
         "sistema": "CIPI",
-        "conferidoEm": "2026-12-17T06:07:33.455Z",
+        "conferidoEm": "2026-12-24T06:12:34.986Z",
         "execucao": null
       },
       "59644.35-25": {
@@ -7642,7 +7642,7 @@
         ],
         "previsto": 1573556.8,
         "sistema": "Transferegov.br",
-        "conferidoEm": "2026-12-17T06:07:33.455Z",
+        "conferidoEm": "2026-12-24T06:12:34.986Z",
         "execucao": null
       },
       "59650.35-77": {
@@ -7661,7 +7661,7 @@
         ],
         "previsto": 505055,
         "sistema": "Transferegov.br",
-        "conferidoEm": "2026-12-17T06:07:33.455Z",
+        "conferidoEm": "2026-12-24T06:12:34.986Z",
         "execucao": null
       },
       "59669.35-21": {
@@ -7680,7 +7680,7 @@
         ],
         "previsto": 597150,
         "sistema": "Transferegov.br",
-        "conferidoEm": "2026-12-17T06:07:33.455Z",
+        "conferidoEm": "2026-12-24T06:12:34.986Z",
         "execucao": null
       },
       "59731.35-77": {
@@ -7699,7 +7699,7 @@
         ],
         "previsto": 1028640,
         "sistema": "Transferegov.br",
-        "conferidoEm": "2026-12-17T06:07:33.455Z",
+        "conferidoEm": "2026-12-24T06:12:34.986Z",
         "execucao": null
       },
       "59834.35-04": {
@@ -7718,7 +7718,7 @@
         ],
         "previsto": 209894.04,
         "sistema": "CIPI",
-        "conferidoEm": "2026-12-17T06:07:33.455Z",
+        "conferidoEm": "2026-12-24T06:12:34.986Z",
         "execucao": null
       },
       "60654.35-40": {
@@ -7737,7 +7737,7 @@
         ],
         "previsto": 1010105,
         "sistema": "Transferegov.br",
-        "conferidoEm": "2026-12-17T06:07:33.455Z",
+        "conferidoEm": "2026-12-24T06:12:34.986Z",
         "execucao": null
       },
       "60880.35-63": {
@@ -7756,7 +7756,7 @@
         ],
         "previsto": 1401010.83,
         "sistema": "CIPI",
-        "conferidoEm": "2026-12-17T06:07:33.455Z",
+        "conferidoEm": "2026-12-24T06:12:34.986Z",
         "execucao": null
       },
       "63237.35-30": {
@@ -7775,7 +7775,7 @@
         ],
         "previsto": 149993,
         "sistema": "SISMOB",
-        "conferidoEm": "2026-12-17T06:07:33.455Z",
+        "conferidoEm": "2026-12-24T06:12:34.986Z",
         "execucao": {
           "pct": 100,
           "em": "2026-01-16"
@@ -7797,7 +7797,7 @@
         ],
         "previsto": 16913.85,
         "sistema": "CIPI",
-        "conferidoEm": "2026-12-17T06:07:33.455Z",
+        "conferidoEm": "2026-12-24T06:12:34.986Z",
         "execucao": null
       },
       "63896.35-06": {
@@ -7816,7 +7816,7 @@
         ],
         "previsto": 17916.19,
         "sistema": "CIPI",
-        "conferidoEm": "2026-12-17T06:07:33.455Z",
+        "conferidoEm": "2026-12-24T06:12:34.986Z",
         "execucao": null
       },
       "7142.35-33": {
@@ -7835,7 +7835,7 @@
         ],
         "previsto": 485964,
         "sistema": "Transferegov.br",
-        "conferidoEm": "2026-12-17T06:07:33.455Z",
+        "conferidoEm": "2026-12-24T06:12:34.986Z",
         "execucao": {
           "pct": 100,
           "em": "2026-10-21"
@@ -7857,7 +7857,7 @@
         ],
         "previsto": 311293.59,
         "sistema": "Transferegov.br",
-        "conferidoEm": "2026-12-17T06:07:33.455Z",
+        "conferidoEm": "2026-12-24T06:12:34.986Z",
         "execucao": null
       },
       "7149.35-84": {
@@ -7876,7 +7876,7 @@
         ],
         "previsto": 643557.57,
         "sistema": "Transferegov.br",
-        "conferidoEm": "2026-12-17T06:07:33.455Z",
+        "conferidoEm": "2026-12-24T06:12:34.986Z",
         "execucao": {
           "pct": 100,
           "em": "2026-10-21"
@@ -7898,7 +7898,7 @@
         ],
         "previsto": 482635,
         "sistema": "Transferegov.br",
-        "conferidoEm": "2026-12-17T06:07:33.455Z",
+        "conferidoEm": "2026-12-24T06:12:34.986Z",
         "execucao": null
       },
       "78258.35-16": {
@@ -7917,7 +7917,7 @@
         ],
         "previsto": 0.01,
         "sistema": "SIMEC-FNDE",
-        "conferidoEm": "2026-12-17T06:07:33.455Z",
+        "conferidoEm": "2026-12-24T06:12:34.986Z",
         "execucao": {
           "pct": 100,
           "em": "2026-01-22"
@@ -7939,7 +7939,7 @@
         ],
         "previsto": 1010105,
         "sistema": "Transferegov.br",
-        "conferidoEm": "2026-12-17T06:07:33.455Z",
+        "conferidoEm": "2026-12-24T06:12:34.986Z",
         "execucao": null
       },
       "90635.35-42": {
@@ -7956,7 +7956,7 @@
         ],
         "previsto": 341897.11,
         "sistema": "CIPI",
-        "conferidoEm": "2026-12-17T06:07:33.455Z",
+        "conferidoEm": "2026-12-24T06:12:34.986Z",
         "execucao": null
       },
       "96400.35-27": {
@@ -7975,7 +7975,7 @@
         ],
         "previsto": 253258.22,
         "sistema": "CIPI",
-        "conferidoEm": "2026-12-17T06:07:33.455Z",
+        "conferidoEm": "2026-12-24T06:12:34.986Z",
         "execucao": null
       },
       "96879.35-58": {
@@ -7994,7 +7994,7 @@
         ],
         "previsto": 882299.99,
         "sistema": "CIPI",
-        "conferidoEm": "2026-12-17T06:07:33.455Z",
+        "conferidoEm": "2026-12-24T06:12:34.986Z",
         "execucao": null
       },
       "97133.35-42": {
@@ -8013,7 +8013,7 @@
         ],
         "previsto": 7976.04,
         "sistema": "CIPI",
-        "conferidoEm": "2026-12-17T06:07:33.455Z",
+        "conferidoEm": "2026-12-24T06:12:34.986Z",
         "execucao": null
       },
       "98936.35-76": {
@@ -8030,7 +8030,7 @@
         ],
         "previsto": 275731.49,
         "sistema": "CIPI",
-        "conferidoEm": "2026-12-17T06:07:33.455Z",
+        "conferidoEm": "2026-12-24T06:12:34.986Z",
         "execucao": {
           "pct": 20,
           "em": "2026-06-23"
@@ -8052,7 +8052,7 @@
         ],
         "previsto": 3700000,
         "sistema": "Transferegov.br",
-        "conferidoEm": "2026-12-17T06:07:33.455Z",
+        "conferidoEm": "2026-12-24T06:12:34.986Z",
         "execucao": null
       },
       "99086.35-18": {
@@ -8071,11 +8071,11 @@
         ],
         "previsto": 3700000,
         "sistema": "Transferegov.br",
-        "conferidoEm": "2026-12-17T06:07:33.455Z",
+        "conferidoEm": "2026-12-24T06:12:34.986Z",
         "execucao": null
       }
     },
-    "coletadoEm": "2026-12-23T06:07:32.463Z",
+    "coletadoEm": "2026-12-24T06:12:34.986Z",
     "falhas": 0,
     "esgotado": false,
     "adiados": 0,
@@ -8096,6 +8096,6 @@
         "paralisada": true
       }
     ],
-    "coletadoEm": "2026-12-23T06:07:38.197Z"
+    "coletadoEm": "2026-12-24T06:15:21.023Z"
   }
 }

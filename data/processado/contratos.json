@@ -119,7 +119,7 @@
       "porModalidade": {
         "1": {
           "nome": "Leilão eletrônico",
-          "quantidade": 2,
+          "quantidade": 4,
           "valor": 0
         },
         "4": {
@@ -134,12 +134,12 @@
         },
         "6": {
           "nome": "Pregão eletrônico",
-          "quantidade": 90,
-          "valor": 124532977.35
+          "quantidade": 92,
+          "valor": 125176177.44
         },
         "8": {
           "nome": "Dispensa",
-          "quantidade": 638,
+          "quantidade": 640,
           "valor": 1257828.71
         },
         "9": {
@@ -154,27 +154,28 @@
         }
       },
       "total": {
-        "quantidade": 813,
-        "valor": 165177284.59
+        "quantidade": 819,
+        "valor": 165820484.68
       },
       "semDisputa": {
-        "quantidade": 693,
+        "quantidade": 695,
         "valor": 1592731.41,
         "pctQuantidade": 85,
         "pctValor": 1
       },
       "semHomologado": {
-        "quantidade": 610
+        "quantidade": 612
       }
     },
     "contratos": {
-      "quantidade": 916,
-      "valor": 117114764.95,
+      "quantidade": 921,
+      "valor": 120776263.95,
       "porTipo": {
         "Outros": 1,
-        "Contrato (termo inicial)": 875,
-        "Comodato": 38,
-        "Arrendamento": 2
+        "Contrato (termo inicial)": 878,
+        "Comodato": 39,
+        "Arrendamento": 2,
+        "Termo de Adesão": 1
       },
       "empenhos": {
         "quantidade": 331,
@@ -218,6 +219,12 @@
           "contratos": 2
         },
         {
+          "cnpj": "08004710000100",
+          "nome": "TMS CESTAS IMPORTAÇÃO E EXPORTAÇÃO DE ALIMENTOS LTDA",
+          "valor": 2740918.2,
+          "contratos": 2
+        },
+        {
           "cnpj": "48576781000193",
           "nome": "CENTRO DE ACOLHIMENTO E TRATAMENTO NOVA ESPERANCA",
           "valor": 2011800,
@@ -230,20 +237,14 @@
           "contratos": 1
         },
         {
-          "cnpj": "10786517000101",
-          "nome": "WORKSERV DESENVOLVIMENTO E COMERCIO DE SOFTWARE LTDA",
-          "valor": 1379994,
-          "contratos": 1
-        },
-        {
-          "cnpj": "08004710000100",
-          "nome": "TMS CESTAS IMPORTAÇÃO E EXPORTAÇÃO DE ALIMENTOS LTDA",
-          "valor": 1340918.2,
-          "contratos": 1
+          "cnpj": "00029160000163",
+          "nome": "AGRO COMERCIAL DA VARGEM LTDA",
+          "valor": 1507973.9,
+          "contratos": 2
         }
       ]
     },
-    "coletadoEm": "2026-12-16T06:07:23.636Z",
-    "ate": "2026-12-15"
+    "coletadoEm": "2026-12-24T06:07:12.641Z",
+    "ate": "2026-12-23"
   }
 }
