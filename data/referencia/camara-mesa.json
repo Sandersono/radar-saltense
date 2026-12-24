@@ -9,6 +9,7 @@
   "presidenteVotaSoEmEmpate": true,
   "presidenteVotaTambem": "Lei Orgânica, art. 25, parágrafo único: o Presidente só tem voto 1) na eleição da Mesa; 2) quando a matéria exigir a manifestação favorável de dois terços dos membros da Câmara; 3) quando houver empate; 4) nas deliberações secretas. (https://www.camarasalto.sp.gov.br/pdf/lei-organica/lei_organica.pdf)",
   "presidentes": [
-    { "id": "clayton-aparecido-dos-santos", "de": "2025-01-01", "ate": "2026-12-31", "fonte": "https://www.camarasalto.sp.gov.br/camara/mesa-diretora" }
+    { "id": "clayton-aparecido-dos-santos", "de": "2025-01-01", "ate": "2026-12-31", "fonte": "https://www.camarasalto.sp.gov.br/camara/mesa-diretora" },
+    { "id": "almir-de-melo-santos", "de": "2027-01-01", "ate": "2028-12-31", "fonte": "https://www.camarasalto.sp.gov.br/noticias/4463-mesa-diretora-da-camara-de-salto-para-o-bienio-2027-2028-foi-eleita-nesta-segunda-feira" }
   ]
 }
