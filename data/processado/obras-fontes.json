@@ -5585,6 +5585,21 @@
         "valor": 79989.99,
         "assinatura": "2026-12-11",
         "fimVigencia": "2027-06-13"
+      },
+      "46634507000106-2-001194/2026": {
+        "id": "46634507000106-2-001194/2026",
+        "cnpj": "46634507000106",
+        "compra": "46634507000106-1-000288/2026",
+        "objeto": "Execução de serviços, por empreitada global, de obras de pavimentação asfáltica e drenagem para a duplicação da Rua John Kennedy, Salto/SP.",
+        "categoriaId": 7,
+        "tipo": "Contrato (termo inicial)",
+        "numero": "133",
+        "ano": 2026,
+        "fornecedorCnpj": "03992945000125",
+        "empresa": "VERDEBIANCO ENGENHARIA LTDA",
+        "valor": 5941902.6,
+        "assinatura": "2026-06-24",
+        "fimVigencia": "2027-08-26"
       }
     },
     "compras": {
@@ -6752,14 +6767,14 @@
       }
     },
     "completoEm": "2026-12-21T06:06:58.413Z",
-    "atualizadoAte": "2026-12-24T06:11:41.676Z",
-    "coletadoEm": "2026-12-24T06:11:41.676Z",
+    "atualizadoAte": "2026-12-25T06:07:04.011Z",
+    "coletadoEm": "2026-12-25T06:07:04.011Z",
     "comprasPendentes": 0,
     "incompleto": false,
     "erro": null
   },
   "obrasgov": {
-    "dataAtualizacao": "2026-12-23T00:00:00",
+    "dataAtualizacao": "2026-12-24T00:00:00",
     "projetos": {
       "102259.35-04": {
         "id": "102259.35-04",
@@ -8075,7 +8090,7 @@
         "execucao": null
       }
     },
-    "coletadoEm": "2026-12-24T06:12:34.986Z",
+    "coletadoEm": "2026-12-25T06:07:48.924Z",
     "falhas": 0,
     "esgotado": false,
     "adiados": 0,
@@ -8096,6 +8111,6 @@
         "paralisada": true
       }
     ],
-    "coletadoEm": "2026-12-24T06:15:21.023Z"
+    "coletadoEm": "2026-12-25T06:07:53.634Z"
   }
 }
