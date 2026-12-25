@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { lerRespostas, filaRespostas, resumoRespostas, serializarRespostas, amostraBoa } from '../src/regras/respostas.js';
+import { lerRespostas, filaRespostas, resumoRespostas, serializarRespostas, amostraBoa, pedidoAPrefeitura } from '../src/regras/respostas.js';
 
 const com = 'Anexos\nNome: Resp. Req. 752-25 - X.pdf\nTipo Documento: Resposta Requerimento\nData Documento: 03/02/2026\nDownload\nNome: Req. 752-25 - X.pdf\nTipo Documento: Requerimento\nData Documento: 10/12/2025\nDownload\nTotal 2';
 const sem = 'Anexos\nNome: Req. 1-26.pdf\nTipo Documento: Requerimento\nData Documento: 05/01/2026\nTotal 1';
@@ -40,9 +40,24 @@ const est2 = {
   '3': { respondido: false, data: null, conferidoEm: '2026-11-16' },
 };
 const r = resumoRespostas(est2, reqs);
-assert.deepEqual(r.geral, { feitos: 5, conferidos: 3, respondidos: 2, percentual: 67, medianaDias: 20 });
-assert.deepEqual(r.porVereador.a, { feitos: 3, conferidos: 2, respondidos: 2, percentual: 100, medianaDias: 20 });
-assert.deepEqual(r.porVereador.b, { feitos: 3, conferidos: 2, respondidos: 1, percentual: 50, medianaDias: 30 });
+assert.deepEqual(r.geral, { feitos: 5, conferidos: 3, respondidos: 2, fora: 0, percentual: 67, medianaDias: 20 });
+assert.deepEqual(r.porVereador.a, { feitos: 3, conferidos: 2, respondidos: 2, fora: 0, percentual: 100, medianaDias: 20 });
+assert.deepEqual(r.porVereador.b, { feitos: 3, conferidos: 2, respondidos: 1, fora: 0, percentual: 50, medianaDias: 30 });
+// Mesma régua: requerimento que não é à Prefeitura nem ao SAAE fica fora da conta (b só tem o 2 e o 4 dentro).
+const r2 = resumoRespostas(est2, reqs.map((q) => (q.id === '3' ? { ...q, prefeitura: false } : q)));
+assert.deepEqual([r2.porVereador.b.feitos, r2.porVereador.b.conferidos, r2.porVereador.b.fora, r2.porVereador.b.percentual], [2, 1, 1, 100]);
+const P = (e, s) => pedidoAPrefeitura(e, s);
+assert.equal(P('Vereador X – Prefeitura Municipal – Solicitando informações sobre a Rua A – trecho B.'), true);
+assert.equal(P('Vereadora Y – SAAE – Solicitando informações sobre vazamento.'), true);
+assert.equal(P('Vereador X – Prefeitura Municipal e CPFL – Solicitando poda.'), true);
+assert.equal(P('Vereador X – “Preto” – Prefeitura Municipal – Solicitando dados.'), true);
+assert.equal(P('Vereador X – Prefeitura Municipal –Solicitando dados.'), true);
+assert.equal(P('Vereador X – CPFL – Solicitando poda de árvore na Rua da Prefeitura Municipal.'), false);
+assert.equal(P('Vereador X – Voto de Congratulação ao SAAE.'), false);
+assert.equal(P('Vereadora Y – Solicitando informações sobre a fila de exames.'), false);
+assert.equal(P('Comissão Z – Prefeitura e Câmara de Indaiatuba – Solicitando a criação de consórcio.'), false);
+assert.equal(P('Vereadores A e B – Presidente da Câmara – Solicitando a criação de uma CEI.'), false);
+assert.equal(P('Vereador X – Prefeitura Municipal – Solicitando dados.', 'Requerimentos rejeitado por maioria de votos.'), false);
 const ser = serializarRespostas({ '10': { respondido: false, data: null, conferidoEm: 'x' }, '2': { respondido: true, data: '2026-01-01', conferidoEm: 'x' } });
 assert.equal(ser, '{\n"2":{"respondido":true,"data":"2026-01-01","conferidoEm":"x"},\n"10":{"respondido":false,"data":null,"conferidoEm":"x"}\n}\n');
 assert.deepEqual(JSON.parse(ser)['2'].data, '2026-01-01');

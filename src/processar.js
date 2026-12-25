@@ -6,7 +6,8 @@ import { criarCasador, casarJuntos } from './regras/nomes.js';
 import { normalizar, anoMesBR } from './util/texto.js';
 import { resumirReceitas, montarImpostometro } from './regras/receitas.js';
 import { resumirDespesas, areasSiconfi } from './regras/despesas.js';
-import { resumoRespostas } from './regras/respostas.js';
+import { resumoRespostas, pedidoAPrefeitura } from './regras/respostas.js';
+import { descontarValoresErrados } from './regras/contratos.js';
 import { resumirEmendas } from './regras/emendas.js';
 import { validarPromessas, resumoPromessas, limparPromessas } from './regras/promessas.js';
 import { montarObras, validarLigacoes, numerosDePromessas } from './regras/obras-cidade.js';
@@ -79,7 +80,7 @@ export function processar({ vereadores, cardsPorAno, presencas, votacoes, receit
     const e = p.categoria === 'Requerimento' ? estadoRespostas[p.id] : null;
     if (e && e.respondido && e.data) p.respondidoEm = e.data;
   }
-  const requerimentos = proposituras.filter((p) => p.categoria === 'Requerimento').map((p) => ({ id: p.id, data: p.data, vereadores: p.vereadores }));
+  const requerimentos = proposituras.filter((p) => p.categoria === 'Requerimento').map((p) => ({ id: p.id, data: p.data, vereadores: p.vereadores, prefeitura: pedidoAPrefeitura(p.ementa, p.solucao) }));
   const hojeISO = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo' }).format(coletadoEm ? Date.parse(coletadoEm) : Date.now());
   const resumoResp = resumoRespostas(estadoRespostas, requerimentos);
 
@@ -304,7 +305,7 @@ export function processar({ vereadores, cardsPorAno, presencas, votacoes, receit
       iegm: iegm && iegm.anos && Object.keys(iegm.anos).length ? iegm : null,
       noticias: noticias && noticias.itens ? noticias : null,
       obras: obras && obras.obras ? obras : null,
-      contratos: contratos || {},
+      contratos: descontarValoresErrados(contratos || {}),
       campanhaPrefeito: (campanha && campanha.candidatos && campanha.candidatos.prefeito) || null,
     },
     meta: {

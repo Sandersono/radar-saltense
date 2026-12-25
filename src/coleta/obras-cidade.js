@@ -47,7 +47,9 @@ export async function coletarObrasPncp(salvo, { manter = new Set(), prazoMs = 6 
   let semente = null;
   let parou = null;
   if (incremental) {
-    const ini = hojeSP(new Date(Date.parse(s.atualizadoAte) - DIA)).replaceAll('-', '');
+    // Volta 3 dias: a busca do PNCP demora a mostrar o que entrou (o contrato 1194/2026, publicado em 23/12/2026
+    // às 12:04, não aparecia na busca às 3h do dia 24). Reler o mesmo registro só o sobrescreve.
+    const ini = hojeSP(new Date(Date.parse(s.atualizadoAte) - 3 * DIA)).replaceAll('-', '');
     const fim = hoje.replaceAll('-', '');
     const brutosC = [];
     const brutos = [];

@@ -1,6 +1,7 @@
 import { esc } from '../util/texto.js';
 import { FAIXAS_IEGM, DIMENSOES_IEGM, MUNICIPIOS_IEGM } from '../regras/iegm.js';
-import { layout, ORGANIZACAO, ENDERECO, reais, numero, quandoBR, dataBR, seloFonte, link, aviso, cartaoNumero, sumario, paginaAusente } from './base.js';
+import { layout, ORGANIZACAO, ENDERECO, reais, reaisCentavos, numero, quandoBR, dataBR, seloFonte, link, aviso, cartaoNumero, sumario, paginaAusente } from './base.js';
+import { VALORES_ERRADOS } from '../regras/contratos.js';
 import { CARGOS } from './mandatario.js';
 import { cartaoCampanha } from './campanha.js';
 import { NOMES_MES } from './impostometro.js';
@@ -98,15 +99,17 @@ function secaoObras(p) {
 </section>`;
 }
 
-// "Contrato" aqui é todo registro de contrato do PNCP que não é empenho (comodato, arrendamento etc. entram).
-const TIPOS_PLURAL = { Comodato: ['comodato', 'comodatos'], Arrendamento: ['arrendamento', 'arrendamentos'], 'Concessão': ['concessão', 'concessões'], 'Convênio': ['convênio', 'convênios'] };
-export function notaTipos(ct) {
-  const base = 'Aqui "contrato" é todo registro de contrato publicado no PNCP que não é empenho';
-  if (!ct.porTipo) return `<p class="nota">${base}: entram também comodatos e arrendamentos, se houver. A data usada é a de publicação no PNCP, não a da assinatura.</p>`;
-  const outros = Object.entries(ct.porTipo).filter(([nome]) => !/^Contrato/.test(nome)).sort((a, b) => b[1] - a[1])
-    .map(([nome, q]) => (TIPOS_PLURAL[nome] ? `${numero(q)} ${TIPOS_PLURAL[nome][q === 1 ? 0 : 1]}` : `${numero(q)} ${q === 1 ? 'registro' : 'registros'} do tipo "${esc(nome.toLowerCase())}"`));
-  const lista = outros.length > 1 ? `${outros.slice(0, -1).join(', ')} e ${outros[outros.length - 1]}` : outros[0];
-  return `<p class="nota">${outros.length ? `${base}; a conta inclui ${lista}.` : `${base}.`} A data usada é a de publicação no PNCP, não a da assinatura.</p>`;
+// "Contrato" aqui é todo registro de contrato do PNCP que não é empenho, qualquer que seja o tipo lançado lá.
+// A contagem por tipo saiu do site: o tipo vem lançado errado em parte dos registros (dossiê de 24/12/2026, B-C5).
+export function notaTipos() {
+  return '<p class="nota">Aqui "contrato" é todo registro de contrato publicado no PNCP que não é empenho, qualquer que seja o tipo lançado lá. O site não separa os contratos por tipo porque o tipo lançado no PNCP nem sempre bate com o objeto: há serviços e obras marcados como "comodato" ou "arrendamento". A data usada é a de publicação no PNCP, não a da assinatura.</p>';
+}
+
+// Registro com valor lançado errado no PNCP (regras/contratos.js, VALORES_ERRADOS): fora da soma e do ranking, com o valor publicado à vista.
+export function notaForaDaConta(ct) {
+  const itens = VALORES_ERRADOS.filter((e) => (ct.foraDaConta || []).includes(e.id));
+  return itens.map((e) => `<p class="nota">Conferido em ${dataBR(e.conferidoEm)}: o contrato ${esc(e.numero)} (${esc(e.empresa)}, ${esc(e.objeto)}) aparece no PNCP com valor de ${reaisCentavos(e.valorPublicado)}, o mesmo número da data de assinatura (${dataBR(e.assinatura)}); a compra de origem (${esc(e.compra.numero)}) estima ${reaisCentavos(e.compra.estimado)}. Por isso ele fica fora da soma e do ranking acima.</p>
+<p>${seloFonte(e.url, `contrato ${e.numero} no PNCP`)} ${seloFonte(e.compra.url, `compra ${e.compra.numero} no PNCP`)}</p>`).join('\n');
 }
 
 // Dia (dd/mm/aaaa, horário de São Paulo) de um instante ISO.
@@ -133,9 +136,10 @@ ${barrasQuantidade(mods, cd.total.quantidade)}
 <h3>Contratos publicados no PNCP em ${esc(ano)}</h3>
 <p><strong>${numero(ct.quantidade)}</strong> contratos, somando <strong>${reais(ct.valor)}</strong>.${ct.empenhos.quantidade ? ` Outros ${numero(ct.empenhos.quantidade)} registros são empenhos (${reais(ct.empenhos.valor)}) e ficam fora dessa soma.` : ''}</p>
 ${notaTipos(ct)}
-${top ? `<h3>As 10 empresas com mais valor contratado em ${esc(ano)}</h3>
+${top ? `<h3>As ${numero(ct.top.length)} empresas com mais valor contratado em ${esc(ano)}</h3>
 <table class="tabela-empilha"><thead><tr><th>Empresa</th><th>Contratos</th><th>Valor</th></tr></thead><tbody>${top}</tbody></table>
-<p class="nota">Valor total dos contratos publicados no ano, que pode valer por mais de um ano. Só empresas com CNPJ aparecem pelo nome.</p>` : ''}
+<p class="nota">Valor total dos contratos publicados no ano, que pode valer por mais de um ano. Só empresas com CNPJ aparecem pelo nome.${ct.top.length < 10 && (ct.foraDaConta || []).length ? ' A lista tem menos de 10 empresas porque o resumo guardado deste ano só tem as 10 primeiras, e uma delas saiu da conta (abaixo).' : ''}</p>` : ''}
+${notaForaDaConta(ct)}
 <p class="nota">Dados coletados em ${esc(quandoBR(x.coletadoEm))}${x.ate ? `, com o que o PNCP publicou até ${esc(dataBR(x.ate))}` : ''}.</p>`;
 }
 

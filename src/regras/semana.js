@@ -1,4 +1,5 @@
 import { montarBairros } from './bairros.js';
+import { pedidoAPrefeitura } from './respostas.js';
 import { referenciaBairros } from './local.js';
 
 const DIA = 86400000;
@@ -98,7 +99,8 @@ export const domingoDe = (segundaISO) => somarDias(segundaISO, 6);
 
 // Requerimentos respondidos, pela data do documento de resposta na ficha oficial (data/processado/respostas.json,
 // já ligada a cada proposta em p.respondidoEm). Todos os requerimentos são conferidos, então vale para qualquer semana.
-const respostasDatadas = (d) => (d.proposituras ?? []).filter((p) => p.respondidoEm).map((p) => ({ data: p.respondidoEm, vereadores: p.vereadores ?? [] }));
+// Mesma régua da página da Câmara: só pedidos à Prefeitura ou ao SAAE (o texto diz "respondidos pela Prefeitura").
+const respostasDatadas = (d) => (d.proposituras ?? []).filter((p) => p.respondidoEm && pedidoAPrefeitura(p.ementa, p.solucao)).map((p) => ({ data: p.respondidoEm, vereadores: p.vereadores ?? [] }));
 
 // Semana de calendário: da segunda até o menor entre o domingo e ateISO (hoje).
 // novidadesDaSemana: [{ data, texto }] (meta.novidadesRecentes); entram só as de dentro da janela.
