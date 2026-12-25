@@ -132,8 +132,12 @@
       ],
       "promessas": [],
       "nota": {
-        "texto": "O SAAE chama a estação de ETA Barnabé (Pedra Branca) e informa que ela opera desde julho de 2026. Há outros contratos da ETA Barnabé nesta lista; as fontes não dizem se cobrem os mesmos serviços deste contrato.",
+        "texto": "É o contrato 265/2024 da Prefeitura (444/2024 no PNCP), de R$ 4.730.664,35, assinado em 03/10/2024 com a ÁGUA FORTE SANEAMENTO AMBIENTAL LTDA, mesmo CNPJ que o painel do TCE-SP mostra como PRIME WATER ENGINEERING GROUP LTDA. O último aditivo publicado no PNCP leva a vigência até 21/10/2025. O SAAE chama a estação de ETA Barnabé (Pedra Branca) e informa que ela opera desde julho de 2026. Há outros contratos da ETA Barnabé nesta lista; as fontes não dizem se cobrem os mesmos serviços deste contrato.",
         "fontes": [
+          {
+            "url": "https://pncp.gov.br/app/contratos/46634507000106/2024/444",
+            "rotulo": "contrato 444/2024 no PNCP"
+          },
           {
             "url": "https://saaesalto.sp.gov.br/2026/01/06/agua-comite-de-acoes-hidricas-faz-balanco-de-medidas-emergenciais-do-final-de-ano-e-projeta-obras/",
             "rotulo": "SAAE, notícia de 06/01/2026"

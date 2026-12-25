@@ -57,13 +57,30 @@ export function serializarRespostas(estado) {
   return `{\n${ids.map((id) => `${JSON.stringify(id)}:${JSON.stringify(estado[id])}`).join(',\n')}\n}\n`;
 }
 
+// Mesma régua para os 11 vereadores: só conta pedido dirigido à Prefeitura ou ao SAAE, como diz o cabeçalho da ementa
+// ("Vereador X – Prefeitura Municipal – Solicitando..."). Destinatário = trechos entre travessões antes do texto do pedido.
+// Fora: votos de congratulação, pedidos a outros órgãos (CPFL, Estado, DER...), à própria Câmara, ementa sem destinatário
+// e requerimento rejeitado em plenário (não foi enviado). "Prefeitura e Câmara de Indaiatuba" não é a Prefeitura de Salto.
+const CORPO_PEDIDO = /^(solicit|informand|requer|votos?\b|indicand|convidand|pedind)/i;
+export function pedidoAPrefeitura(ementa, solucao = '') {
+  if (/rejeitad/i.test(String(solucao ?? ''))) return false;
+  const partes = String(ementa ?? '').split(/\s*[–—]\s*|\s+-\s+/).map((s) => s.trim()).filter(Boolean);
+  for (const p of partes.slice(1)) {
+    if (CORPO_PEDIDO.test(p)) return false;
+    if (/^Prefeitura Municipal\b/i.test(p) || /^SAAE\b/.test(p)) return true;
+  }
+  return false;
+}
+
+// `r.prefeitura === false` (ver pedidoAPrefeitura): fica fora da conta e é contado em `fora`.
 export function resumoRespostas(estado, requerimentos) {
-  const novo = () => ({ feitos: 0, conferidos: 0, respondidos: 0, dias: [] });
+  const novo = () => ({ feitos: 0, conferidos: 0, respondidos: 0, fora: 0, dias: [] });
   const geral = novo();
   const porVereador = {};
   for (const r of requerimentos) {
     const e = estado[r.id];
     for (const alvo of [geral, ...r.vereadores.map((v) => (porVereador[v] ??= novo()))]) {
+      if (r.prefeitura === false) { alvo.fora++; continue; }
       alvo.feitos++;
       if (!e) continue;
       alvo.conferidos++;
@@ -72,6 +89,6 @@ export function resumoRespostas(estado, requerimentos) {
       if (e.data && r.data) alvo.dias.push(Math.max(0, dias(r.data, e.data)));
     }
   }
-  const fechar = (a) => ({ feitos: a.feitos, conferidos: a.conferidos, respondidos: a.respondidos, percentual: a.conferidos ? Math.round((a.respondidos / a.conferidos) * 100) : 0, medianaDias: mediana(a.dias) });
+  const fechar = (a) => ({ feitos: a.feitos, conferidos: a.conferidos, respondidos: a.respondidos, fora: a.fora, percentual: a.conferidos ? Math.round((a.respondidos / a.conferidos) * 100) : 0, medianaDias: mediana(a.dias) });
   return { geral: fechar(geral), porVereador: Object.fromEntries(Object.entries(porVereador).map(([k, v]) => [k, fechar(v)])) };
 }

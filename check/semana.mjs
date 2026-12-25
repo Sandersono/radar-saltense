@@ -69,10 +69,11 @@ assert.ok(t.endsWith(url));
 assert.ok(textoWhatsApp(resumoSemana(vazio, '2026-11-16'), url).split('\n').length <= 5);
 
 // Semana de calendário: segunda a domingo; a corrente é cortada em hoje; "completa" quando o domingo já passou.
-const dr = { ...d, proposituras: [...d.proposituras, { data: '2026-10-01', vereadores: ['b'], grupo: 'lei', locais: [], respondidoEm: '2026-11-13' }] };
+const dr = { ...d, proposituras: [...d.proposituras, { data: '2026-10-01', vereadores: ['b'], grupo: 'lei', locais: [], ementa: 'Vereadora Bia – Prefeitura Municipal – Solicitando dados.', respondidoEm: '2026-11-13' }, { data: '2026-10-02', vereadores: ['b'], grupo: 'lei', locais: [], ementa: 'Vereadora Bia – CPFL – Solicitando poda.', respondidoEm: '2026-11-13' }] };
 const passada = resumoSemanaCalendario(dr, '2026-11-09', '2026-11-16', [{ data: '2026-11-12', texto: 'A' }, { data: '2026-11-16', texto: 'B' }]);
 assert.deepEqual([passada.inicio, passada.fim, passada.domingo, passada.completa], ['2026-11-09', '2026-11-15', '2026-11-15', true]);
 assert.equal(passada.proposituras.total, 2); // 09/11 e 10/11
+assert.equal(passada.respondidos.total, 1); // a resposta anexada ao pedido à CPFL não é da Prefeitura
 assert.equal(passada.votacoes.length, 1);
 assert.deepEqual(passada.respondidos.porVereador.map((x) => [x.nome, x.total]), [['Bia', 1]]); // pela data da resposta
 assert.deepEqual(passada.novidades, ['A']);
