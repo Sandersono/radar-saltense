@@ -1,5 +1,18 @@
 import assert from 'node:assert/strict';
-import { iniciaisDe, casarIniciais, resumirEmendas, nomesPdf, pdfsNovos } from '../src/regras/emendas.js';
+import { iniciaisDe, casarIniciais, resumirEmendas, nomesPdf, pdfsNovos, blocosForaDoPadrao, faixaPago } from '../src/regras/emendas.js';
+
+// Bloco fora do padrão: mesma régua para todos; o padrão é o valor mais comum.
+const b = blocosForaDoPadrao([
+  { vereador: 'a', tipo: 'livre', valor: 100 }, { vereador: 'a', tipo: 'saude', valor: 100 },
+  { vereador: 'b', tipo: 'livre', valor: 60 }, { vereador: 'b', tipo: 'livre', valor: 40 },
+  { vereador: 'b', tipo: 'saude', valor: 115 },
+]);
+assert.equal(b.padrao, 100);
+assert.deepEqual(b.fora, [{ vereador: 'b', tipo: 'saude', total: 115 }]);
+// Faixa do pago com R$ 230 mil fora do relatório (números de 2025).
+const fx = faixaPago(11603989.09, 5463241.94, 230000);
+assert.equal(Math.round(fx.minimo * 1000), 462);
+assert.equal(Math.round(fx.maximo * 1000), 481);
 
 assert.equal(iniciaisDe('Almir de Melo Santos'), 'AMS');
 assert.equal(iniciaisDe('Graziela Costa Leite'), 'GCL');
