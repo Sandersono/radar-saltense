@@ -43,6 +43,30 @@ export function resumirEmendas(emendas) {
   return { porVereador, total: r2(total), pago: r2(pago), situacoes };
 }
 
+// Blocos de 2026 (vereador + livre/saúde) cuja soma foge do valor mais comum. Mesma régua para todos os blocos.
+export function blocosForaDoPadrao(emendas) {
+  const r2 = (n) => Math.round(n * 100) / 100;
+  const somas = new Map();
+  for (const e of emendas) {
+    const k = `${e.vereador}|${e.tipo === 'saude' ? 'saude' : 'livre'}`;
+    somas.set(k, r2((somas.get(k) || 0) + (e.valor || 0)));
+  }
+  const freq = new Map();
+  for (const s of somas.values()) freq.set(s, (freq.get(s) || 0) + 1);
+  const padrao = [...freq].sort((a, b) => b[1] - a[1])[0]?.[0] ?? null;
+  const fora = [...somas].filter(([, s]) => s !== padrao).map(([k, total]) => {
+    const [vereador, tipo] = k.split('|');
+    return { vereador, tipo, total };
+  });
+  return { padrao, fora };
+}
+
+// Faixa do pago quando faltam linhas no relatório: nada pago nelas (mínimo) ou tudo pago (máximo). Frações de 0 a 1.
+export function faixaPago(total, pago, falta) {
+  const base = total + falta;
+  return { minimo: pago / base, maximo: (pago + falta) / base };
+}
+
 // Nomes (decodificados) dos PDFs linkados numa página de categoria da Câmara (Phoca Download).
 export function nomesPdf(html) {
   const caminhos = [...String(html).matchAll(/href="(\/pdf\/[^"]+\.pdf)"/gi)].map((m) => m[1].replace(/&amp;/g, '&'));
