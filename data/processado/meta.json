@@ -1,7 +1,7 @@
 {
-  "atualizadoEm": "2026-12-27T06:13:34.865Z",
+  "atualizadoEm": "2026-12-28T06:13:20.555Z",
   "duracaoPncpMs": null,
-  "duracaoObrasMs": 58991,
+  "duracaoObrasMs": 41238,
   "totalProposituras": 6469,
   "semLocal": 943,
   "receitasMensais": {
@@ -75,8 +75,8 @@
     "2026-12": 919763.17
   },
   "tceColetadoEm": {
-    "receitas": "2026-12-26T06:13:38.886Z",
-    "despesas": "2026-12-26T06:13:38.886Z"
+    "receitas": "2026-12-28T06:13:20.555Z",
+    "despesas": "2026-12-28T06:13:20.555Z"
   },
   "marcosAnteriores": {
     "receitas": "2026-10",
