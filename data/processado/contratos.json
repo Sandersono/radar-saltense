@@ -168,11 +168,11 @@
       }
     },
     "contratos": {
-      "quantidade": 921,
-      "valor": 120776263.95,
+      "quantidade": 922,
+      "valor": 126718166.55,
       "porTipo": {
         "Outros": 1,
-        "Contrato (termo inicial)": 878,
+        "Contrato (termo inicial)": 879,
         "Comodato": 39,
         "Arrendamento": 2,
         "Termo de Adesão": 1
@@ -185,8 +185,8 @@
         {
           "cnpj": "03992945000125",
           "nome": "VERDEBIANCO ENGENHARIA LTDA",
-          "valor": 34556095.52,
-          "contratos": 6
+          "valor": 40497998.12,
+          "contratos": 7
         },
         {
           "cnpj": "27001408000134",
@@ -242,9 +242,10 @@
           "valor": 1507973.9,
           "contratos": 2
         }
-      ]
+      ],
+      "foraDaConta": []
     },
-    "coletadoEm": "2026-12-24T06:07:12.641Z",
-    "ate": "2026-12-23"
+    "coletadoEm": "2027-01-01T06:07:14.450Z",
+    "ate": "2026-12-31"
   }
 }
