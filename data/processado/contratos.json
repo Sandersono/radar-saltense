@@ -245,7 +245,38 @@
       ],
       "foraDaConta": []
     },
-    "coletadoEm": "2027-01-01T06:07:14.450Z",
-    "ate": "2026-12-31"
+    "coletadoEm": "2027-01-02T06:07:15.803Z",
+    "ate": "2027-01-01"
+  },
+  "2027": {
+    "contratacoes": {
+      "porModalidade": {},
+      "total": {
+        "quantidade": 0,
+        "valor": 0
+      },
+      "semDisputa": {
+        "quantidade": 0,
+        "valor": 0,
+        "pctQuantidade": 0,
+        "pctValor": 0
+      },
+      "semHomologado": {
+        "quantidade": 0
+      }
+    },
+    "contratos": {
+      "quantidade": 0,
+      "valor": 0,
+      "porTipo": {},
+      "empenhos": {
+        "quantidade": 0,
+        "valor": 0
+      },
+      "top": [],
+      "foraDaConta": []
+    },
+    "coletadoEm": "2027-01-02T06:07:15.803Z",
+    "ate": "2027-01-01"
   }
 }

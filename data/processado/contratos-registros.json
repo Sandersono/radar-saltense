@@ -1,4 +1,4 @@
-{"2026":{"ate":"2026-12-31","janela":null,"contratacoes":{
+{"2026":{"ate":"2027-01-01","janela":null,"contratacoes":{
 "46634507000106-1-000001/2026":[1,0],
 "46634507000106-1-000756/2026":[1,0],
 "46634507000106-1-000022/2026":[4,925000],
@@ -2073,7 +2073,7 @@
 "46634507000106-2-001193/2026":["Contrato (termo inicial)",1400000,"08004710000100","TMS CESTAS IMPORTACAO E EXPORTACAO DE ALIMENTOS LTDA."],
 "46634507000106-2-001194/2026":["Contrato (termo inicial)",5941902.6,"03992945000125","VERDEBIANCO ENGENHARIA LTDA"]
 }},
-"2027":{"ate":null,"janela":null,"contratacoes":{
+"2027":{"ate":"2027-01-01","janela":null,"contratacoes":{
 
 },"contratos":{
 
